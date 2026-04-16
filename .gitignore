@@ -1,0 +1,8 @@
+re.env
+__pycache__/
+*.pyc
+results/
+logs/
+documents/*.pdf
+.venv/
+*.egg-info/

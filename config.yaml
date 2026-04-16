@@ -1,0 +1,18 @@
+# Model configuration - uses Groq free tier by default
+# Groq free-tier token limits:
+#   llama-3.3-70b-versatile:  14,400 tokens/min (too slow for large docs)
+#   llama-3.1-8b-instant:    131,072 tokens/min (recommended for free tier)
+#   gemma2-9b-it:             15,000 tokens/min
+# For large documents (100+ pages), use the 8B model on free tier.
+model: "cerebras/qwen-3-235b-a22b-instruct-2507"
+
+# Tree building settings
+toc_check_page_num: 20
+max_page_num_each_node: 10
+max_token_num_each_node: 20000
+
+# Output options
+if_add_node_id: "yes"
+if_add_node_summary: "yes"
+if_add_doc_description: "yes"
+if_add_node_text: "no"
