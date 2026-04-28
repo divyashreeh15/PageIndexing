@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PageIndexing — Financial Document RAG</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a href="/" class="brand">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      PageIndexing
+    </a>
+    <a href="/" class="nav-a on">Query</a>
+    <a href="/trace" class="nav-a">Trace</a>
+    <span class="nav-r">{{ model }}</span>
+  </div>
+</nav>
+
+<div class="page">
+
+  <div class="hero">
+    <h1>Ask your document</h1>
+    <p>Get answers with highlighted source proof from the original PDF.</p>
+  </div>
+
+  <!-- Upload Zone -->
+  <div class="upload-zone" id="uploadZone" onclick="$('fileInput').click();"
+       ondragover="event.preventDefault();this.classList.add('drag-over');"
+       ondragleave="this.classList.remove('drag-over');"
+       ondrop="event.preventDefault();this.classList.remove('drag-over');App.handleDrop(event);">
+    <input type="file" id="fileInput" accept=".pdf" style="display:none;" onchange="App.uploadFile(this.files[0]);">
+    <div class="upload-icon">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+    </div>
+    <div class="upload-text">
+      <strong>Upload a new PDF</strong>
+      <span>Drop here or click to browse. Parsed instantly with tree + tables.</span>
+    </div>
+  </div>
+  <div id="uploadProgress" class="upload-progress" style="display:none;">
+    <div class="upload-progress-bar" id="uploadBar"></div>
+    <span id="uploadStatus">Uploading...</span>
+  </div>
+
+  <div class="search">
+    <select id="doc">
+      {% for d in documents %}
+      <option value="{{ d.name }}">{{ d.name.replace('_', ' ') }}  ({{ d.pages }}p)</option>
+      {% endfor %}
+    </select>
+    <input id="q" type="text" placeholder="e.g. What was total revenue in 2015?" autocomplete="off">
+    <button id="btn" onclick="App.query()">Search</button>
+  </div>
+
+  <div class="pills">
+    <span class="pill" onclick="App.setQ('What was total revenue?')">Total revenue</span>
+    <span class="pill" onclick="App.setQ('What was net income?')">Net income</span>
+    <span class="pill" onclick="App.setQ('How much long-term debt?')">Long-term debt</span>
+    <span class="pill" onclick="App.setQ('What were capital expenditures?')">CapEx</span>
+    <span class="pill" onclick="App.setQ('What was diluted EPS?')">Diluted EPS</span>
+    <span class="pill" onclick="App.setQ('How many employees?')">Employees</span>
+  </div>
+
+  <div id="load" class="loading">
+    <div class="dot-pulse"><span></span><span></span><span></span></div>
+    <span>Searching document…</span>
+  </div>
+
+  <div id="empty" class="empty">
+    <div class="empty-icon">📊</div>
+    <h3>Ready to search</h3>
+    <p>Select a document and ask a question about its financial data.</p>
+  </div>
+
+  <div id="result" style="display:none;"></div>
+
+</div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>

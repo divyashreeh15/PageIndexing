@@ -21,6 +21,8 @@ logger = logging.getLogger(__name__)
 
 def extract_json(content: str):
     """Extract JSON from an LLM response, handling code fences and common issues."""
+    if not content:
+        return {}
     try:
         start_idx = content.find("```json")
         if start_idx != -1:

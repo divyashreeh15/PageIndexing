@@ -1,8 +1,8 @@
-# PageIndexing: Vectorless Financial Document Summarization
+# PageIndexing: Vectorless Financial Document RAG
 
 A reasoning-based RAG (Retrieval-Augmented Generation) system for financial document analysis — inspired by [VectifyAI's PageIndex](https://github.com/VectifyAI/PageIndex) which achieved **98.7% accuracy** on FinanceBench.
 
-**No vector database. No chunking. No embeddings.** Just LLM reasoning over document structure.
+**No vector database. No chunking. No embeddings.** Three-channel fusion retrieval with LLM reasoning over raw document structure.
 
 ## How It Works
 
@@ -10,46 +10,47 @@ A reasoning-based RAG (Retrieval-Augmented Generation) system for financial docu
 PDF Document
      │
      ▼
-┌─────────────────────┐
-│  1. Extract Pages   │  PyPDF2 extracts text from each page
-└─────────┬───────────┘
-          │
-          ▼
-┌─────────────────────┐
-│  2. Detect TOC      │  LLM checks if document has a table of contents
-└─────────┬───────────┘
-          │
-          ▼
-┌─────────────────────┐
-│  3. Build Tree      │  LLM generates hierarchical structure
-│     Index           │  (like a smart table of contents)
-└─────────┬───────────┘
-          │
-          ▼
-┌─────────────────────┐
-│  4. Verify &        │  LLM verifies each section maps to correct pages
-│     Self-Correct    │  Auto-fixes incorrect assignments
-└─────────┬───────────┘
-          │
-          ▼
-┌─────────────────────┐
-│  5. Summarize       │  LLM generates summaries for each section
-└─────────┬───────────┘
-          │
-          ▼
-┌─────────────────────┐
-│  6. Query (RAG)     │  Reasoning-based retrieval:
-│                     │  LLM reads tree → reasons about relevant sections
-│                     │  → extracts pages → generates answer
-└─────────────────────┘
+┌──────────────────────────┐
+│  1. Table & Text         │  pdfplumber extracts tables with structure
+│     Extraction           │  + narrative text per page (no flattening)
+└──────────┬───────────────┘
+           │
+           ▼
+┌──────────────────────────┐
+│  2. BM25 Keyword Index   │  Exact-match index for financial terms,
+│                          │  dollar amounts, dates, tickers, bigrams
+└──────────┬───────────────┘
+           │
+           ▼
+┌──────────────────────────┐
+│  3. Heuristic Tree       │  Regex-based hierarchical structure for
+│     Builder              │  SEC filings (PART/Item/Note headings)
+│                          │  Instant, zero LLM calls
+└──────────┬───────────────┘
+           │
+           ▼
+┌──────────────────────────┐
+│  4. MongoDB Cache        │  Tree, tables, BM25 data persisted in
+│                          │  FinanceTreeDB → TreeCollections
+└──────────┬───────────────┘
+           │
+           ▼
+┌──────────────────────────┐
+│  5. Three-Channel Query  │  Fused retrieval:
+│     (Vectorless RAG)     │    ① BM25 keyword search
+│                          │    ② Structure tree navigation (LLM)
+│                          │    ③ Table header/content lookup
+│                          │  → Adaptive weighting → LLM answer
+└──────────────────────────┘
 ```
 
 ### Why No Vector Database?
 
-Traditional RAG uses vector similarity search, but **similarity ≠ relevance**. When analyzing financial reports:
-- Vector search might retrieve paragraphs with similar words but wrong context
-- Reasoning-based retrieval navigates the document structure like a human expert
-- The LLM reasons about *which sections* are relevant, then reads them
+Traditional RAG uses vector similarity search, but **similarity ≠ relevance** for financial documents:
+- Vector embeddings **destroy numbers** — `$163.2 billion` becomes a meaningless float array
+- Table structure is **flattened** into prose, losing row/column relationships
+- BM25 + structured tables keep dollar amounts, percentages, and dates **exact**
+- The LLM reasons over the document tree like a human analyst navigating a 10-K
 
 ## Quick Start
 
@@ -57,130 +58,160 @@ Traditional RAG uses vector similarity search, but **similarity ≠ relevance**.
 
 ```bash
 cd PageIndexing
-pip install -r requirements.txt
+pip install -r pageindexing/requirements.txt
 ```
 
-### 2. Get a Free Groq API Key
+**Requirements:** `litellm`, `PyPDF2`, `pymupdf`, `pdfplumber`, `pymongo`, `python-dotenv`, `pyyaml`, `python-multipart`
 
-1. Go to [console.groq.com/keys](https://console.groq.com/keys)
-2. Create a free API key
-3. Create a `.env` file:
+### 2. Set Up API Key & MongoDB
 
 ```bash
-cp .env.example .env
-# Edit .env and add your GROQ_API_KEY
+# Create .env with your LLM provider API key
+echo "CEREBRAS_API_KEY=your-key-here" > .env
+
+# Start MongoDB (default: localhost:27017)
+# Database: FinanceTreeDB | Collection: TreeCollections
 ```
 
-### 3. Build a Document Index
+### 3. Build a Document Index (CLI)
 
 ```bash
-# Place your PDF in the documents/ folder, then:
-python run.py index --pdf_path documents/annual_report.pdf --show-tree
+# Place your PDF in documents/, then index it:
+python run.py index --pdf_path documents/VERIZON_2015_10K.pdf --show-tree
+
+# Use LLM-based tree builder instead of heuristic (slower, uses API):
+python run.py index --pdf_path documents/report.pdf --llm-tree
 ```
 
-### 4. Query the Document
+### 4. Query the Document (CLI)
 
 ```bash
 # Interactive mode
 python run.py query \
-  --tree_path results/annual_report_structure.json \
-  --pdf_path documents/annual_report.pdf
+  --tree_path results/VERIZON_2015_10K_structure.json \
+  --pdf_path documents/VERIZON_2015_10K.pdf
 
 # Single question
 python run.py query \
-  --tree_path results/annual_report_structure.json \
-  --pdf_path documents/annual_report.pdf \
-  --question "What was the total revenue in 2024?"
+  --tree_path results/VERIZON_2015_10K_structure.json \
+  --pdf_path documents/VERIZON_2015_10K.pdf \
+  --question "What was the total revenue?"
 ```
 
-### 5. View Summary
+### 5. Run the Web Application
 
 ```bash
-python run.py summarize --tree_path results/annual_report_structure.json
+# FastAPI server with document upload, query UI, and trace explorer
+python -m uvicorn web.server:app --host 0.0.0.0 --port 8000 --reload
 ```
 
-### 6. Full Pipeline Example
+Open [http://localhost:8000](http://localhost:8000) — the web UI provides:
+- **Query page**: Ask questions against indexed documents
+- **Trace page**: Full evidence trail showing which pages, tables, and tree sections contributed to each answer
+- **PDF upload**: Upload new PDFs, auto-indexed and cached in MongoDB
+- **PDF highlighting**: Source pages rendered with answer terms highlighted
+
+### 6. Streamlit Dashboard (Alternative UI)
 
 ```bash
-# Runs index → summarize → example queries end-to-end
-python example_pipeline.py
+streamlit run app.py
+```
+
+## Architecture
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    Three-Channel Fusion                      │
+│                                                             │
+│  ┌─────────────┐  ┌────────────────┐  ┌─────────────────┐  │
+│  │   BM25      │  │  Structure     │  │  Table           │  │
+│  │   Keyword   │  │  Tree          │  │  Lookup          │  │
+│  │   Search    │  │  Navigation    │  │  (header/content │  │
+│  │             │  │  (LLM-driven)  │  │   matching)      │  │
+│  └──────┬──────┘  └───────┬────────┘  └────────┬─────────┘  │
+│         │                 │                     │            │
+│         └─────────────────┼─────────────────────┘            │
+│                           ▼                                  │
+│                  Adaptive Weighting                           │
+│                           │                                  │
+│                           ▼                                  │
+│                  LLM Answer Generation                       │
+│              (with confidence + key figures)                  │
+└─────────────────────────────────────────────────────────────┘
 ```
 
 ## Project Structure
 
 ```
 PageIndexing/
-├── run.py                      # CLI entry point (index, query, summarize)
-├── example_pipeline.py         # End-to-end demo script
-├── config.yaml                 # Default configuration
-├── requirements.txt            # Python dependencies
-├── .env.example                # API key template
-├── pageindexing/
-│   ├── __init__.py
-│   ├── llm.py                  # LLM abstraction (Groq/LiteLLM)
-│   ├── pdf_parser.py           # PDF text extraction
-│   ├── tree_builder.py         # Hierarchical tree index generation
-│   ├── summarizer.py           # Section summarization
-│   ├── retriever.py            # Reasoning-based retrieval (vectorless RAG)
-│   └── utils.py                # Config, JSON parsing, tree helpers
-├── documents/                  # Place your PDFs here
-├── results/                    # Generated tree structures
-└── logs/                       # Processing logs
+├── run.py                          # CLI entry point (index, query)
+├── app.py                          # Streamlit dashboard UI
+├── config.yaml                     # Model & tree-building settings
+├── example_pipeline.py             # End-to-end demo script
+├── test_extraction.py              # Extraction test script
+│
+├── pageindexing/                   # Core library
+│   ├── pdf_parser.py               # PDF text extraction (PyPDF2)
+│   ├── table_extractor.py          # Table-aware extraction (pdfplumber)
+│   ├── financial_cleanup.py        # Financial-domain text cleanup
+│   ├── heuristic_tree.py           # Regex-based tree builder (instant, no LLM)
+│   ├── tree_builder.py             # LLM-based tree builder (optional)
+│   ├── bm25_index.py               # BM25 keyword index with financial bigrams
+│   ├── retriever.py                # Three-channel fusion retriever
+│   ├── llm.py                      # LLM abstraction (LiteLLM)
+│   ├── summarizer.py               # Section summarization
+│   ├── store.py                    # MongoDB persistence layer
+│   ├── utils.py                    # Config, JSON parsing, tree helpers
+│   └── requirements.txt            # Python dependencies
+│
+├── web/                            # FastAPI web application
+│   ├── server.py                   # FastAPI routes + document management
+│   ├── templates/
+│   │   ├── query.html              # Query interface
+│   │   └── trace.html              # Trace & tree explorer
+│   └── static/
+│       ├── css/style.css
+│       └── js/app.js
+│
+├── documents/                      # Input PDFs
+├── results/                        # Generated indexes (structure, tables, bm25)
+├── logs/                           # Processing logs (JSON)
+└── College_Documentation/          # Project documentation (chapters)
 ```
+
+## Database
+
+MongoDB is used for persistent caching of indexed documents:
+
+| Setting | Value |
+|---------|-------|
+| **Database** | `FinanceTreeDB` |
+| **Collection** | `TreeCollections` |
+| **URI** | `mongodb://localhost:27017` (configurable via `MONGO_URI` env var) |
+
+Each document stores: tree structure, table extractions, BM25 index data, page/table/term counts, and timestamps. Documents are auto-loaded from MongoDB on server startup; if MongoDB is unavailable, the app falls back to reading from `results/` JSON files.
 
 ## Supported LLM Providers
 
-Uses [LiteLLM](https://docs.litellm.ai/docs/providers) for multi-provider support. Any LiteLLM-compatible model works:
+Uses [LiteLLM](https://docs.litellm.ai/docs/providers) for multi-provider support:
 
-| Provider | Model | Free? | Config |
-|----------|-------|-------|--------|
-| **Groq** | Llama 3.3 70B | Yes (free tier) | `groq/llama-3.3-70b-versatile` |
-| Groq | Llama 3.1 8B | Yes (free tier) | `groq/llama-3.1-8b-instant` |
-| Groq | Gemma 2 9B | Yes (free tier) | `groq/gemma2-9b-it` |
-| OpenAI | GPT-4o | No | `gpt-4o` |
-| Anthropic | Claude Sonnet | No | `anthropic/claude-sonnet-4-6` |
+| Provider | Model | Config |
+|----------|-------|--------|
+| **Cerebras** (current) | Qwen 3 235B | `cerebras/qwen-3-235b-a22b-instruct-2507` |
+| Cerebras | Llama 3.1 8B | `cerebras/llama3.1-8b` |
+| Groq | Llama 3.3 70B | `groq/llama-3.3-70b-versatile` |
+| Groq | Llama 3.1 8B | `groq/llama-3.1-8b-instant` |
+| OpenAI | GPT-4o | `gpt-4o` |
+| Anthropic | Claude Sonnet | `anthropic/claude-sonnet-4-6` |
 
-To change the model, edit `config.yaml` or use the `--model` flag:
-
-```bash
-python run.py index --pdf_path report.pdf --model groq/llama-3.1-8b-instant
-```
-
-## Example Output
-
-A tree structure generated from a Federal Reserve annual report:
-
-```json
-{
-  "doc_name": "fed_annual_report_2023",
-  "doc_description": "Federal Reserve Board 2023 Annual Report covering monetary policy, financial stability, and supervision.",
-  "structure": [
-    {
-      "title": "Monetary Policy and Economic Developments",
-      "node_id": "0001",
-      "start_index": 5,
-      "end_index": 20,
-      "summary": "The Federal Reserve maintained its focus on reducing inflation...",
-      "nodes": [
-        {
-          "title": "Monetary Policy Actions",
-          "node_id": "0002",
-          "start_index": 5,
-          "end_index": 12,
-          "summary": "The FOMC raised the federal funds rate target range..."
-        }
-      ]
-    }
-  ]
-}
-```
+Change the model in `config.yaml` or via `--model` flag.
 
 ## Configuration
 
-Edit `config.yaml` for defaults:
+Edit `config.yaml`:
 
 ```yaml
-model: "groq/llama-3.3-70b-versatile"
+model: "cerebras/qwen-3-235b-a22b-instruct-2507"
 toc_check_page_num: 20          # Pages to scan for table of contents
 max_page_num_each_node: 10      # Max pages per tree node
 max_token_num_each_node: 20000  # Max tokens per node
@@ -189,6 +220,13 @@ if_add_node_summary: "yes"
 if_add_doc_description: "yes"
 if_add_node_text: "no"          # Set to "yes" to include raw text
 ```
+
+## Tested Documents
+
+| Document | Pages | Tables | BM25 Terms | Status |
+|----------|-------|--------|------------|--------|
+| Verizon 2015 10-K | 127 | 22 | 31,566 | ✅ Indexed |
+| Salesforce 2023 10-K | 152 | — | 35,212 | ✅ Indexed |
 
 ## Credits
 

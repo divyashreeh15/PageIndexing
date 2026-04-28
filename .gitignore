@@ -1,8 +1,11 @@
-re.env
+.env
 __pycache__/
 *.pyc
 results/
 logs/
-documents/*.pdf
+documents/
 .venv/
 *.egg-info/
+College_Documentation/
+Overleaf/
+.github/skills/

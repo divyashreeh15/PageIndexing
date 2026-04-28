@@ -4,3 +4,5 @@ pymupdf>=1.26.0
 python-dotenv>=1.1.0
 pyyaml>=6.0.2
 pdfplumber>=0.11.0
+pymongo>=4.6.0
+python-multipart>=0.0.9

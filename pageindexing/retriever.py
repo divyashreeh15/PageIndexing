@@ -214,6 +214,30 @@ Return JSON:
 }}"""
 
     answer_response = llm_completion(model=model, prompt=answer_prompt, max_tokens=2000)
+
+    if not answer_response:
+        # LLM returned empty (likely rate-limited) — return raw context as fallback
+        fallback_answer = "LLM was rate-limited and could not generate an answer. "
+        fallback_answer += f"However, relevant content was found on pages: {sorted(selected_pages)[:10]}. "
+        if matched_tables:
+            fallback_answer += f"Matched {len(matched_tables)} tables. "
+            top_table = matched_tables[0]
+            fallback_answer += f"Top table from page {top_table['page_num']}:\n\n{top_table['markdown']}"
+        return {
+            'question': question,
+            'answer': fallback_answer,
+            'confidence': 'low',
+            'reasoning': reasoning,
+            'source_pages': sorted(selected_pages),
+            'key_figures': [],
+            'retrieval_details': {
+                'bm25_pages': bm25_pages[:5],
+                'structure_pages': nav_pages[:5],
+                'table_pages': table_pages[:5],
+                'fused_pages': sorted(selected_pages),
+            }
+        }
+
     result = extract_json(answer_response)
 
     if isinstance(result, list):
