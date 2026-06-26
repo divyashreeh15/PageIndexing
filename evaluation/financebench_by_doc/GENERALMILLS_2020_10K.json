@@ -1,0 +1,140 @@
+{
+  "doc_name": "GENERALMILLS_2020_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_03471",
+      "company": "General Mills",
+      "doc_name": "GENERALMILLS_2020_10K",
+      "question": "By drawing conclusions from the information stated only in the statement of financial position, what is General Mills's FY2020 working capital ratio? Define working capital ratio as total current assets divided by total current liabilities. Round your answer to two decimal places.",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning",
+      "ground_truth_answer": "0.68",
+      "ground_truth_pages": [
+        50
+      ],
+      "retrieved_pages_top5": [
+        27,
+        50,
+        51,
+        97,
+        87
+      ],
+      "all_retrieved_pages": [
+        27,
+        50,
+        51,
+        97,
+        87
+      ],
+      "generated_answer": "General Mills's FY2020 working capital ratio is 0.68. This is calculated by dividing total current assets of $5,121.3 million by total current liabilities of $7,491.5 million, both as of May 31, 2020 (page 50).",
+      "confidence": "high",
+      "bm25_pages": [
+        27,
+        50,
+        13,
+        95,
+        97
+      ],
+      "table_pages": [
+        50,
+        35,
+        52,
+        87
+      ],
+      "structure_pages": [
+        16,
+        97,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "protected_pages": [
+        27,
+        50,
+        51,
+        97,
+        87
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 9.03,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_04854",
+      "company": "General Mills",
+      "doc_name": "GENERALMILLS_2020_10K",
+      "question": "According to the information provided in the statement of cash flows, what is the FY2020 free cash flow (FCF) for General Mills? FCF here is defined as: (cash from operations - capex). Answer in USD millions.",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning",
+      "ground_truth_answer": "$3215.00",
+      "ground_truth_pages": [
+        52
+      ],
+      "retrieved_pages_top5": [
+        17,
+        52,
+        53,
+        57,
+        18
+      ],
+      "all_retrieved_pages": [
+        17,
+        52,
+        53,
+        57,
+        18
+      ],
+      "generated_answer": "To calculate the FY2020 free cash flow (FCF) for General Mills, using the definition (cash from operations - capex) and information from the statement of cash flows:\n\n1.  **Cash from operations (Net cash provided by operating activities) for FY2020:**\n    From the \"Consolidated Statements of Cash Flows\" on page 52, \"Net cash provided by operating activities\" for 2020 is **3,676.2** million USD.\n\n2.  **Capital expenditures (capex) for FY2020:**\n    From the \"Consolidated Statements of Cash Flows\" on page 52, under \"Cash Flows - Investing Activities\", the line item \"Purchases of land, buildings, and equipment\" represents capital expenditures. For 2020, this amount is **(460.8)** million USD. When calculating FCF, capital expenditures are subtracted as a positive value representing the investment, so we use 460.8 million USD.\n\n3.  **Calculate FCF:**\n    FCF = Cash from operations - Capex\n    FCF = 3,676.2 million USD - 460.8 million USD\n    FCF = **3,215.4** million USD\n\nTherefore, the FY2020 free cash flow for General Mills is **3,215.4 million USD**.\n\nThe final answer is $\\boxed{\\text{3,215.4}}$",
+      "confidence": "medium",
+      "bm25_pages": [
+        17,
+        37,
+        52,
+        27,
+        95
+      ],
+      "table_pages": [
+        57,
+        35,
+        52,
+        87
+      ],
+      "structure_pages": [
+        16,
+        97,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "protected_pages": [
+        17,
+        52,
+        53,
+        57,
+        18
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 22.63,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 2,
+    "page_accuracy": 0.0,
+    "recall@5": 1.0,
+    "mrr@5": 0.5,
+    "hit@5": 1.0
+  }
+}

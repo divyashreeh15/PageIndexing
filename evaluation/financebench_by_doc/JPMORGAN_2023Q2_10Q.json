@@ -1,0 +1,64 @@
+{
+  "doc_name": "JPMORGAN_2023Q2_10Q",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_02049",
+      "company": "JPMorgan",
+      "doc_name": "JPMORGAN_2023Q2_10Q",
+      "question": "Looking at VaR, did the risk that JPM faced in the second fiscal quarter of 2023 decrease compared to the same period in the prior year?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "Yes. It decreased.",
+      "ground_truth_pages": [
+        85
+      ],
+      "retrieved_pages_top5": [
+        85,
+        54,
+        8,
+        4,
+        12
+      ],
+      "all_retrieved_pages": [
+        85,
+        54,
+        8,
+        4,
+        12
+      ],
+      "generated_answer": "Yes, the risk that JPM faced in the second fiscal quarter of 2023 decreased compared to the same period in the prior year, as indicated by the Average Total VaR.\n\nThe Average Total VaR for the three months ended June 30, 2023, was $47 million, compared to $54 million for the three months ended June 30, 2022 (page 85). This represents a decrease of $7 million. The document explicitly states, \"Average total VaR decreased by $7 million for the three months ended June 30, 2023, compared with the same period in the prior year predominantly driven by risk reductions impacting Credit Portfolio VaR as well as fixed income\" (page 85).\n\nKey figures:\n*   Average Total VaR for Q2 2023: $47 million (page 85)\n*   Average Total VaR for Q2 2022: $54 million (page 85)",
+      "confidence": "medium",
+      "bm25_pages": [
+        85,
+        4,
+        67,
+        31,
+        54
+      ],
+      "table_pages": [
+        210,
+        85,
+        98
+      ],
+      "structure_pages": [
+        209
+      ],
+      "protected_pages": [
+        85
+      ],
+      "page_accuracy": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "hit@5": 1.0,
+      "latency_sec": 9.94,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "hit@5": 1.0
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "doc_name": "AMERICANWATERWORKS_2021_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_04254",
+      "company": "American Water Works",
+      "doc_name": "AMERICANWATERWORKS_2021_10K",
+      "question": "Basing your judgments off of the cash flow statement and the income statement, what is American Water Works's FY2021 unadjusted operating income + depreciation and amortization from the cash flow statement (unadjusted EBITDA) in USD millions?",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning",
+      "ground_truth_answer": "$1832.00",
+      "ground_truth_pages": [
+        86,
+        88
+      ],
+      "retrieved_pages_top5": [
+        137,
+        88,
+        89,
+        86,
+        69
+      ],
+      "all_retrieved_pages": [
+        137,
+        88,
+        89,
+        86,
+        69
+      ],
+      "generated_answer": "American Water Works's FY2021 unadjusted operating income was $1,196 million (page 86). The depreciation and amortization from the cash flow statement for FY2021 was $636 million (page 88). \n\nTo calculate the unadjusted operating income + depreciation and amortization (unadjusted EBITDA), we add these two figures:\n$1,196 million + $636 million = $1,832 million.",
+      "confidence": "high",
+      "bm25_pages": [
+        137,
+        86,
+        69,
+        88,
+        63
+      ],
+      "table_pages": [
+        69,
+        86,
+        55,
+        88,
+        63
+      ],
+      "structure_pages": [
+        82,
+        83,
+        84,
+        85,
+        86,
+        88
+      ],
+      "protected_pages": [
+        137,
+        88,
+        89,
+        86,
+        69
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 11.81,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 0.0,
+    "recall@5": 1.0,
+    "mrr@5": 0.5,
+    "hit@5": 1.0
+  }
+}

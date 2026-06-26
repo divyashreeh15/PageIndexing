@@ -1,0 +1,140 @@
+{
+  "doc_name": "ADOBE_2022_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_00438",
+      "company": "Adobe",
+      "doc_name": "ADOBE_2022_10K",
+      "question": "Does Adobe have an improving operating margin profile as of FY2022? If operating margin is not a useful metric for a company like this, then state that and explain why.",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Numerical reasoning OR information extraction",
+      "ground_truth_answer": "No the operating margins of Adobe have recently declined from 36.8% in FY 2021 to 34.6% in FY2022. A drop by 2.2% in a year.",
+      "ground_truth_pages": [
+        54
+      ],
+      "retrieved_pages_top5": [
+        45,
+        37,
+        57,
+        23,
+        89
+      ],
+      "all_retrieved_pages": [
+        45,
+        37,
+        57,
+        23,
+        89
+      ],
+      "generated_answer": "Adobe's operating margin profile was not improving as of FY2022. The operating margin for FY2022 was 34.63% ($6,098 million operating income / $17,606 million total revenue, page 54). This is a decrease from FY2021, which had an operating margin of 36.76% ($5,802 million operating income / $15,785 million total revenue, page 54). In FY2020, the operating margin was 32.93% ($4,237 million operating income / $12,868 million total revenue, page 54). While the margin improved from FY2020 to FY2021, it declined in FY2022, indicating a non-improving trend as of FY2022.\n\nOperating margin is a useful metric for a company like Adobe. The document explicitly mentions \"profit margin\" and \"operating margins\" as relevant indicators. For instance, it notes that expanding generative AI \"could impact our profit margin\" (page 23) and that unauthorized disclosure of source code could \"adversely affect our revenue and operating margins\" (page 29). Furthermore, \"margins\" are identified as a key performance metric that can influence the market price of the company's stock (page 33). The company's focus on \"software-based subscription revenue\" (page 37) typically makes operating margin a pertinent measure of its operational efficiency and profitability.",
+      "confidence": "high",
+      "bm25_pages": [
+        45,
+        77,
+        43,
+        33,
+        37
+      ],
+      "table_pages": [
+        2,
+        78,
+        53,
+        56,
+        57
+      ],
+      "structure_pages": [
+        36,
+        49,
+        52,
+        91,
+        88,
+        37,
+        38,
+        39
+      ],
+      "protected_pages": [
+        45,
+        37,
+        57
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "hit@5": 0.0,
+      "latency_sec": 18.29,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_00591",
+      "company": "Adobe",
+      "doc_name": "ADOBE_2022_10K",
+      "question": "Does Adobe have an improving Free cashflow conversion as of FY2022?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "Yes, the FCF conversion (using net income as the denominator) for Adobe has improved by ~13% from 143% in 2021 to 156% in 2022",
+      "ground_truth_pages": [
+        57
+      ],
+      "retrieved_pages_top5": [
+        6,
+        47,
+        48,
+        37,
+        39
+      ],
+      "all_retrieved_pages": [
+        6,
+        47,
+        48,
+        37,
+        39
+      ],
+      "generated_answer": "Yes, Adobe has an improving Free Cash Flow conversion as of FY2022. The Free Cash Flow conversion for Fiscal Year 2022 was 155.51%, calculated as Free Cash Flow of $7,396 million divided by Net Income of $4,756 million. This compares to a Free Cash Flow conversion of 142.72% for Fiscal Year 2021, calculated as Free Cash Flow of $6,882 million divided by Net Income of $4,822 million. The increase from 142.72% to 155.51% indicates an improvement.\n\n**Calculations:**\n* **Fiscal Year 2022:**\n * Net cash provided by operating activities: $7,838 million (page 57)\n * Purchases of property and equipment: $442 million (page 57)\n * Net income: $4,756 million (page 57)\n * Free Cash Flow = $7,838 million - $442 million = $7,396 million\n * Free Cash Flow Conversion = ($7,396 million / $4,756 million) * 100% = 155.51%\n\n* **Fiscal Year 2021:**\n * Net cash provided by operating activities: $7,230 million (page 57)\n * Purchases of property and equipment: $348 million (page 57)\n * Net income: $4,822 million (page 57)\n * Free Cash Flow = $7,230 million - $348 million = $6,882 million\n * Free Cash Flow Conversion = ($6,882 million / $4,822 million) * 100% = 142.72%",
+      "confidence": "high",
+      "bm25_pages": [
+        6,
+        12,
+        5,
+        9,
+        11
+      ],
+      "table_pages": [
+        44,
+        78,
+        53,
+        56,
+        57
+      ],
+      "structure_pages": [
+        36,
+        49,
+        52,
+        54,
+        37,
+        38,
+        39,
+        40
+      ],
+      "protected_pages": [
+        6,
+        47,
+        48,
+        37,
+        39
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "hit@5": 0.0,
+      "latency_sec": 15.76,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 2,
+    "page_accuracy": 0.0,
+    "recall@5": 0.0,
+    "mrr@5": 0.0,
+    "hit@5": 0.0
+  }
+}

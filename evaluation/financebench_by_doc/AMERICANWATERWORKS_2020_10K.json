@@ -1,0 +1,77 @@
+{
+  "doc_name": "AMERICANWATERWORKS_2020_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_05718",
+      "company": "American Water Works",
+      "doc_name": "AMERICANWATERWORKS_2020_10K",
+      "question": "How much (in USD billions) did American Water Works pay out in cash dividends for FY2020? Compute or extract the answer by primarily using the details outlined in the statement of cash flows.",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Information extraction",
+      "ground_truth_answer": "$0.40",
+      "ground_truth_pages": [
+        86
+      ],
+      "retrieved_pages_top5": [
+        106,
+        86,
+        87,
+        50,
+        68
+      ],
+      "all_retrieved_pages": [
+        106,
+        86,
+        87,
+        50,
+        68
+      ],
+      "generated_answer": "American Water Works paid out $0.389 billion in cash dividends for FY2020. This is based on the 'Dividends paid' line item of (389) (in millions) in the Consolidated Statements of Cash Flows for the year ended December 31, 2020 (page 86). This figure is also confirmed in the summary of cash flows from financing activities (page 68) and explicitly stated as '$389 million' in the 'Dividends and Distributions' section (page 106).",
+      "confidence": "high",
+      "bm25_pages": [
+        106,
+        50,
+        86,
+        68,
+        39
+      ],
+      "table_pages": [
+        66,
+        68,
+        50,
+        85,
+        86
+      ],
+      "structure_pages": [
+        86,
+        88,
+        131,
+        105,
+        89,
+        90,
+        91,
+        92
+      ],
+      "protected_pages": [
+        106,
+        86,
+        87,
+        50,
+        68
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 9.81,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 0.0,
+    "recall@5": 1.0,
+    "mrr@5": 0.5,
+    "hit@5": 1.0
+  }
+}

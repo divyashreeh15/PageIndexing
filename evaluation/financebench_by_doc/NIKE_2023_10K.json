@@ -1,0 +1,67 @@
+{
+  "doc_name": "NIKE_2023_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_01163",
+      "company": "Nike",
+      "doc_name": "NIKE_2023_10K",
+      "question": "Among operations, investing, and financing activities, which brought in the most (or lost the least) cash flow for Nike in FY2023?",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Numerical reasoning",
+      "ground_truth_answer": "Among the three, cash flow from operations was the highest for Nike in FY2023.",
+      "ground_truth_pages": [
+        62
+      ],
+      "retrieved_pages_top5": [
+        62,
+        83,
+        49,
+        50,
+        84
+      ],
+      "all_retrieved_pages": [
+        62,
+        83,
+        49,
+        50,
+        84
+      ],
+      "generated_answer": "In fiscal year 2023, cash provided by operations brought in the most cash flow for Nike, totaling $5,188 million. Cash provided (used) by investing activities resulted in an outflow of $(1,524) million, and cash provided (used) by financing activities resulted in an outflow of $(4,836) million. Therefore, operations brought in the most cash flow. (Page 62)",
+      "confidence": "high",
+      "bm25_pages": [
+        62,
+        48,
+        69,
+        93,
+        49
+      ],
+      "table_pages": [
+        80,
+        74,
+        83,
+        29
+      ],
+      "structure_pages": [
+        62,
+        63
+      ],
+      "protected_pages": [
+        62,
+        83
+      ],
+      "page_accuracy": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "hit@5": 1.0,
+      "latency_sec": 8.53,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "hit@5": 1.0
+  }
+}

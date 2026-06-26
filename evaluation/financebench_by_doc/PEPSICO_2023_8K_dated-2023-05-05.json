@@ -1,0 +1,62 @@
+{
+  "doc_name": "PEPSICO_2023_8K_dated-2023-05-05",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_01482",
+      "company": "PepsiCo",
+      "doc_name": "PEPSICO_2023_8K_dated-2023-05-05",
+      "question": "At the Pepsico AGM held on May 3, 2023, what was the outcome of the shareholder vote on the shareholder proposal for a congruency report by Pepsico on net-zero emissions policies?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "The shareholder proposal for a congruency report by Pepsico on net-zero emissions policies was defeated.",
+      "ground_truth_pages": [
+        4
+      ],
+      "retrieved_pages_top5": [
+        4,
+        3,
+        5,
+        1,
+        2
+      ],
+      "all_retrieved_pages": [
+        4,
+        3,
+        5,
+        1,
+        2
+      ],
+      "generated_answer": "The shareholder proposal for a congruency report by Pepsico on net-zero emissions policies was defeated (page 4). The votes were 19,718,780 For and 23,200,321 Abstain (page 4). The number of votes Against and Broker Non-Votes are not provided in the document context for this proposal.",
+      "confidence": "medium",
+      "bm25_pages": [
+        4,
+        3,
+        2,
+        1,
+        5
+      ],
+      "table_pages": [
+        3,
+        4
+      ],
+      "structure_pages": [],
+      "protected_pages": [
+        4,
+        3
+      ],
+      "page_accuracy": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "hit@5": 1.0,
+      "latency_sec": 16.37,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "hit@5": 1.0
+  }
+}

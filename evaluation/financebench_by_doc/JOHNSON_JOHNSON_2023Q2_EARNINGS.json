@@ -1,0 +1,74 @@
+{
+  "doc_name": "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_01487",
+      "company": "Johnson & Johnson",
+      "doc_name": "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+      "question": "Did JnJ's net earnings as a percent of sales increase in Q2 of FY2023 compared to Q2 of FY2022?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "Yes, net earnings as a percent of sales increased from 20% in Q2 of FY2022 to 20.1% in Q2 of FY2023.",
+      "ground_truth_pages": [
+        10
+      ],
+      "retrieved_pages_top5": [
+        10,
+        1,
+        5,
+        11,
+        22
+      ],
+      "all_retrieved_pages": [
+        10,
+        1,
+        5,
+        11,
+        22
+      ],
+      "generated_answer": "Yes, JnJ's net earnings as a percent of sales increased in Q2 of FY2023 compared to Q2 of FY2022. In Q2 of FY2023, net earnings as a percent of sales was 20.1%, compared to 20.0% in Q2 of FY2022 (page 10).",
+      "confidence": "high",
+      "bm25_pages": [
+        10,
+        11,
+        12,
+        1,
+        24
+      ],
+      "table_pages": [
+        1,
+        13,
+        4,
+        5
+      ],
+      "structure_pages": [
+        1,
+        24,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "protected_pages": [
+        10,
+        1,
+        5
+      ],
+      "page_accuracy": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "hit@5": 1.0,
+      "latency_sec": 10.9,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "hit@5": 1.0
+  }
+}

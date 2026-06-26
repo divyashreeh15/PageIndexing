@@ -1,0 +1,66 @@
+{
+  "doc_name": "JPMORGAN_2022Q2_10Q",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_00394",
+      "company": "JPMorgan",
+      "doc_name": "JPMORGAN_2022Q2_10Q",
+      "question": "In 2022 Q2, which of JPM's business segments had the highest net income?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "Corporate & Investment Bank. Its net income was $3725 million.",
+      "ground_truth_pages": [
+        21
+      ],
+      "retrieved_pages_top5": [
+        177,
+        88,
+        89,
+        10,
+        7
+      ],
+      "all_retrieved_pages": [
+        177,
+        88,
+        89,
+        10,
+        7
+      ],
+      "generated_answer": "In 2022 Q2, the Corporate & Investment Bank business segment had the highest net income, with $3,725,000,000 (page 177).",
+      "confidence": "high",
+      "bm25_pages": [
+        177,
+        20,
+        10,
+        33,
+        4
+      ],
+      "table_pages": [
+        64,
+        15,
+        80,
+        113,
+        90
+      ],
+      "structure_pages": [],
+      "protected_pages": [
+        177,
+        88,
+        89
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "hit@5": 0.0,
+      "latency_sec": 12.14,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 0.0,
+    "recall@5": 0.0,
+    "mrr@5": 0.0,
+    "hit@5": 0.0
+  }
+}

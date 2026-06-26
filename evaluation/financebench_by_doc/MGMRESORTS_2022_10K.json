@@ -1,0 +1,75 @@
+{
+  "doc_name": "MGMRESORTS_2022_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_01254",
+      "company": "MGM Resorts",
+      "doc_name": "MGMRESORTS_2022_10K",
+      "question": "Has MGM Resorts paid dividends to common shareholders in FY2022?",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Information extraction",
+      "ground_truth_answer": "Yes. MGM maintained 0.01$ per share annual dividend through out FY 2022.",
+      "ground_truth_pages": [
+        32
+      ],
+      "retrieved_pages_top5": [
+        64,
+        32,
+        62,
+        97,
+        48
+      ],
+      "all_retrieved_pages": [
+        64,
+        32,
+        62,
+        97,
+        48
+      ],
+      "generated_answer": "Yes, MGM Resorts paid dividends to common shareholders in FY2022. The company paid $4,048,000 in dividends to common shareholders in FY2022 (page 62, page 64). This corresponds to an annual dividend of $0.01 per share, which the company maintained throughout 2022 (page 32).",
+      "confidence": "high",
+      "bm25_pages": [
+        64,
+        32,
+        48,
+        47,
+        62
+      ],
+      "table_pages": [
+        64,
+        66,
+        45,
+        59,
+        62
+      ],
+      "structure_pages": [
+        32,
+        33,
+        34,
+        52,
+        62,
+        63,
+        35,
+        36
+      ],
+      "protected_pages": [
+        64,
+        32,
+        62
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 10.26,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 0.0,
+    "recall@5": 1.0,
+    "mrr@5": 0.5,
+    "hit@5": 1.0
+  }
+}

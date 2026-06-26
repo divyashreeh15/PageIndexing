@@ -1,0 +1,227 @@
+[
+  {
+    "financebench_id": "financebench_id_03029",
+    "verdict": "correct",
+    "reason": "The generated answer correctly identifies the FY2018 capital expenditure amount as $1,577 million, which matches the ground truth value of $1577.00. The additional context provided in the generated answer is acceptable."
+  },
+  {
+    "financebench_id": "financebench_id_04672",
+    "verdict": "incorrect",
+    "reason": ""
+  },
+  {
+    "financebench_id": "financebench_id_00499",
+    "verdict": "incorrect",
+    "reason": ""
+  },
+  {
+    "financebench_id": "financebench_id_01226",
+    "verdict": "correct",
+    "reason": ""
+  },
+  {
+    "financebench_id": "financebench_id_01865",
+    "verdict": "incorrect",
+    "reason": ""
+  },
+  {
+    "financebench_id": "financebench_id_00807",
+    "verdict": "incorrect",
+    "reason": ""
+  },
+  {
+    "financebench_id": "financebench_id_00941",
+    "verdict": "correct",
+    "reason": "The generated answer correctly identifies all three debt securities (1.500% Notes due 2026, 1.750% Notes due 2030, and 1.500% Notes due 2031) along with their correct trading symbols and the exchange (New York Stock Exchange), matching all key facts in the ground truth. The additional context regarding Section 12(b) and the document location is accurate and does not detract from the correctness of the core answer."
+  },
+  {
+    "financebench_id": "financebench_id_01858",
+    "verdict": "correct",
+    "reason": ""
+  },
+  {
+    "financebench_id": "financebench_id_02987",
+    "verdict": "incorrect",
+    "reason": ""
+  },
+  {
+    "financebench_id": "financebench_id_07966",
+    "verdict": "correct",
+    "reason": ""
+  },
+  {
+    "financebench_id": "financebench_id_04735",
+    "verdict": "correct",
+    "reason": "The generated answer correctly identifies the formula, retrieves the correct financial figures for cash from operations and total current liabilities for FY2015, performs the calculation accurately ($1,469,502,000 / $2,213,556,000 = 0.6638...), and rounds the final result to two decimal places (0.66), which perfectly matches the ground truth answer."
+  },
+  {
+    "financebench_id": "financebench_id_07507",
+    "verdict": "correct",
+    "reason": ""
+  },
+  {
+    "financebench_id": "financebench_id_03856",
+    "verdict": "correct",
+    "reason": "The generated answer correctly identifies the cash from operations and total current liabilities for FY2017, performs the correct calculation ($2,912,853,000 / $3,527,457,000 = 0.8258), and rounds the result to two decimal places (0.83), which perfectly matches the ground truth answer."
+  },
+  {
+    "financebench_id": "financebench_id_00438",
+    "verdict": "incorrect",
+    "reason": ""
+  },
+  {
+    "financebench_id": "financebench_id_00591",
+    "verdict": "incorrect",
+    "reason": ""
+  },
+  {
+    "financebench_id": "financebench_id_01319",
+    "verdict": "correct",
+    "reason": "The generated answer correctly states that the quantity of restructuring costs is 0, matching the ground truth. It also provides additional, accurate context and explanation, which is acceptable according to the rules."
+  },
+  {
+    "financebench_id": "financebench_id_00540",
+    "verdict": "incorrect",
+    "reason": ""
+  },
+  {
+    "financebench_id": "financebench_id_10420",
+    "verdict": "correct",
+    "reason": ""
+  },
+  {
+    "financebench_id": "financebench_id_06655",
+    "verdict": "correct",
+    "reason": ""
+  },
+  {
+    "financebench_id": "financebench_id_08135",
+    "verdict": "correct",
+    "reason": "The generated answer correctly calculates the year-over-year change in revenue as 30.8%, which matches the ground truth answer exactly, including the rounding to one decimal place."
+  },
+  {
+    "financebench_id": "financebench_id_08286",
+    "verdict": "correct",
+    "reason": "The generated answer correctly identifies Amazon's FY2019 net income attributable to shareholders as $11,588 million, which matches the ground truth value of $11588.00. The additional context provided in the generated answer does not detract from its correctness."
+  },
+  {
+    "financebench_id": "financebench_id_03882",
+    "verdict": "correct",
+    "reason": "The generated answer provides $1,615.9 million, which rounds to $1,616 million, matching the ground truth value. The difference is due to slight rounding, which is permitted by the rules."
+  },
+  {
+    "financebench_id": "financebench_id_01935",
+    "verdict": "correct",
+    "reason": ""
+  },
+  {
+    "financebench_id": "financebench_id_00799",
+    "verdict": "incorrect",
+    "reason": ""
+  },
+  {
+    "financebench_id": "financebench_id_01079",
+    "verdict": "correct",
+    "reason": ""
+  },
+  {
+    "financebench_id": "financebench_id_01148",
+    "verdict": "correct",
+    "reason": "The ground truth states Amcor is in 'packaging production'. The generated answer correctly identifies 'packaging industry' and 'production of responsible packaging', which aligns with the ground truth. The additional details provided in the generated answer do not make it incorrect."
+  },
+  {
+    "financebench_id": "financebench_id_00684",
+    "verdict": "correct",
+    "reason": ""
+  },
+  {
+    "financebench_id": "financebench_id_01936",
+    "verdict": "correct",
+    "reason": ""
+  },
+  {
+    "financebench_id": "financebench_id_01928",
+    "verdict": "correct",
+    "reason": ""
+  },
+  {
+    "financebench_id": "financebench_id_01930",
+    "verdict": "correct",
+    "reason": ""
+  },
+  {
+    "financebench_id": "financebench_id_03069",
+    "verdict": "correct",
+    "reason": "The generated answer calculates 4.184%, which rounds to 4.2% when rounded to one decimal place, matching the ground truth. This falls under the rule for slightly different rounding."
+  },
+  {
+    "financebench_id": "financebench_id_00222",
+    "verdict": "incorrect",
+    "reason": ""
+  },
+  {
+    "financebench_id": "financebench_id_00995",
+    "verdict": "correct",
+    "reason": ""
+  },
+  {
+    "financebench_id": "financebench_id_01198",
+    "verdict": "correct",
+    "reason": "The generated answer includes all the key drivers mentioned in the ground truth: higher sales of EPYC server processors, higher semi-custom product sales, and the inclusion of Xilinx embedded product sales. It provides additional detail and context, which is acceptable according to the rules ('even with extra explanation')."
+  },
+  {
+    "financebench_id": "financebench_id_00917",
+    "verdict": "correct",
+    "reason": ""
+  },
+  {
+    "financebench_id": "financebench_id_01279",
+    "verdict": "correct",
+    "reason": "The generated answer correctly identifies 'operating activities' as the source of the most cash flow, matching the ground truth. It also provides supporting numerical details which are consistent with the conclusion."
+  },
+  {
+    "financebench_id": "financebench_id_00563",
+    "verdict": "correct",
+    "reason": ""
+  },
+  {
+    "financebench_id": "financebench_id_00757",
+    "verdict": "incorrect",
+    "reason": "The generated answer explicitly states 'LLM was rate-limited and could not generate an answer,' which falls under the INCORRECT rule: 'If the answer says it cannot find the information or refuses to answer.' It did not provide a direct answer to the question, unlike the ground truth which states 'Yes' and provides the relevant details."
+  },
+  {
+    "financebench_id": "financebench_id_00476",
+    "verdict": "incorrect",
+    "reason": "The generated answer explicitly states 'LLM was rate-limited and could not generate an answer,' which falls under the rule 'INCORRECT: If the answer says it cannot find the information or refuses to answer.' It did not provide a direct answer to the question, unlike the ground truth which definitively states 'There are none.'"
+  },
+  {
+    "financebench_id": "financebench_id_01028",
+    "verdict": "incorrect",
+    "reason": "The generated answer explicitly states that the LLM 'could not generate an answer', which directly violates the INCORRECT rule: 'If the answer says it cannot find the information or refuses to answer'. Although it provides a table with specific countries, it does not synthesize this into the high-level geographical regions (United States, EMEA, APAC, and LACC) as requested by the question and provided in the ground truth."
+  },
+  {
+    "financebench_id": "financebench_id_00723",
+    "verdict": "incorrect",
+    "reason": "The generated answer explicitly states that it 'could not generate an answer', which directly violates the rule 'INCORRECT: If the answer says it cannot find the information or refuses to answer'. The ground truth provides a direct answer to the question regarding the usefulness of operating margin for AMEX, which the generated answer fails to do."
+  },
+  {
+    "financebench_id": "financebench_id_00720",
+    "verdict": "incorrect",
+    "reason": "The generated answer explicitly states 'LLM was rate-limited and could not generate an answer', which directly violates the rule 'INCORRECT: If the answer says it cannot find the information or refuses to answer'. The ground truth provides the correct information that performance is not measured through gross margin for American Express, which the generated answer completely misses."
+  },
+  {
+    "financebench_id": "financebench_id_01351",
+    "verdict": "incorrect",
+    "reason": "The generated answer explicitly states that the 'LLM was rate-limited and could not generate an answer,' which falls under the INCORRECT rule: 'If the answer says it cannot find the information or refuses to answer.' It did not provide the effective tax rates or their change, unlike the ground truth."
+  },
+  {
+    "financebench_id": "financebench_id_01964",
+    "verdict": "incorrect",
+    "reason": "The generated answer explicitly states 'LLM was rate-limited and could not generate an answer,' which falls under the rule 'INCORRECT: If the answer says it cannot find the information or refuses to answer.' It did not provide the correct answer 'Customer deposits' and the table provided is not relevant to the question about liabilities on a balance sheet."
+  },
+  {
+    "financebench_id": "financebench_id_01981",
+    "verdict": "incorrect",
+    "reason": "The generated answer explicitly states 'LLM was rate-limited and could not generate an answer', which means it failed to provide a direct answer to the question. According to the rules, if the answer says it cannot find the information or refuses to answer, it is INCORRECT."
+  }
+]

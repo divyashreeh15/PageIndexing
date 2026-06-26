@@ -1,0 +1,69 @@
+{
+  "doc_name": "BLOCK_2016_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_04660",
+      "company": "Block",
+      "doc_name": "BLOCK_2016_10K",
+      "question": "Considering the data in the balance sheet, what is Block's (formerly known as Square) FY2016 working capital ratio? Define working capital ratio as total current assets divided by total current liabilities. Round your answer to two decimal places.",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning",
+      "ground_truth_answer": "1.73",
+      "ground_truth_pages": [
+        68
+      ],
+      "retrieved_pages_top5": [
+        68,
+        73,
+        103,
+        80,
+        41
+      ],
+      "all_retrieved_pages": [
+        68,
+        73,
+        103,
+        80,
+        41
+      ],
+      "generated_answer": "Block's (formerly known as Square) FY2016 working capital ratio is 1.73. This is calculated by dividing Total current assets of $1,001,425 (in thousands) by Total current liabilities of $577,464 (in thousands), both found on page 68. The calculation is 1,001,425 / 577,464 = 1.73419..., which rounds to 1.73.",
+      "confidence": "high",
+      "bm25_pages": [
+        68,
+        61,
+        92,
+        73,
+        60
+      ],
+      "table_pages": [
+        68,
+        69,
+        103,
+        40,
+        73
+      ],
+      "structure_pages": [
+        65,
+        68
+      ],
+      "protected_pages": [
+        68,
+        73,
+        103
+      ],
+      "page_accuracy": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "hit@5": 1.0,
+      "latency_sec": 10.14,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "hit@5": 1.0
+  }
+}

@@ -1,0 +1,457 @@
+{
+  "doc_name": "BOEING_2022_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_00517",
+      "company": "Boeing",
+      "doc_name": "BOEING_2022_10K",
+      "question": "Are there any product categories / service categories that represent more than 20% of Boeing's revenue for FY2022?",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Logical reasoning (based on numerical reasoning)",
+      "ground_truth_answer": "Yes. Boeing has product and service categories that represent more than 20% of Boeing's revenue for FY2022. These categories are Commercial Airplanes which comprises 39% of total revenue, Defence which comprises 35% of total revenue and Services which comprises 26% of total revenue.",
+      "ground_truth_pages": [
+        62
+      ],
+      "retrieved_pages_top5": [
+        116,
+        54,
+        55,
+        24,
+        62
+      ],
+      "all_retrieved_pages": [
+        116,
+        54,
+        55,
+        24,
+        62
+      ],
+      "generated_answer": "Yes, for the fiscal year 2022, three product/service categories represented more than 20% of Boeing's total revenue of $66,608 million (page 62):\n\n1. **Commercial Airplanes** generated $25,867 million in revenue (page 62), which is 38.83% of total revenue.\n2. **Defense, Space & Security** generated $23,162 million in revenue (page 62), which is 34.77% of total revenue.\n3. **Global Services** generated $17,611 million in revenue (page 62), which is 26.44% of total revenue.",
+      "confidence": "high",
+      "bm25_pages": [
+        116,
+        83,
+        64,
+        50,
+        114
+      ],
+      "table_pages": [
+        55,
+        56,
+        59,
+        61,
+        62
+      ],
+      "structure_pages": [
+        22,
+        52,
+        113,
+        125,
+        23,
+        24,
+        25,
+        26
+      ],
+      "protected_pages": [
+        116,
+        54,
+        55,
+        24,
+        62
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.2,
+      "hit@5": 1.0,
+      "latency_sec": 20.13,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_01091",
+      "company": "Boeing",
+      "doc_name": "BOEING_2022_10K",
+      "question": "Has Boeing reported any materially important ongoing legal battles from FY2022?",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Information extraction",
+      "ground_truth_answer": "Yes. Multiple lawsuits have been filed against Boeing resulting from a 2018 Lion Air crash and a 2019 Ethiopian Airlines crash.",
+      "ground_truth_pages": [
+        113
+      ],
+      "retrieved_pages_top5": [
+        4,
+        24,
+        90,
+        188,
+        187
+      ],
+      "all_retrieved_pages": [
+        4,
+        24,
+        90,
+        188,
+        187
+      ],
+      "generated_answer": "Yes, Boeing has reported a materially important ongoing legal dispute from FY2022.\n\nThe company's \"Note 13. Liabilities, Commitments and Contingencies\" section details \"Recoverable Costs on Government Contracts.\" For FY2022, the document states: \"Our final incurred costs for each year are subject to audit and review for allowability by the U.S. government, which can result in payment demands related to costs they believe should be disallowed. We work with the U.S. government to assess the merits of claims and where appropriate reserve for amounts disputed. If we are unable to satisfactorily resolve disputed costs, we could be required to record an earnings charge and/or provide refunds to the U.S. government\" (page 90).\n\nThis describes an ongoing process of legal dispute with the U.S. government concerning cost allowability on contracts, involving \"payment demands\" and \"claims,\" which could lead to material financial consequences such as \"earnings charge and/or provide refunds.\"\n\n**Key figures:** The document does not provide a specific dollar amount for the total potential liability or earnings charge related to these specific \"disputed costs\" or \"claims\" for FY2022, but it highlights the ongoing nature and potential materiality of these disputes.\n\n**Source Pages:** page 90",
+      "confidence": "medium",
+      "bm25_pages": [
+        4,
+        8,
+        126,
+        188,
+        187
+      ],
+      "table_pages": [
+        49,
+        55,
+        24,
+        27,
+        62
+      ],
+      "structure_pages": [
+        20,
+        87,
+        88,
+        89,
+        90,
+        91,
+        112
+      ],
+      "protected_pages": [
+        4,
+        24,
+        90
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "hit@5": 0.0,
+      "latency_sec": 30.14,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_00678",
+      "company": "Boeing",
+      "doc_name": "BOEING_2022_10K",
+      "question": "Does Boeing have an improving gross margin profile as of FY2022? If gross margin is not a useful metric for a company like this, then state that and explain why.",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Numerical reasoning OR information extraction",
+      "ground_truth_answer": "Yes. Boeing has an improving gross margin profile as of FY2022. Gross profit improved from $3,017 million in FY2021 to $3,502 million in FY2022. Gross margin % improved from 4.8% in FY2021 to 5.3% in FY2022.",
+      "ground_truth_pages": [
+        55
+      ],
+      "retrieved_pages_top5": [
+        51,
+        54,
+        55,
+        96,
+        113
+      ],
+      "all_retrieved_pages": [
+        51,
+        54,
+        55,
+        96,
+        113
+      ],
+      "generated_answer": "Yes, Boeing has an improving gross margin profile as of FY2022. \n\nTo determine the gross margin, we use the formula: (Total Revenues - Total Costs and Expenses) / Total Revenues.\n\n* **For FY2022:** Total revenues were $66,608 million and Total costs and expenses were $63,106 million (page 55). This results in a Gross Profit of $3,502 million ($66,608 million - $63,106 million), leading to a Gross Margin of 5.2576% ($3,502 million / $66,608 million).\n* **For FY2021:** Total revenues were $62,286 million and Total costs and expenses were $59,269 million (page 55). This results in a Gross Profit of $3,017 million ($62,286 million - $59,269 million), leading to a Gross Margin of 4.8439% ($3,017 million / $62,286 million).\n* **For FY2020:** Total revenues were $58,158 million and Total costs and expenses were $63,843 million (page 55). This results in a Gross Profit of ($5,685) million ($58,158 million - $63,843 million), leading to a Gross Margin of -9.7750% ($-5,685 million / $58,158 million).\n\nThe gross margin has improved from a negative 9.7750% in FY2020 to a positive 4.8439% in FY2021, and further improved to 5.2576% in FY2022, indicating an improving gross margin profile.\n\nGross margin is a useful metric for Boeing. The company's management discussion explicitly refers to \"program gross profit margins\" and \"gross margins\" for specific aircraft programs like the 777X and 787. For example, the document states that \"Changes in estimates of program gross profit margins are normally recognized on a prospective basis\" (page 51) and that the 777X program had \"near break-even gross margins at December 31,2022\" (page 51, 35). It also notes that an \"increase in the accounting quantity improved the program's profit margin\" for the 787 program (page 51, 35). Furthermore, the accounting quantity is described as a \"key determinant of the gross margins we recognize on sales of individual airplanes throughout a program's life\" (page 32). These references demonstrate that gross margin is a relevant and actively monitored metric for Boeing.",
+      "confidence": "high",
+      "bm25_pages": [
+        51,
+        50,
+        35,
+        79,
+        84
+      ],
+      "table_pages": [
+        96,
+        56,
+        57,
+        59,
+        61
+      ],
+      "structure_pages": [
+        22,
+        52,
+        66,
+        73,
+        113,
+        125,
+        23,
+        24
+      ],
+      "protected_pages": [
+        51,
+        54,
+        55,
+        96,
+        113
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.3333333333333333,
+      "hit@5": 1.0,
+      "latency_sec": 22.99,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_01290",
+      "company": "Boeing",
+      "doc_name": "BOEING_2022_10K",
+      "question": "Who are the primary customers of Boeing as of FY2022?",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Information extraction OR Logical reasoning",
+      "ground_truth_answer": "Boeing's primary customers as of FY2022 are a limited number of commercial airlines and the US government. The US government accounted for 40% of Boeing's total revenues in FY2022.",
+      "ground_truth_pages": [
+        8,
+        10,
+        14
+      ],
+      "retrieved_pages_top5": [
+        118,
+        81,
+        43,
+        41,
+        19
+      ],
+      "all_retrieved_pages": [
+        118,
+        81,
+        43,
+        41,
+        19
+      ],
+      "generated_answer": "As of FY2022, the primary customers of Boeing include commercial aircraft customers, such as airlines, and the U.S. government.\n\nEvidence for commercial aircraft customers/airlines:\n*   Boeing's customer financing portfolio, which totaled $1,549 million at December 31, 2022, is concentrated among certain customers and across Boeing aircraft product types, most notably 717 and 747-8 aircraft (Page 41). A significant portion of this portfolio is composed of customers with less than investment-grade credit (Page 19, Page 41).\n*   Concessions paid to 737 MAX customers totaled $1.0 billion during 2022 (Page 43).\n*   Chinese customers represent a key component of Boeing's commercial aircraft backlog (Page 29).\n\nEvidence for the U.S. government:\n*   Substantially all contracts at Boeing's Defense, Space & Security (BDS) segment and certain contracts at its Global Services (BGS) segment are long-term contracts with the U.S. government and other customers (Page 27).",
+      "confidence": "medium",
+      "bm25_pages": [
+        118,
+        113,
+        116,
+        41,
+        63
+      ],
+      "table_pages": [
+        55,
+        56,
+        57,
+        59,
+        61
+      ],
+      "structure_pages": [
+        3,
+        7,
+        22,
+        52,
+        81,
+        4,
+        5,
+        6
+      ],
+      "protected_pages": [
+        118,
+        81
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "hit@5": 0.0,
+      "latency_sec": 13.63,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_00464",
+      "company": "Boeing",
+      "doc_name": "BOEING_2022_10K",
+      "question": "Is Boeing's business subject to cyclicality?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "Yes, Boeing's business is subject to cyclicality due to its exposure to the airline industry which is a cyclical industry.",
+      "ground_truth_pages": [
+        8
+      ],
+      "retrieved_pages_top5": [
+        8,
+        3,
+        18,
+        12,
+        156
+      ],
+      "all_retrieved_pages": [
+        8,
+        3,
+        18,
+        12,
+        156
+      ],
+      "generated_answer": "Yes, Boeing's business is subject to cyclicality. The document states that the commercial aircraft market is significantly impacted by market conditions, which are predominantly driven by long-term trends in airline passenger and cargo traffic, sustained economic growth, and political stability. Historically, the airline industry, on which Boeing heavily depends, \"has been cyclical and very competitive and has experienced significant profit swings and constant challenges to be more cost competitive.\" A significant deterioration in the global economic environment or the airline industry could lead to fewer new orders, postponements, or cancellations, resulting in lower revenues, profitability, and cash flows (page 8).",
+      "confidence": "high",
+      "bm25_pages": [
+        8,
+        14,
+        12,
+        168,
+        17
+      ],
+      "table_pages": [
+        55,
+        56,
+        57,
+        59,
+        61
+      ],
+      "structure_pages": [
+        3,
+        7,
+        8,
+        18,
+        22,
+        52,
+        4,
+        5
+      ],
+      "protected_pages": [
+        8,
+        3,
+        18
+      ],
+      "page_accuracy": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "hit@5": 1.0,
+      "latency_sec": 8.67,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_00494",
+      "company": "Boeing",
+      "doc_name": "BOEING_2022_10K",
+      "question": "What production rate changes is Boeing forecasting for FY2023?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "Boeing forecasts an increase in the production rates for the 737, 777X and 787 aircrafts in 2023.",
+      "ground_truth_pages": [
+        9
+      ],
+      "retrieved_pages_top5": [
+        9,
+        59,
+        22,
+        23,
+        35
+      ],
+      "all_retrieved_pages": [
+        9,
+        59,
+        22,
+        23,
+        35
+      ],
+      "generated_answer": "Boeing is forecasting the following production rate changes for FY2023:\n*   **787 program**: Production is currently at low rates and is expected to gradually increase to 5 per month in 2023 (page 9, page 35).\n*   **777X program**: Production is currently paused and is expected to resume in 2023 (page 9).\n*   **737 program**: Production was increased to 31 per month in 2022, and Boeing plans to implement further gradual production rate increases in 2023 based on market demand and supply chain capacity (page 9, page 33).",
+      "confidence": "medium",
+      "bm25_pages": [
+        9,
+        35,
+        53,
+        22,
+        33
+      ],
+      "table_pages": [
+        97,
+        55,
+        56,
+        59,
+        61
+      ],
+      "structure_pages": [
+        3,
+        7,
+        22,
+        52,
+        4,
+        5,
+        6,
+        23
+      ],
+      "protected_pages": [
+        9,
+        59,
+        22
+      ],
+      "page_accuracy": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "hit@5": 1.0,
+      "latency_sec": 9.79,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_00585",
+      "company": "Boeing",
+      "doc_name": "BOEING_2022_10K",
+      "question": "How does Boeing's effective tax rate in FY2022 compare to FY2021?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "Effective tax rate in FY2022 was 0.62%, compared to  -14.76% in FY2021.",
+      "ground_truth_pages": [
+        55
+      ],
+      "retrieved_pages_top5": [
+        77,
+        56,
+        55,
+        43,
+        61
+      ],
+      "all_retrieved_pages": [
+        77,
+        56,
+        55,
+        43,
+        61
+      ],
+      "generated_answer": "Boeing's effective income tax rate in FY2022 was (0.6)% compared to 14.8% in FY2021 (page 24).",
+      "confidence": "high",
+      "bm25_pages": [
+        77,
+        79,
+        67,
+        49,
+        27
+      ],
+      "table_pages": [
+        55,
+        56,
+        57,
+        59,
+        62
+      ],
+      "structure_pages": [
+        22,
+        52,
+        56,
+        58,
+        66,
+        73,
+        23,
+        24
+      ],
+      "protected_pages": [
+        77,
+        56,
+        55
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.3333333333333333,
+      "hit@5": 1.0,
+      "latency_sec": 8.06,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 7,
+    "page_accuracy": 0.2857,
+    "recall@5": 0.7143,
+    "mrr@5": 0.4095,
+    "hit@5": 0.7143
+  }
+}

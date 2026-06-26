@@ -1,0 +1,140 @@
+{
+  "doc_name": "BLOCK_2020_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_03838",
+      "company": "Block",
+      "doc_name": "BLOCK_2020_10K",
+      "question": "What is the FY2019 - FY2020 total revenue growth rate for Block (formerly known as Square)? Answer in units of percents and round to one decimal place. Approach the question asked by assuming the standpoint of an investment banking analyst who only has access to the statement of income.",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning",
+      "ground_truth_answer": "101.5%",
+      "ground_truth_pages": [
+        86
+      ],
+      "retrieved_pages_top5": [
+        137,
+        86,
+        87,
+        68,
+        66
+      ],
+      "all_retrieved_pages": [
+        137,
+        86,
+        87,
+        68,
+        66
+      ],
+      "generated_answer": "Block's total net revenue increased from $4,713,500,000 in FY2019 to $9,497,578,000 in FY2020 (Page 86). This represents a growth rate of 101.5%.",
+      "confidence": "high",
+      "bm25_pages": [
+        137,
+        70,
+        52,
+        63,
+        138
+      ],
+      "table_pages": [
+        68,
+        85,
+        86,
+        88,
+        90
+      ],
+      "structure_pages": [
+        79,
+        86,
+        97,
+        98,
+        99,
+        100,
+        101
+      ],
+      "protected_pages": [
+        137,
+        86,
+        87,
+        68
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 11.51,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_07661",
+      "company": "Block",
+      "doc_name": "BLOCK_2020_10K",
+      "question": "Using the cash flow statement, answer the following question to the best of your abilities: how much did Block (formerly known as Square) generate in cash flow from operating activities in FY2020? Answer in USD millions.",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Information extraction",
+      "ground_truth_answer": "$382.00",
+      "ground_truth_pages": [
+        90
+      ],
+      "retrieved_pages_top5": [
+        74,
+        90,
+        91,
+        134,
+        138
+      ],
+      "all_retrieved_pages": [
+        74,
+        90,
+        91,
+        134,
+        138
+      ],
+      "generated_answer": "Block (formerly known as Square) generated $381.603 million in cash flow from operating activities in FY2020 (page 74, page 90).",
+      "confidence": "medium",
+      "bm25_pages": [
+        74,
+        138,
+        134,
+        90,
+        53
+      ],
+      "table_pages": [
+        134,
+        74,
+        138,
+        85,
+        90
+      ],
+      "structure_pages": [
+        57,
+        76,
+        79,
+        84,
+        90,
+        58,
+        59,
+        60
+      ],
+      "protected_pages": [
+        74,
+        90,
+        91,
+        134,
+        138
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 10.9,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 2,
+    "page_accuracy": 0.0,
+    "recall@5": 1.0,
+    "mrr@5": 0.5,
+    "hit@5": 1.0
+  }
+}

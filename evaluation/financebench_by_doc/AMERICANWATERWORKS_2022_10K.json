@@ -1,0 +1,78 @@
+{
+  "doc_name": "AMERICANWATERWORKS_2022_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_00070",
+      "company": "American Water Works",
+      "doc_name": "AMERICANWATERWORKS_2022_10K",
+      "question": "Does American Water Works have positive working capital based on FY2022 data? If working capital is not a useful or relevant metric for this company, then please state that and explain why.",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Numerical reasoning OR Logical reasoning",
+      "ground_truth_answer": "No, American Water Works had negative working capital of -$1561M in FY 2022.",
+      "ground_truth_pages": [
+        81,
+        82
+      ],
+      "retrieved_pages_top5": [
+        65,
+        81,
+        82,
+        131,
+        85
+      ],
+      "all_retrieved_pages": [
+        65,
+        81,
+        82,
+        131,
+        85
+      ],
+      "generated_answer": "American Water Works does not have positive working capital based on FY2022 data.\n\nFor the fiscal year ended December 31, 2022:\n*   Total current assets were $1,250 million (page 81).\n*   Total current liabilities were $2,811 million (page 82).\n\nWorking Capital = Total Current Assets - Total Current Liabilities\nWorking Capital = $1,250,000,000 - $2,811,000,000 = $(1,561,000,000)\n\nThe working capital for American Water Works in FY2022 is negative $1,561,000,000.\n\nWorking capital may not be a singularly useful or relevant metric for this company in the traditional sense, as the company explicitly states that its \"current liabilities may exceed current assets mainly from debt maturities due within one year and the use of short-term debt as a funding source, primarily to meet scheduled maturities of long-term debt, fund acquisitions and construction projects, as well as cash needs, which can fluctuate significantly due to the seasonality of the business and other factors\" (page 65). The company addresses these cash timing differences primarily through its short-term liquidity funding mechanisms (page 65). This indicates that a negative working capital position is an acknowledged characteristic of their financial structure, managed through other liquidity strategies.\n\n**Key Figures:**\n*   Total current assets (FY2022): $1,250,000,000\n*   Total current liabilities (FY2022): $2,811,000,000\n*   Working Capital (FY2022): $(1,561,000,000)",
+      "confidence": "medium",
+      "bm25_pages": [
+        65,
+        38,
+        102,
+        82,
+        14
+      ],
+      "table_pages": [
+        9,
+        81,
+        82,
+        83,
+        85
+      ],
+      "structure_pages": [
+        50,
+        75,
+        131,
+        135,
+        51,
+        52,
+        53,
+        54
+      ],
+      "protected_pages": [
+        65,
+        81,
+        82,
+        131,
+        85
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 12.35,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 0.0,
+    "recall@5": 1.0,
+    "mrr@5": 0.5,
+    "hit@5": 1.0
+  }
+}

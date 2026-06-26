@@ -4,7 +4,8 @@
 #   llama-3.1-8b-instant:    131,072 tokens/min (recommended for free tier)
 #   gemma2-9b-it:             15,000 tokens/min
 # For large documents (100+ pages), use the 8B model on free tier.
-model: "cerebras/qwen-3-235b-a22b-instruct-2507"
+# Active: Gemini 2.5 Flash
+model: "gemini/gemini-2.5-flash"
 
 # Tree building settings
 toc_check_page_num: 20
@@ -16,3 +17,10 @@ if_add_node_id: "yes"
 if_add_node_summary: "yes"
 if_add_doc_description: "yes"
 if_add_node_text: "no"
+
+# Confidence-gated reranking thresholds
+confidence_high: 0.85
+confidence_medium: 0.6
+
+# Concept index weight (Channel 0)
+concept_weight: 14.0

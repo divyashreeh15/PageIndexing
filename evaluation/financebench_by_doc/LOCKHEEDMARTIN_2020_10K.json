@@ -1,0 +1,70 @@
+{
+  "doc_name": "LOCKHEEDMARTIN_2020_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_04412",
+      "company": "Lockheed Martin",
+      "doc_name": "LOCKHEEDMARTIN_2020_10K",
+      "question": "We need to calculate a reasonable approximation (or exact number if possible) of a financial metric. Basing your judgment by information plainly provided in the balance sheet and the P&L statement, what is Lockheed Martin's FY2020 asset turnover ratio? Asset turnover ratio is defined as: FY2020 revenue / (average total assets between FY2019 and FY2020). Round your answer to two decimal places.",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning",
+      "ground_truth_answer": "1.33",
+      "ground_truth_pages": [
+        67,
+        69
+      ],
+      "retrieved_pages_top5": [
+        65,
+        69,
+        70,
+        30,
+        73
+      ],
+      "all_retrieved_pages": [
+        65,
+        69,
+        70,
+        30,
+        73
+      ],
+      "generated_answer": "Lockheed Martin's FY2020 asset turnover ratio is 1.33.\n\nHere's the breakdown:\n1. **FY2020 Revenue**: $65,398 million (page 30)\n2. **Total Assets FY2019**: $47,528 million (page 30, page 69)\n3. **Total Assets FY2020**: $50,710 million (page 30, page 69)\n\n**Calculation of Average Total Assets**:\n($47,528 million + $50,710 million) / 2 = $98,238 million / 2 = $49,119 million\n\n**Calculation of Asset Turnover Ratio**:\n$65,398 million / $49,119 million = 1.3314969767996995\n\nRounded to two decimal places, the asset turnover ratio is **1.33**.",
+      "confidence": "high",
+      "bm25_pages": [
+        65,
+        74,
+        87,
+        76,
+        72
+      ],
+      "table_pages": [
+        100,
+        69,
+        70,
+        43,
+        30
+      ],
+      "structure_pages": [
+        111
+      ],
+      "protected_pages": [
+        65,
+        69,
+        70,
+        30
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.5,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 14.66,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 0.0,
+    "recall@5": 0.5,
+    "mrr@5": 0.5,
+    "hit@5": 1.0
+  }
+}

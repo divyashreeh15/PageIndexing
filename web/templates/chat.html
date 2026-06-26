@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PageIndexing — Chat</title>
+  <script>
+    (function() {
+      const saved = localStorage.getItem('theme') || 'dark';
+      if (saved === 'light') document.documentElement.setAttribute('data-theme', 'light');
+    })();
+    function toggleTheme() {
+      const html = document.documentElement;
+      const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      if (next === 'light') html.setAttribute('data-theme', 'light');
+      else html.removeAttribute('data-theme');
+      localStorage.setItem('theme', next);
+    }
+  </script>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/chat.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◈</text></svg>">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a href="/" class="brand">
+      <span class="brand-icon">◈</span>
+      <span class="brand-text">PageIndexing</span>
+      <span class="brand-badge">RAG</span>
+    </a>
+    <div class="nav-links">
+      <a href="/" class="nav-a">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Query
+      </a>
+      <a href="/chat" class="nav-a on">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Chat
+      </a>
+      <a href="/trace" class="nav-a">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Trace
+      </a>
+    </div>
+    <div class="nav-status">
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle light / dark mode" aria-label="Toggle theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <span class="status-dot"></span>
+      <span class="nav-model">{{ model }}</span>
+    </div>
+  </div>
+</nav>
+
+<div class="chat-layout">
+
+  <!-- Sidebar -->
+  <aside class="chat-sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h3 class="sidebar-title">Document</h3>
+    </div>
+    <div class="sidebar-doc-select">
+      <select id="chatDoc" onchange="Chat.switchDoc(this.value)">
+        {% for d in documents %}
+        <option value="{{ d.name }}">{{ d.name.replace('_', ' ') }}</option>
+        {% endfor %}
+      </select>
+      <div class="doc-meta" id="docMeta">
+        {% if documents %}
+        <span class="dm-chip">{{ documents[0].pages }}p</span>
+        <span class="dm-chip">{{ documents[0].tables }}t</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-head">
+        <span>Sessions</span>
+        <button class="sb-btn" onclick="Chat.newSession()" title="New chat">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+      </div>
+      <div class="session-list" id="sessionList">
+        <!-- populated by JS -->
+      </div>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-head"><span>Quick questions</span></div>
+      <div class="quick-list">
+        <button class="quick-q" onclick="Chat.ask('What was total revenue?')">Total revenue</button>
+        <button class="quick-q" onclick="Chat.ask('What was net income?')">Net income</button>
+        <button class="quick-q" onclick="Chat.ask('How much long-term debt?')">Long-term debt</button>
+        <button class="quick-q" onclick="Chat.ask('What were capital expenditures?')">CapEx</button>
+        <button class="quick-q" onclick="Chat.ask('What was diluted EPS?')">Diluted EPS</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main chat area -->
+  <main class="chat-main">
+    <div class="chat-messages" id="messages">
+      <!-- Welcome message -->
+      <div class="chat-welcome" id="welcome">
+        <div class="welcome-icon">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.2">
+            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+          </svg>
+        </div>
+        <h2>Financial Document Chat</h2>
+        <p>Ask questions with full conversation memory. Follow-ups understand context from previous answers.</p>
+        <div class="welcome-features">
+          <div class="wf-item">
+            <span class="wf-icon">◈</span>
+            <div>
+              <strong>Multi-turn memory</strong>
+              <span>References like "that number" or "compare it to..." resolve from history</span>
+            </div>
+          </div>
+          <div class="wf-item">
+            <span class="wf-icon">◈</span>
+            <div>
+              <strong>3-channel retrieval</strong>
+              <span>BM25 + Structure Tree + Tables — every turn</span>
+            </div>
+          </div>
+          <div class="wf-item">
+            <span class="wf-icon">◈</span>
+            <div>
+              <strong>Page citations</strong>
+              <span>Every answer cites exact source pages from the PDF</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Input area -->
+    <div class="chat-input-area">
+      <div class="chat-input-wrap">
+        <textarea id="chatInput" placeholder="Ask about the document…" rows="1"
+                  onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();Chat.send();}"
+                  oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,120)+'px';"></textarea>
+        <button class="chat-send" id="chatSend" onclick="Chat.send()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </div>
+      <div class="chat-input-meta">
+        <span class="turn-count" id="turnCount"></span>
+        <span class="input-hint">Enter to send · Shift+Enter for new line</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- Evidence sidebar (shows on answer) -->
+  <aside class="chat-evidence" id="evidence">
+    <div class="evidence-header">
+      <h3>Source Evidence</h3>
+      <button class="sb-btn" onclick="Chat.hideEvidence()" title="Close">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="evidence-body" id="evidenceBody">
+      <!-- populated dynamically -->
+    </div>
+  </aside>
+
+</div>
+
+<script src="/static/js/chat.js"></script>
+</body>
+</html>

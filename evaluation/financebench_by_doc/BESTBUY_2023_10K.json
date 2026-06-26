@@ -1,0 +1,203 @@
+{
+  "doc_name": "BESTBUY_2023_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_00685",
+      "company": "Best Buy",
+      "doc_name": "BESTBUY_2023_10K",
+      "question": "Are Best Buy's gross margins historically consistent (not fluctuating more than roughly 2% each year)? If gross margins are not a relevant metric for a company like this, then please state that and explain why.",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Logical reasoning (based on numerical reasoning) OR Logical reasoning",
+      "ground_truth_answer": "Yes, the margins have been consistent, there has been a minor decline of 1.1% in gross margins between FY2022 and FY2023.",
+      "ground_truth_pages": [
+        40
+      ],
+      "retrieved_pages_top5": [
+        27,
+        40,
+        41,
+        26,
+        25
+      ],
+      "all_retrieved_pages": [
+        27,
+        40,
+        41,
+        26,
+        25
+      ],
+      "generated_answer": "Best Buy's consolidated gross margins have been historically consistent, not fluctuating more than roughly 2% each year, based on the provided data.\n\nThe gross profit as a percentage of revenue for Best Buy was:\n* 22.4% for the fiscal year ended January 30, 2021 (page 25).\n* 22.5% for the fiscal year ended January 29, 2022 (page 25).\n* 21.4% for the fiscal year ended January 28, 2023 (page 25).\n\nThe year-over-year fluctuations are:\n* From fiscal year 2021 to fiscal year 2022: an increase of 0.1% (22.5% - 22.4%) (page 25).\n* From fiscal year 2022 to fiscal year 2023: a decrease of 1.1% (21.4% - 22.5%) (page 25).\n\nBoth fluctuations (0.1% and -1.1%) are within the \"roughly 2%\" threshold.\n\nGross margins are a relevant metric for Best Buy. However, the company notes that \"Because retailers vary in how they record costs of operating their supply chain between cost of sales and SG&A, our gross profit rate and SG&A rate may not be comparable to other retailers' corresponding rates\" (page 25). This indicates that while the metric is relevant for Best Buy's internal analysis and performance tracking, its comparability to other companies in the retail sector might be limited due to differing accounting practices.",
+      "confidence": "high",
+      "bm25_pages": [
+        27,
+        26,
+        25,
+        10,
+        49
+      ],
+      "table_pages": [
+        66,
+        39,
+        17,
+        50,
+        24
+      ],
+      "structure_pages": [
+        23,
+        32,
+        35,
+        63,
+        41,
+        24,
+        25,
+        26
+      ],
+      "protected_pages": [
+        27,
+        40,
+        41,
+        26,
+        25
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 19.22,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_01077",
+      "company": "Best Buy",
+      "doc_name": "BESTBUY_2023_10K",
+      "question": "What are major acquisitions that Best Buy has done in FY2023, FY2022 and FY2021?",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Information extraction",
+      "ground_truth_answer": "Best Buy closed two acquisitions, both these companies were already partially owned by Best Buy, but Best Buy acquired all outstanding shares of these two companies during FY 2022: (1) Current Health Ltd and (2) Two Peaks, LLC d/b/a Yardbird Furniture",
+      "ground_truth_pages": [
+        51
+      ],
+      "retrieved_pages_top5": [
+        44,
+        42,
+        23,
+        5,
+        4
+      ],
+      "all_retrieved_pages": [
+        44,
+        42,
+        23,
+        5,
+        4
+      ],
+      "generated_answer": "Best Buy did not report any major acquisitions in FY2023 or FY2021. In FY2022, Best Buy made the following major acquisitions:\n* Acquired all outstanding shares of Current Health Ltd. (\"Current Health\") on November 2, 2021 (pages 4, 23, 44).\n* Acquired all outstanding shares of Two Peaks, LLC d/b/a Yardbird Furniture (\"Yardbird\") on November 4, 2021 (pages 4, 23, 44).\n\nThe total cash used for acquisitions, net of cash acquired, in FY2022 was $468,000,000 (page 42). For FY2023 and FY2021, the cash used for acquisitions, net of cash acquired, was $0 (page 42).",
+      "confidence": "high",
+      "bm25_pages": [
+        44,
+        51,
+        23,
+        28,
+        42
+      ],
+      "table_pages": [
+        66,
+        39,
+        42,
+        50,
+        59
+      ],
+      "structure_pages": [
+        4,
+        7,
+        23,
+        32,
+        44,
+        49,
+        5,
+        6
+      ],
+      "protected_pages": [
+        44,
+        42,
+        23
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "hit@5": 0.0,
+      "latency_sec": 11.95,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_01275",
+      "company": "Best Buy",
+      "doc_name": "BESTBUY_2023_10K",
+      "question": "Among operations, investing, and financing activities, which brought in the most (or lost the least) cash flow for Best Buy in FY2023?",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Numerical reasoning",
+      "ground_truth_answer": "Best Buy generated the most cash flow from operating activities in FY 2023 ($1.8 bn)",
+      "ground_truth_pages": [
+        42
+      ],
+      "retrieved_pages_top5": [
+        42,
+        55,
+        32,
+        44,
+        30
+      ],
+      "all_retrieved_pages": [
+        42,
+        55,
+        32,
+        44,
+        30
+      ],
+      "generated_answer": "Among operations, investing, and financing activities, operating activities brought in the most cash flow for Best Buy in FY2023. Total cash provided by operating activities was $1,824,000,000, while investing activities used $962,000,000 and financing activities used $1,806,000,000 (page 42).",
+      "confidence": "high",
+      "bm25_pages": [
+        42,
+        29,
+        30,
+        18,
+        46
+      ],
+      "table_pages": [
+        66,
+        39,
+        42,
+        43,
+        55
+      ],
+      "structure_pages": [
+        23,
+        32,
+        42,
+        44,
+        49,
+        24,
+        25,
+        26
+      ],
+      "protected_pages": [
+        42,
+        55,
+        32
+      ],
+      "page_accuracy": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "hit@5": 1.0,
+      "latency_sec": 8.61,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 3,
+    "page_accuracy": 0.3333,
+    "recall@5": 0.6667,
+    "mrr@5": 0.5,
+    "hit@5": 0.6667
+  }
+}

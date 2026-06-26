@@ -1,0 +1,129 @@
+ python -m uvicorn web.server:app --host 0.0.0.0 --port 8000 --reload
+ (.venv) PS C:\Users\I769637\Desktop\PageIndexing> start http://localhost:8000
+Slide 1: Title
+PageIndexing: A Structure-First, Sparse Retrieval System for Financial Documents M.Tech Thesis Project — RV College of Engineering
+
+Slide 2: Introduction — Why Not Just Plain RAG?
+Point 1 — What RAG Solves
+Large Language Models suffer from two core problems:
+Knowledge cutoff — they only know what was in their training data
+Hallucinations — they may confidently generate incorrect information
+RAG (Retrieval-Augmented Generation) addresses this by letting the model look up relevant information before generating a response — grounding answers in real documents.
+Point 2 — But Standard (Dense) RAG Breaks on Financial Numbers
+Standard RAG converts everything into embeddings (vectors) and uses fuzzy similarity. This fails for finance because numbers lose their identity:
+
+Question	What standard RAG returns	What we actually need
+"Verizon's total operating revenue in 2015?"	"approximately $90 billion"	$131,620 million (exact)
+"Net income FY 2015?"	"around $17–18 B"	$17,879 million
+"Diluted EPS FY 2015?"	"roughly $4"	$4.37 per share
+Embedding models prioritise context over numeric tokens. $91,678M and $91,000M end up at almost identical vector positions — useless for an auditor.
+
+Point 3 — Drawbacks in Existing Research
+From the related work we surveyed:
+
+Mehta et al. (FinaLyze, 2025) & Darji et al. (2024) — FAISS-based financial QA reduces hallucinations but fails on numeric lookups due to cosine similarity.
+Anderson et al. (BAM, 2024) — fine-tuned embeddings on 14.3M financial pairs, still underperformed on table-heavy documents.
+FINDER benchmark (Choi et al., 2025) — vanilla BM25 recall on financial questions is under 7% without domain adaptation.
+Lumer et al. (2025) — hierarchical RAG hits 0.750 MRR@5 but costs $30+ per filing in GPT-4o calls just to build the structure tree.
+MultiFinRAG (2025) — uses vision-language models for tables, requiring GPU compute.
+No prior system combines keyword search + rule-based structure + table indexing + page summaries — without stored embeddings or paid APIs.
+
+Slide 3: Problem Statement — Why We Need This (5 Points)
+Financial QA demands exact numbers, not approximations — $131,620M ≠ ~$130B. Dense embeddings flatten this distinction.
+10-K filings are highly structured (Parts → Items → Notes → Tables), but fixed-size chunking destroys this hierarchy.
+Tables carry the answer most of the time — flattening rows/columns into prose loses row-column relationships.
+Existing solutions are expensive — paid APIs (OpenAI, Cohere), GPU clusters, or $30+/document tree-building.
+No traceability — analysts can't trust an answer without seeing the exact source page and table cell. Pure embedding systems offer weak provenance.
+Slide 4: Objectives
+Design and implement a sparse retrieval pipeline for financial PDFs that completely avoids embedding approximation — Okapi BM25 with financial-aware tokenization + local cross-encoder reranker.
+Build a structure-preserving PDF parser — layout-aware text blocks (PyMuPDF) + cell-coordinate table detection (pdfplumber) → tables kept as markdown.
+Develop a heuristic tree builder using regex on SEC patterns (Parts, Items, statement headers, Notes) — zero LLM calls, sub-second indexing.
+Implement a four-channel fusion retriever — BM25 + regex structural navigation + table-header lookup + page-summary matching, with learned per-channel weights and corroboration bonuses.
+Build a full-stack web application — upload, query, visual tree explorer, PDF page rendering with term highlighting, end-to-end evidence traceability.
+Evaluate on real 10-K filings (Verizon 2015, Salesforce 2023, FinanceBench) — demonstrate accurate retrieval of figures, table values, and cross-section references.
+Slide 5: 5 Main Objectives Achieved
+✅ 1. Vectorless sparse pipeline — BM25 + financial tokenizer (preserves $, %, dates, tickers) + local cross-encoder reranker. No embedding for numeric tokens.
+
+✅ 2. Structure-preserving parser — PyMuPDF for layout-aware blocks + pdfplumber for table cells → tables retained as markdown with full row/column structure.
+
+✅ 3. Heuristic tree builder (zero LLM cost) — regex detects PART I/II, Item 1A/7/8, financial statement headers, Notes 1–22 in under 1 second per filing.
+
+✅ 4. Four-channel fusion retrieval — BM25 + structure tree navigation + table-header lookup + page summaries → score fusion with corroboration bonus → cross-encoder reranking.
+
+✅ 5. Full-stack web app with traceability — FastAPI + MongoDB + PDF highlighting + dual-panel trace explorer showing exactly which page, table, and tree node produced the answer.
+
+Slide 6: Methodology — The 4-Layer Architecture
+
+┌─────────────────────────────────────────────────────┐
+│  Layer 1 — STRUCTURE-PRESERVING PARSING             │
+│  • PyMuPDF: layout-aware page text blocks           │
+│  • pdfplumber: tables via cell coordinates          │
+│  • Output: page text + markdown tables (no flatten) │
+└─────────────────────────────────────────────────────┘
+                       ▼
+┌─────────────────────────────────────────────────────┐
+│  Layer 2 — INDEXING (3 indexes in parallel)         │
+│  • BM25 — financial tokenizer (dollar amts, dates,  │
+│    tickers, bigrams, 9 financial synonym groups)    │
+│  • Heuristic Tree — regex on SEC headings           │
+│  • Table Registry — header → page mapping           │
+│  • Page Summaries — one-line description per page   │
+└─────────────────────────────────────────────────────┘
+                       ▼
+┌─────────────────────────────────────────────────────┐
+│  Layer 3 — FOUR-CHANNEL FUSION RETRIEVAL            │
+│  ① BM25 keyword search                              │
+│  ② Structure-tree navigation (regex paths)          │
+│  ③ Table-header / content lookup                    │
+│  ④ Page-summary matching                            │
+│  → Score fusion (rank-decay + corroboration bonus)  │
+│  → Cross-encoder rerank (ms-marco-MiniLM-L-6-v2)    │
+└─────────────────────────────────────────────────────┘
+                       ▼
+┌─────────────────────────────────────────────────────┐
+│  Layer 4 — ANSWER GENERATION + TRACEABILITY         │
+│  • LLM produces answer with confidence + citations  │
+│  • Web UI: PDF highlighting + dual-panel trace      │
+│    showing the exact contributing pages/tables      │
+└─────────────────────────────────────────────────────┘
+Key design principle: Numbers like $131,620 million stay as text strings through the entire pipeline — they are never embedded.
+
+Slide 7: Testing — What We Achieved
+Datasets evaluated on:
+FinanceBench (Patronus AI) — 150 analyst-written questions across 90 documents (3M, AMD, AmEx, Boeing…)
+Internal 100-question benchmark — Adobe 2021, Oracle 2019, Salesforce 2023, Verizon 2015 & 2016 (50% single-doc, 50% cross-doc)
+Focused Verizon 2015 set — 10 targeted questions covering income statement, balance sheet, cash flow, segments
+Ablation — every channel pulls weight:
+Configuration	Hit@5	MRR@5
+BM25 only	0.58	0.375
++ Table channel	0.58	0.385
++ Structure tree	0.65	0.390
++ Cross-encoder rerank (full)	0.747	0.477
+Slide 8: Results — Final System Output
+On FinanceBench (150 questions):
+Metric	Score
+Answer accuracy (LLM-judged)	70.7%
+Hit@5 (correct page in top 5)	74.7% → 78.2% (with bge-small)
+Recall@5	69.6% → 76.7%
+MRR@5	0.477 → 0.677
+On purely numerical questions	Hit@5 = 95.4%
+Avg latency	14.2 s
+Comparison vs. paid baseline (Lumer et al., 2025 — OpenAI + Azure + Cohere):
+Their unranked MRR@5: 0.160
+Our MRR@5: 0.477 → 3× higher, on free infrastructure, no GPU, no paid embeddings.
+Live system delivers:
+✅ Exact financial figures with page-level citations
+✅ Visual document tree exploration
+✅ PDF rendering with answer terms highlighted
+✅ Dual-panel trace showing which channel + page + table produced the answer
+✅ Indexing in seconds per filing (vs. $30+ in prior work)
+Slide 9: One-Line Summary
+A four-channel, vectorless financial RAG system that retrieves the correct page 78% of the time on FinanceBench — beating paid OpenAI + Azure + Cohere baselines by 3× on MRR — by combining BM25, regex-based structure trees, table indexing, and page summaries, all running on free infrastructure.
+
+🔧 Ready to put this into a real PPT?
+If you want, switch me to Act Mode and I can:
+
+Generate an actual .pptx file using python-pptx so you can open it directly in PowerPoint, OR
+Write a clean Markdown / Beamer slide deck you can paste into Google Slides / Overleaf, OR
+Save this as a polished PRESENTATION.md in your repo for reference.
+Which format would you like?

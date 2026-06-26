@@ -1,0 +1,9 @@
+% ================================================================
+\section{Experimental Setup}
+\label{sec:experiments}
+
+\textbf{Dataset.} FinanceBench~\cite{islam2023financebench}: 150 questions over 90 SEC filings (10-K annual reports and 10-Q quarterly reports) from 23 companies spanning 2014--2023. Questions require locating specific financial values in documents averaging 120 pages.
+
+\textbf{Metrics.} \emph{Hit@5}: fraction of queries with $\geq$1 gold page in top-5. \emph{Recall@5}: fraction of gold pages retrieved. \emph{MRR@5}: reciprocal rank of first correct. \emph{LLM Accuracy}: proportion of final answers judged correct by GPT-4o.
+
+\textbf{Infrastructure.} All indexing and retrieval on an Intel i7 laptop (no GPU). Cross-encoder runs on CPU ($\sim$0.3\,s). Answer generation via Cerebras Qwen-3 235B (free API tier). Total cost for 150 queries: \$0.

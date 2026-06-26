@@ -1,0 +1,15 @@
+% ================================================================
+\section{Introduction}
+\label{sec:intro}
+
+SEC 10-K annual reports run to hundreds of pages of narrative, tables, footnotes, and exhibits. Analysts need to locate specific figures---a revenue line, a debt ratio---quickly and accurately. Standard RAG~\cite{lewis2020rag} encodes chunks into dense vectors, but embedding models prioritize context over numeric tokens, placing passages with different dollar amounts at similar vector positions~\cite{wallace2019numeracy,thawani2021numbers}. Fixed-size chunking further destroys table structure and section hierarchy~\cite{xu2025rdr2,lumer2025rethinking}.
+
+PageIndexing exploits the observation that most financial queries are exact-value lookups: the answer sits on a known page, under a recognizable heading, often in a labeled table. Four channels retrieve that structure directly:
+\begin{enumerate}[leftmargin=*,nosep]
+    \item \textbf{BM25} with a financial tokenizer preserving dollar amounts and domain acronyms.
+    \item \textbf{Heuristic structure tree} built by regex from SEC heading patterns (zero LLM cost).
+    \item \textbf{Table registry} mapping statement headers to pages with full row--column structure.
+    \item \textbf{Page-summary index} attaching a one-line content description to every page, enabling precise tree navigation.
+\end{enumerate}
+
+Scores are fused with a corroboration bonus, reranked by a local cross-encoder, and an LLM produces a cited answer. Contributions: (1)~a vectorless financial RAG pipeline evaluated on 150 FinanceBench questions; (2)~a novel dual-mode page-summary mechanism (zero-cost extractive or LLM-generated); (3)~grid-search-optimized fusion weights with ablation; (4)~the entire system runs without GPU or paid APIs.

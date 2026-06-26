@@ -1,0 +1,196 @@
+{
+  "doc_name": "3M_2023Q2_10Q",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_00807",
+      "company": "3M",
+      "doc_name": "3M_2023Q2_10Q",
+      "question": "Does 3M have a reasonably healthy liquidity profile based on its quick ratio for Q2 of FY2023? If the quick ratio is not relevant to measure liquidity, please state that and explain why.",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Logical reasoning (based on numerical reasoning) OR Logical reasoning",
+      "ground_truth_answer": "No. The quick ratio for 3M was 0.96 by Jun'23 close, which needs a bit of an improvement to touch the 1x mark",
+      "ground_truth_pages": [
+        5
+      ],
+      "retrieved_pages_top5": [
+        71,
+        5,
+        6,
+        83,
+        84
+      ],
+      "all_retrieved_pages": [
+        71,
+        5,
+        6,
+        83,
+        84
+      ],
+      "generated_answer": "Based on its quick ratio for Q2 of FY2023, 3M does not appear to have a reasonably healthy liquidity profile. The quick ratio is a relevant measure of liquidity. \n\nTo calculate the quick ratio for Q2 of FY2023 (June 30, 2023):\n* Cash and cash equivalents: $4,258,000,000 (page 5)\n* Marketable securities — current: $56,000,000 (page 5)\n* Accounts receivable — net: $4,947,000,000 (page 5)\n* Total current liabilities: $10,936,000,000 (page 5)\n\nQuick Assets = $4,258,000,000 + $56,000,000 + $4,947,000,000 = $9,261,000,000\nQuick Ratio = $9,261,000,000 / $10,936,000,000 = 0.8468359546452085\n\nThe calculated quick ratio is approximately 0.85. A quick ratio of 1.0 or higher is generally considered healthy, indicating that a company can cover its current liabilities with its most liquid assets. Since 3M's quick ratio is below 1.0, it suggests that the company's most liquid assets are not sufficient to cover its current liabilities.",
+      "confidence": "high",
+      "bm25_pages": [
+        71,
+        70,
+        83,
+        54,
+        46
+      ],
+      "table_pages": [
+        5,
+        6,
+        9,
+        17,
+        23
+      ],
+      "structure_pages": [
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84
+      ],
+      "protected_pages": [
+        71,
+        5,
+        6,
+        83,
+        84
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 19.3,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_00941",
+      "company": "3M",
+      "doc_name": "3M_2023Q2_10Q",
+      "question": "Which debt securities are registered to trade on a national securities exchange under 3M's name as of Q2 of 2023?",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Information extraction",
+      "ground_truth_answer": "Following debt securities registered under 3M's name are listed to trade on the New York Stock Exchange:\n-1.500% Notes due 2026 (Trading Symbol: MMM26)\n-1.750% Notes due 2030 (Trading Symbol: MMM30)\n-1.500% Notes due 2031 (Trading Symbol: MMM31)",
+      "ground_truth_pages": [
+        1
+      ],
+      "retrieved_pages_top5": [
+        1,
+        5,
+        6,
+        71,
+        73
+      ],
+      "all_retrieved_pages": [
+        1,
+        5,
+        6,
+        71,
+        73
+      ],
+      "generated_answer": "As of Q2 of 2023, the following debt securities are registered to trade on a national securities exchange under 3M's name on the New York Stock Exchange:\n* 1.500% Notes due 2026 (page 1)\n* 1.750% Notes due 2030 (page 1)\n* 1.500% Notes due 2031 (page 1)",
+      "confidence": "high",
+      "bm25_pages": [
+        1,
+        5,
+        27,
+        6,
+        19
+      ],
+      "table_pages": [
+        5,
+        6,
+        9,
+        11,
+        23
+      ],
+      "structure_pages": [
+        86,
+        92
+      ],
+      "protected_pages": [
+        1,
+        5,
+        6
+      ],
+      "page_accuracy": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "hit@5": 1.0,
+      "latency_sec": 9.01,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_01858",
+      "company": "3M",
+      "doc_name": "3M_2023Q2_10Q",
+      "question": "Does 3M maintain a stable trend of dividend distribution?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "Yes, not only they distribute the dividends on a routine basis, 3M has also been increasing the per share dividend for consecutive 65 years",
+      "ground_truth_pages": [
+        62
+      ],
+      "retrieved_pages_top5": [
+        73,
+        14,
+        15,
+        70,
+        62
+      ],
+      "all_retrieved_pages": [
+        73,
+        14,
+        15,
+        70,
+        62
+      ],
+      "generated_answer": "Yes, 3M maintains a stable trend of dividend distribution. The company has paid dividends since 1916, and the Board of Directors declared a first-quarter 2023 dividend of $1.50 per share, marking the 65th consecutive year of dividend increases (page 73, page 62).\n\nFor the six months ended June 30:\n*   Dividends paid to shareholders were $(1,655) million in 2023 and $(1,700) million in 2022 (page 6, page 73).\n*   Cash dividends declared and paid totaled $3.00 per share in 2023 and $2.98 per share in 2022 (page 14).\n\nKey figures:\n*   Dividends paid to shareholders (six months ended June 30, 2023): $(1,655) million (page 6, page 73)\n*   Dividends paid to shareholders (six months ended June 30, 2022): $(1,700) million (page 6, page 73)\n*   Cash dividends declared per share (first six months of 2023): $3.00 (page 14)\n*   Cash dividends declared per share (first six months of 2022): $2.98 (page 14)",
+      "confidence": "medium",
+      "bm25_pages": [
+        73,
+        14,
+        15,
+        6,
+        70
+      ],
+      "table_pages": [
+        14,
+        5,
+        6,
+        15
+      ],
+      "structure_pages": [
+        77,
+        84,
+        85,
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "protected_pages": [
+        73,
+        14,
+        15
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.2,
+      "hit@5": 1.0,
+      "latency_sec": 12.96,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 3,
+    "page_accuracy": 0.3333,
+    "recall@5": 1.0,
+    "mrr@5": 0.5667,
+    "hit@5": 1.0
+  }
+}

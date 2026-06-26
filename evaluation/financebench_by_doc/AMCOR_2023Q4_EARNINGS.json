@@ -1,0 +1,142 @@
+{
+  "doc_name": "AMCOR_2023Q4_EARNINGS",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_01928",
+      "company": "Amcor",
+      "doc_name": "AMCOR_2023Q4_EARNINGS",
+      "question": "What Was AMCOR's Adjusted Non GAAP EBITDA for FY 2023",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "AMCOR's Adj. EBITDA was $2,018mn in FY 2023",
+      "ground_truth_pages": [
+        12
+      ],
+      "retrieved_pages_top5": [
+        11,
+        8,
+        9,
+        1,
+        14
+      ],
+      "all_retrieved_pages": [
+        11,
+        8,
+        9,
+        1,
+        14
+      ],
+      "generated_answer": "AMCOR's Adjusted Non GAAP EBITDA for FY 2023 was $2,018,000,000 (Page 1).",
+      "confidence": "medium",
+      "bm25_pages": [
+        11,
+        12,
+        7,
+        8,
+        1
+      ],
+      "table_pages": [
+        1,
+        9,
+        11,
+        13,
+        14
+      ],
+      "structure_pages": [
+        1,
+        14,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "protected_pages": [
+        11,
+        8,
+        9,
+        1,
+        14
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "hit@5": 0.0,
+      "latency_sec": 9.42,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_01930",
+      "company": "Amcor",
+      "doc_name": "AMCOR_2023Q4_EARNINGS",
+      "question": "How much was the Real change in Sales for AMCOR in FY 2023 vs FY 2022, if we exclude the impact of FX movement, passthrough costs and one-off items?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "The Real Growth was flat in FY 2023 vs FY 2022.",
+      "ground_truth_pages": [
+        10
+      ],
+      "retrieved_pages_top5": [
+        7,
+        8,
+        9,
+        1,
+        14
+      ],
+      "all_retrieved_pages": [
+        7,
+        8,
+        9,
+        1,
+        14
+      ],
+      "generated_answer": "The Real change in Sales for AMCOR in FY 2023 vs FY 2022, excluding the impact of FX movement, passthrough costs, and one-off items, was $0 million.\n\nNet sales for FY 2022 were $14,544 million (page 1).\nNet sales for FY 2023 were $14,694 million (page 1).\n\nThe document states that \"Net sales of $14,694 million, in line with the prior year on a comparable constant currency basis\" (page 1). It further clarifies that \"Net sales on a comparable constant currency basis were in line with the prior year\" (page 2). The definition of \"comparable constant currency\" explicitly excludes \"the impact of movements in foreign exchange rates and items affecting comparability\" and \"the impact from passing through movements in raw material costs\" (page 7), which aligns with the question's criteria of excluding FX movement, passthrough costs, and one-off items.\n\nThe table on page 1, under \"Adjusted non-GAAP results\", shows \"Net sales\" with a \"Comparable constant currency ∆%\" of \"—\", which indicates a 0% change. Therefore, the real change in sales in monetary terms is $0 million.",
+      "confidence": "medium",
+      "bm25_pages": [
+        7,
+        1,
+        11,
+        3,
+        2
+      ],
+      "table_pages": [
+        1,
+        9,
+        11,
+        13,
+        14
+      ],
+      "structure_pages": [
+        1,
+        14,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "protected_pages": [
+        7,
+        8,
+        9,
+        1,
+        14
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "hit@5": 0.0,
+      "latency_sec": 12.94,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 2,
+    "page_accuracy": 0.0,
+    "recall@5": 0.0,
+    "mrr@5": 0.0,
+    "hit@5": 0.0
+  }
+}

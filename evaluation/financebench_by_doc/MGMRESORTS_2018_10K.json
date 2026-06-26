@@ -1,0 +1,72 @@
+{
+  "doc_name": "MGMRESORTS_2018_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_04171",
+      "company": "MGM Resorts",
+      "doc_name": "MGMRESORTS_2018_10K",
+      "question": "Basing your judgments off of the balance sheet, what is the year end FY2018 amount of accounts payable for MGM Resorts? Answer in USD millions.",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Information extraction",
+      "ground_truth_answer": "$303.00",
+      "ground_truth_pages": [
+        57
+      ],
+      "retrieved_pages_top5": [
+        176,
+        57,
+        58,
+        60,
+        174
+      ],
+      "all_retrieved_pages": [
+        176,
+        57,
+        58,
+        60,
+        174
+      ],
+      "generated_answer": "Basing judgments off of the balance sheet, the year-end FY2018 amount of accounts payable for MGM Resorts is $302.578 million (302,578 in thousands) (page 57).",
+      "confidence": "high",
+      "bm25_pages": [
+        176,
+        60,
+        174,
+        57,
+        99
+      ],
+      "table_pages": [
+        99,
+        101,
+        176,
+        60,
+        61
+      ],
+      "structure_pages": [
+        172,
+        173,
+        174
+      ],
+      "protected_pages": [
+        176,
+        57,
+        58,
+        60,
+        174
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 9.67,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 0.0,
+    "recall@5": 1.0,
+    "mrr@5": 0.5,
+    "hit@5": 1.0
+  }
+}

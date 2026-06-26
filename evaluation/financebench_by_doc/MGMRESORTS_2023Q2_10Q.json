@@ -1,0 +1,75 @@
+{
+  "doc_name": "MGMRESORTS_2023Q2_10Q",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_00407",
+      "company": "MGM Resorts",
+      "doc_name": "MGMRESORTS_2023Q2_10Q",
+      "question": "Which type of debt received the largest investment among the short term investments for MGM in H1 FY2023?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "the biggest short term investment is in corporate bonds (almost 82% of the total investment)",
+      "ground_truth_pages": [
+        11
+      ],
+      "retrieved_pages_top5": [
+        11,
+        6,
+        38,
+        37,
+        3
+      ],
+      "all_retrieved_pages": [
+        11,
+        6,
+        38,
+        37,
+        3
+      ],
+      "generated_answer": "The type of debt that received the largest investment among the short-term investments for MGM in H1 FY2023 was Corporate bonds, with an investment of $416,420,000 (or $416,420 thousand) as of June 30, 2023 (page 11).\n\nKey figures for short-term investments as of June 30, 2023:\n*   Corporate bonds: $416,420,000 (page 11)\n*   U.S. government securities: $57,696,000 (page 11)\n*   U.S. agency securities: $29,049,000 (page 11)\n*   Commercial paper and certificates of deposit: $4,561,000 (page 11)\n\nCorporate bonds represent the largest investment among these categories.\n\n**Confidence:** High\n**Source Pages:** 11\n**Key Figures:** $416,420,000 Corporate bonds",
+      "confidence": "medium",
+      "bm25_pages": [
+        11,
+        6,
+        38,
+        36,
+        3
+      ],
+      "table_pages": [
+        3,
+        38,
+        6,
+        15,
+        21
+      ],
+      "structure_pages": [
+        41,
+        44,
+        52,
+        61,
+        53,
+        54,
+        55,
+        56
+      ],
+      "protected_pages": [
+        11,
+        6,
+        38
+      ],
+      "page_accuracy": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "hit@5": 1.0,
+      "latency_sec": 11.4,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "hit@5": 1.0
+  }
+}

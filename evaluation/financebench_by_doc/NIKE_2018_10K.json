@@ -1,0 +1,68 @@
+{
+  "doc_name": "NIKE_2018_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_04302",
+      "company": "Nike",
+      "doc_name": "NIKE_2018_10K",
+      "question": "We need to calculate a reasonable approximation (or exact number if possible) of a financial metric. Basing your judgment by information plainly provided in the statement of income, what is Nike's three year average of cost of goods sold as a % of revenue from FY2016 to FY2018? Answer in units of percents and round to one decimal place.",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning",
+      "ground_truth_answer": "55.1%",
+      "ground_truth_pages": [
+        46
+      ],
+      "retrieved_pages_top5": [
+        22,
+        46,
+        47,
+        16,
+        39
+      ],
+      "all_retrieved_pages": [
+        22,
+        46,
+        47,
+        16,
+        39
+      ],
+      "generated_answer": "Nike's three-year average of cost of goods sold as a % of revenue from FY2016 to FY2018 is 55.1%.\n\nHere are the calculations for each year:\n* **FY2018:** Revenues were $36,397 million and Gross profit was $15,956 million (page 46). Cost of Goods Sold (COGS) = $36,397 million - $15,956 million = $20,441 million. COGS as a % of Revenue = ($20,441 million / $36,397 million) * 100 = 56.15875758779597%.\n* **FY2017:** Revenues were $34,350 million and Gross profit was $15,312 million (page 46). Cost of Goods Sold (COGS) = $34,350 million - $15,312 million = $19,038 million. COGS as a % of Revenue = ($19,038 million / $34,350 million) * 100 = 55.42358080058224%.\n* **FY2016:** Revenues were $32,376 million and Gross profit was $14,971 million (page 46). Cost of Goods Sold (COGS) = $32,376 million - $14,971 million = $17,405 million. COGS as a % of Revenue = ($17,405 million / $32,376 million) * 100 = 53.75951939708481%.\n\nThe three-year average is (56.15875758779597% + 55.42358080058224% + 53.75951939708481%) / 3 = 55.11395259515434%. Rounded to one decimal place, the average is 55.1%.",
+      "confidence": "high",
+      "bm25_pages": [
+        22,
+        25,
+        57,
+        32,
+        30
+      ],
+      "table_pages": [
+        1,
+        73,
+        49,
+        20,
+        24
+      ],
+      "structure_pages": [
+        77
+      ],
+      "protected_pages": [
+        22,
+        46,
+        47
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 21.67,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 0.0,
+    "recall@5": 1.0,
+    "mrr@5": 0.5,
+    "hit@5": 1.0
+  }
+}

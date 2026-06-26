@@ -1,0 +1,205 @@
+{
+  "doc_name": "AES_2022_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_01319",
+      "company": "AES Corporation",
+      "doc_name": "AES_2022_10K",
+      "question": "What is the quantity of restructuring costs directly outlined in AES Corporation's income statements for FY2022? If restructuring costs are not explicitly outlined then state 0.",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Information extraction",
+      "ground_truth_answer": "0",
+      "ground_truth_pages": [
+        132
+      ],
+      "retrieved_pages_top5": [
+        95,
+        86,
+        167,
+        116,
+        181
+      ],
+      "all_retrieved_pages": [
+        95,
+        86,
+        167,
+        116,
+        181
+      ],
+      "generated_answer": "AES Corporation's income statements for FY2022 do not explicitly outline restructuring costs. Furthermore, the document states that there were no such costs in 2022. Therefore, the quantity of restructuring costs is 0.",
+      "confidence": "high",
+      "bm25_pages": [
+        95,
+        201,
+        109,
+        194,
+        46
+      ],
+      "table_pages": [
+        225,
+        132,
+        228,
+        134,
+        135
+      ],
+      "structure_pages": [
+        85,
+        122,
+        198,
+        204,
+        86,
+        87,
+        88,
+        89
+      ],
+      "protected_pages": [
+        95,
+        86
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "hit@5": 0.0,
+      "latency_sec": 9.38,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_00540",
+      "company": "AES Corporation",
+      "doc_name": "AES_2022_10K",
+      "question": "Roughly how many times has AES Corporation sold its inventory in FY2022? Calculate inventory turnover ratio for the FY2022; if conventional inventory management is not meaningful for the company then state that and explain why.",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Numerical reasoning OR Logical reasoning",
+      "ground_truth_answer": "AES has converted inventory 9.5 times in FY 2022.",
+      "ground_truth_pages": [
+        130,
+        132
+      ],
+      "retrieved_pages_top5": [
+        140,
+        130,
+        131,
+        135,
+        2
+      ],
+      "all_retrieved_pages": [
+        140,
+        130,
+        131,
+        135,
+        2
+      ],
+      "generated_answer": "AES Corporation sold its inventory approximately 12.14 times in FY2022.\n\n**Calculation of Inventory Turnover Ratio for FY2022:**\n1. **Cost of Sales (FY2022):** Total cost of sales for FY2022 was $10,069,000,000 (page 132).\n2. **Average Inventory (FY2022):**\n * Inventory at December 31, 2022: $1,055,000,000 (page 130).\n * Inventory at December 31, 2021: $604,000,000 (page 130).\n * Average Inventory = ($604,000,000 + $1,055,000,000) / 2 = $829,500,000.\n3. **Inventory Turnover Ratio (FY2022):** $10,069,000,000 / $829,500,000 = 12.138637733574442.\n\nRounding to two decimal places, the inventory turnover ratio for FY2022 is approximately 12.14 times.\n\n**Meaningfulness of Conventional Inventory Management:**\nConventional inventory management is meaningful for AES Corporation, although its interpretation differs from a typical retail or manufacturing business. AES Corporation's inventory primarily consists of fuel and other raw materials used to generate power, as well as operational spare parts and supplies used to maintain power generation and distribution facilities (page 140). The company is engaged in the generation and supply of electricity (page 22). Therefore, while AES Corporation does not \"sell\" inventory directly to customers in the traditional sense, its inventory (mainly fuel) is consumed to produce the electricity that is then sold. The inventory turnover ratio, in this context, serves as an important operational efficiency metric, indicating how effectively the company is managing and utilizing its fuel and supplies to generate its cost of sales.",
+      "confidence": "high",
+      "bm25_pages": [
+        140,
+        149,
+        130,
+        135,
+        111
+      ],
+      "table_pages": [
+        226,
+        132,
+        228,
+        135,
+        222
+      ],
+      "structure_pages": [
+        169,
+        179,
+        198,
+        204,
+        209,
+        170,
+        171,
+        172
+      ],
+      "protected_pages": [
+        140,
+        130,
+        131,
+        135
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.5,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 22.74,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_10420",
+      "company": "AES Corporation",
+      "doc_name": "AES_2022_10K",
+      "question": "Based on the information provided primarily in the statement of financial position and the statement of income, what is AES's FY2022 return on assets (ROA)? ROA is defined as: FY2022 net income / (average total assets between FY2021 and FY2022). Round your answer to two decimal places.",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning",
+      "ground_truth_answer": "-0.02",
+      "ground_truth_pages": [
+        130,
+        132
+      ],
+      "retrieved_pages_top5": [
+        84,
+        130,
+        131,
+        132,
+        135
+      ],
+      "all_retrieved_pages": [
+        84,
+        130,
+        131,
+        132,
+        135
+      ],
+      "generated_answer": "To calculate AES's FY2022 Return on Assets (ROA), we need the FY2022 net income and the average total assets between FY2021 and FY2022.\n\n1.  **FY2022 Net Income:**\n    From the \"Consolidated Statements of Operations\" table on page 132, the \"NET INCOME (LOSS)\" for 2022 is $(505) million.\n    Therefore, FY2022 Net Income = -$505,000,000.\n\n2.  **Total Assets for FY2022:**\n    From the \"Consolidated Balance Sheets\" table on page 130, the \"TOTAL ASSETS\" for December 31, 2022, is $38,363 million.\n    Therefore, FY2022 Total Assets = $38,363,000,000.\n\n3.  **Total Assets for FY2021:**\n    From the \"Consolidated Balance Sheets\" table on page 130, the \"TOTAL ASSETS\" for December 31, 2021, is $32,963 million.\n    Therefore, FY2021 Total Assets = $32,963,000,000.\n\n**Calculation of Average Total Assets:**\nAverage Total Assets = (Total Assets FY2022 + Total Assets FY2021) / 2\nAverage Total Assets = ($38,363,000,000 + $32,963,000,000) / 2\nAverage Total Assets = $71,326,000,000 / 2\nAverage Total Assets = $35,663,000,000\n\n**Calculation of ROA:**\nROA = FY2022 Net Income / Average Total Assets\nROA = -$505,000,000 / $35,663,000,000\nROA = -0.01416089448445167\n\nRounding to two decimal places, AES's FY2022 Return on Assets (ROA) is -0.01.\n\nThe final answer is $\\boxed{-0.01}$",
+      "confidence": "medium",
+      "bm25_pages": [
+        84,
+        181,
+        202,
+        132,
+        191
+      ],
+      "table_pages": [
+        130,
+        132,
+        134,
+        135,
+        84
+      ],
+      "structure_pages": [
+        169,
+        179,
+        198,
+        204,
+        170,
+        171,
+        172,
+        173
+      ],
+      "protected_pages": [
+        84,
+        130,
+        131,
+        132,
+        135
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 16.27,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 3,
+    "page_accuracy": 0.0,
+    "recall@5": 0.5,
+    "mrr@5": 0.3333,
+    "hit@5": 0.6667
+  }
+}

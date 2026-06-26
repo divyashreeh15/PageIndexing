@@ -1,0 +1,137 @@
+{
+  "doc_name": "AMAZON_2017_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_06655",
+      "company": "Amazon",
+      "doc_name": "AMAZON_2017_10K",
+      "question": "What is Amazon's FY2017 days payable outstanding (DPO)? DPO is defined as: 365 * (average accounts payable between FY2016 and FY2017) / (FY2017 COGS + change in inventory between FY2016 and FY2017). Round your answer to two decimal places. Address the question by using the line items and information shown within the balance sheet and the P&L statement.",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning",
+      "ground_truth_answer": "93.86",
+      "ground_truth_pages": [
+        38,
+        40
+      ],
+      "retrieved_pages_top5": [
+        20,
+        40,
+        41,
+        37,
+        50
+      ],
+      "all_retrieved_pages": [
+        20,
+        40,
+        41,
+        37,
+        50
+      ],
+      "generated_answer": "Amazon's FY2017 days payable outstanding (DPO) is **93.86 days**.\n\nHere's the breakdown of the calculation:\n1. **Accounts payable for FY2016**: $25,309 million (page 40)\n2. **Accounts payable for FY2017**: $34,616 million (page 40)\n3. **Average accounts payable**: ($25,309 million + $34,616 million) / 2 = $29,962.5 million\n4. **Inventories for FY2016**: $11,461 million (page 40)\n5. **Inventories for FY2017**: $16,047 million (page 40)\n6. **Change in inventory**: $16,047 million - $11,461 million = $4,586 million\n7. **Cost of sales (COGS) for FY2017**: $111,934 million (page 38)\n8. **Denominator (FY2017 COGS + change in inventory)**: $111,934 million + $4,586 million = $116,520 million\n9. **DPO calculation**: 365 * ($29,962.5 million) / ($116,520 million) = 93.85865087538619\n\nRounding to two decimal places, the DPO is 93.86 days.",
+      "confidence": "high",
+      "bm25_pages": [
+        20,
+        40,
+        37,
+        9,
+        19
+      ],
+      "table_pages": [
+        37,
+        38,
+        39,
+        40,
+        50
+      ],
+      "structure_pages": [
+        38,
+        40
+      ],
+      "protected_pages": [
+        20,
+        40,
+        41,
+        37,
+        50
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.5,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 17.95,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_08135",
+      "company": "Amazon",
+      "doc_name": "AMAZON_2017_10K",
+      "question": "What is Amazon's year-over-year change in revenue from FY2016 to FY2017 (in units of percents and round to one decimal place)? Calculate what was asked by utilizing the line items clearly shown in the statement of income.",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning",
+      "ground_truth_answer": "30.8%",
+      "ground_truth_pages": [
+        38
+      ],
+      "retrieved_pages_top5": [
+        43,
+        38,
+        39,
+        40,
+        37
+      ],
+      "all_retrieved_pages": [
+        43,
+        38,
+        39,
+        40,
+        37
+      ],
+      "generated_answer": "Amazon's year-over-year change in revenue from FY2016 to FY2017 is 30.8%. In FY2016, \"Total net sales\" were $135,987,000,000, and in FY2017, \"Total net sales\" were $177,866,000,000 (page 38). The change is calculated as (($177,866,000,000 - $135,987,000,000) / $135,987,000,000) * 100 = 30.8096%, which rounds to 30.8%.",
+      "confidence": "high",
+      "bm25_pages": [
+        43,
+        49,
+        40,
+        25,
+        6
+      ],
+      "table_pages": [
+        37,
+        38,
+        39,
+        40,
+        50
+      ],
+      "structure_pages": [
+        18,
+        19,
+        32,
+        38,
+        20,
+        21,
+        22,
+        23
+      ],
+      "protected_pages": [
+        43,
+        38,
+        39,
+        40,
+        37
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 12.13,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 2,
+    "page_accuracy": 0.0,
+    "recall@5": 0.75,
+    "mrr@5": 0.5,
+    "hit@5": 1.0
+  }
+}

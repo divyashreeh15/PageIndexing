@@ -1,0 +1,75 @@
+{
+  "doc_name": "COSTCO_2021_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_04209",
+      "company": "Costco",
+      "doc_name": "COSTCO_2021_10K",
+      "question": "Using only the information within the balance sheet, how much total assets did Costco have at the end of FY2021? Answer in USD millions.",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Information extraction",
+      "ground_truth_answer": "$59268.00",
+      "ground_truth_pages": [
+        38
+      ],
+      "retrieved_pages_top5": [
+        38,
+        39,
+        45,
+        40,
+        21
+      ],
+      "all_retrieved_pages": [
+        38,
+        39,
+        45,
+        40,
+        21
+      ],
+      "generated_answer": "Costco's total assets at the end of FY2021 were $59,268 million (page 38).",
+      "confidence": "high",
+      "bm25_pages": [
+        38,
+        53,
+        51,
+        45,
+        30
+      ],
+      "table_pages": [
+        38,
+        39,
+        40,
+        45,
+        56
+      ],
+      "structure_pages": [
+        20,
+        65,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "protected_pages": [
+        38,
+        39,
+        45
+      ],
+      "page_accuracy": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "hit@5": 1.0,
+      "latency_sec": 8.25,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "hit@5": 1.0
+  }
+}

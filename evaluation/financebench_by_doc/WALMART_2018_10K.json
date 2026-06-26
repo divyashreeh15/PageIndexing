@@ -1,0 +1,78 @@
+{
+  "doc_name": "WALMART_2018_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_06247",
+      "company": "Walmart",
+      "doc_name": "WALMART_2018_10K",
+      "question": "What is FY2018 days payable outstanding (DPO) for Walmart? DPO is defined as: 365 * (average accounts payable between FY2017 and FY2018) / (FY2018 COGS + change in inventory between FY2017 and FY2018). Round your answer to two decimal places. Please base your judgments on the information provided primarily in the statement of financial position and the P&L statement.",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning",
+      "ground_truth_answer": "42.69",
+      "ground_truth_pages": [
+        57,
+        59
+      ],
+      "retrieved_pages_top5": [
+        49,
+        59,
+        60,
+        62,
+        87
+      ],
+      "all_retrieved_pages": [
+        49,
+        59,
+        60,
+        62,
+        87
+      ],
+      "generated_answer": "To calculate the FY2018 Days Payable Outstanding (DPO) for Walmart, we will use the provided formula:\nDPO = 365 * (average accounts payable between FY2017 and FY2018) / (FY2018 COGS + change in inventory between FY2017 and FY2018)\n\nFirst, we need to gather the necessary figures from the document:\n\n1.  **Accounts Payable (in millions):**\n    *   FY2018 Accounts payable: 46,092 (page 59)\n    *   FY2017 Accounts payable: 41,433 (page 59)\n    *   Average Accounts Payable = (46,092 + 41,433) / 2 = 87,525 / 2 = 43,762.5\n\n2.  **FY2018 Cost of Sales (COGS) (in millions):**\n    *   FY2018 Cost of sales: 373,396 (page 57)\n\n3.  **Inventories (in millions):**\n    *   FY2018 Inventories: 43,783 (page 59)\n    *   FY2017 Inventories: 43,046 (page 59)\n    *   Change in Inventory (FY2018 - FY2017) = 43,783 - 43,046 = 737\n\nNow, we can plug these values into the DPO formula:\n\nDPO = 365 * (43,762.5) / (373,396 + 737)\nDPO = 365 * 43,762.5 / 374,133\nDPO = 15,973,312.5 / 374,133\nDPO ≈ 42.707909\n\nRounding the answer to two decimal places, the FY2018 DPO for Walmart is **42.71**.\n\nThe final answer is $\\boxed{42.71}$",
+      "confidence": "medium",
+      "bm25_pages": [
+        49,
+        40,
+        64,
+        59,
+        39
+      ],
+      "table_pages": [
+        80,
+        57,
+        58,
+        59,
+        62
+      ],
+      "structure_pages": [
+        56,
+        57,
+        59,
+        61,
+        71,
+        87,
+        60,
+        72
+      ],
+      "protected_pages": [
+        49,
+        59,
+        60,
+        62,
+        87
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.5,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 14.02,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 0.0,
+    "recall@5": 0.5,
+    "mrr@5": 0.5,
+    "hit@5": 1.0
+  }
+}

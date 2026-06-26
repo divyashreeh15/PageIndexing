@@ -1,0 +1,118 @@
+% ================================================================
+\section{Methodology}
+\label{sec:methodology}
+
+Figure~\ref{fig:pipeline} shows the complete pipeline: extraction, four parallel indexes, score fusion, cross-encoder reranking, and answer generation.
+
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[
+  block/.style={draw, rounded corners=3pt, thick, minimum width=2.2cm, minimum height=0.9cm, align=center, font=\scriptsize},
+  idx/.style={block, fill=pageblue!12, draw=pageblue!70},
+  qry/.style={block, fill=pagegreen!12, draw=pagegreen!70},
+  fus/.style={block, fill=pageorange!15, draw=pageorange!80},
+  ans/.style={block, fill=pagepurple!12, draw=pagepurple!70},
+  inp/.style={block, fill=gray!8, draw=gray!60},
+  arr/.style={-{Stealth[length=2mm]}, thick, gray!70},
+  note/.style={font=\tiny\itshape, text=gray!60},
+]
+\node[inp] (pdf) at (0,0) {\textbf{PDF}\\{\tiny 10-K/10-Q}};
+\node[idx] (ext) at (2.8,0) {\textbf{Extract}\\{\tiny pdfplumber}\\{\tiny + PyMuPDF}};
+\node[idx] (bm) at (6,1.5) {\textbf{BM25}\\{\tiny Financial tokenizer}};
+\node[idx] (tr) at (6,0.5) {\textbf{Tree}\\{\tiny Regex heuristic}};
+\node[idx] (tb) at (6,-0.5) {\textbf{Tables}\\{\tiny Header match}};
+\node[idx] (su) at (6,-1.5) {\textbf{Summaries}\\{\tiny Extractive/LLM}};
+\node[fus] (fu) at (9.5,0) {\textbf{Score Fusion}\\{\tiny + corroboration}};
+\node[fus] (re) at (12.5,0) {\textbf{Cross-Encoder}\\{\tiny MiniLM (local)}};
+\node[ans] (an) at (15.5,0) {\textbf{LLM Answer}\\{\tiny Cited + conf.}};
+\node[qry] (q) at (9.5,2) {\textbf{Query}};
+\draw[arr] (pdf)--(ext);
+\draw[arr] (ext)--++(1.2,0)|-(bm); \draw[arr] (ext)--++(1.2,0)|-(tr);
+\draw[arr] (ext)--++(1.2,0)|-(tb); \draw[arr] (ext)--++(1.2,0)|-(su);
+\draw[arr] (bm)-|(fu); \draw[arr] (tr)--(fu);
+\draw[arr] (tb)--(fu); \draw[arr] (su)-|(fu);
+\draw[arr] (q)--(fu); \draw[arr] (fu)--(re); \draw[arr] (re)--(an);
+\node[note] at (6,-2.3) {All indexes built in $<$5\,s, zero API cost};
+\end{tikzpicture}
+\caption{PageIndexing pipeline. Four parallel indexes feed into score fusion with a corroboration bonus, followed by local cross-encoder reranking and LLM answer generation.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Extraction}
+\label{subsec:extraction}
+
+PyMuPDF extracts text with font metadata; pdfplumber identifies tables with cell bounding boxes. A cleanup phase converts parenthetical negatives, extracts scale annotations (``in millions'') as metadata, removes running headers by frequency, and normalizes currency symbols.
+
+\subsection{BM25 Index}
+\label{subsec:bm25}
+
+We use Okapi BM25~\cite{robertson1995okapi} ($k_1{=}1.5$, $b{=}0.75$) at page granularity. The key design choice is a tokenizer that keeps financial expressions atomic: \texttt{\$94.4B}, \texttt{FY2024}, \texttt{EBITDA} remain single tokens. An 18-group synonym dictionary maps terms like \emph{revenue}/\emph{sales}/\emph{net revenue} to reduce vocabulary mismatch~\cite{furnas1987vocabulary}. Bigram tokens handle ``operating income'' and ``long-term debt.''
+
+\subsection{Structure Tree}
+\label{subsec:tree}
+
+SEC 10-K headings follow predictable patterns (Part/Item/Note). Seven regex families classify headings and infer hierarchy, producing a tree in $<$1\,s per document---versus \$30+ for LLM-based construction~\cite{lumer2025rethinking}. At query time, the LLM descends 3--4 levels, selecting the child whose title best matches the question, reaching a leaf page range in few calls.
+
+\subsection{Page-Summary Index (Novel)}
+\label{subsec:summaries}
+
+The core problem: a tree node titled ``Item~8: Financial Statements'' spanning pages 73--130 is too broad. The LLM cannot pick specific pages from titles alone. Our page-summary index attaches a one-line description to every page, injected into the tree outline at query time.
+
+\textbf{Two modes:}
+\begin{itemize}[leftmargin=*,nosep]
+    \item \textbf{Extractive (zero cost):} Selects the most informative sentence per page using keyword-density scoring. Financial terms score +1, numbers score +2, normalized by $\sqrt{|w|}$, with boilerplate penalties. Processes 150 pages in $<$1\,s.
+    \item \textbf{LLM-generated:} Pages batched (20/call) with a prompt requesting one 10--20 word summary per page. Costs \$0.01--0.03 per document.
+\end{itemize}
+
+With summaries, the traversal LLM sees:
+\begin{verbatim}
+- Item 8: Financial Statements (pp. 73-130)
+   p75: Income stmt, revenue $33.7B, COGS...
+   p77: Balance sheet, total assets $167.4B
+   p79: Cash flow, capex $11.5B
+\end{verbatim}
+and selects pages 75--76 instead of returning all 58 pages.
+
+\begin{figure}[!t]
+\centering
+\resizebox{0.44\textwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, thick, minimum width=4.5cm, minimum height=0.5cm, align=left, font=\scriptsize},
+  sbox/.style={box, fill=pagegold!15, draw=pagegold!70},
+  nbox/.style={box, fill=pageblue!10, draw=pageblue!60},
+  lbl/.style={font=\scriptsize\bfseries},
+]
+\node[lbl] at (-1.8, 2.6) {Without summaries:};
+\node[nbox] (n1) at (0,2.1) {Item 8: Financial Statements (pp.\ 73--130)};
+\node[font=\scriptsize\itshape, text=pagered] at (0,1.5) {$\rightarrow$ Returns pp.\ 73--82 (too broad)};
+
+\node[lbl] at (-1.8, 0.8) {With summaries:};
+\node[nbox] (n2) at (0,0.3) {Item 8: Financial Statements (pp.\ 73--130)};
+\node[sbox] (s1) at (0,-0.3) {\quad p75: Income stmt, revenue \$33.7B};
+\node[sbox] (s2) at (0,-0.9) {\quad p77: Balance sheet, assets \$167.4B};
+\node[sbox] (s3) at (0,-1.5) {\quad p79: Cash flow, capex \$11.5B};
+\node[font=\scriptsize\itshape, text=pagegreen] at (0,-2.1) {$\rightarrow$ Returns pp.\ 75--76 (precise)};
+\end{tikzpicture}%
+}
+\caption{Page summaries enable precise page selection within broad tree sections, reducing returned ranges by 5$\times$.}
+\label{fig:summary_effect}
+\end{figure}
+
+\subsection{Score Fusion}
+\label{subsec:fusion}
+
+Each page $p$ receives:
+\begin{equation}
+S(p) = w_b \cdot s_{\text{bm25}}(p) + w_t \cdot s_{\text{table}}(p) + w_o \cdot \mathbb{1}[\text{2+ channels agree}]
+\end{equation}
+The rank-1 BM25 page gets extra weight $w_{r1}$. Weights optimized by grid search: $w_b{=}2.0$, $w_{r1}{=}25.0$, $w_t{=}15.0$, $w_o{=}15.0$.
+
+\subsection{Cross-Encoder Reranking}
+\label{subsec:reranking}
+
+Top-$k$ pages are reranked by \texttt{cross-encoder/ms-marco-MiniLM-L-6-v2}, which scores query--page pairs with full token attention. Runs locally, adds $\sim$0.3\,s for 10 pages, zero API cost.
+
+\subsection{Answer Generation}
+\label{subsec:answer}
+
+The top-5 pages (capped at 14K chars) are read by the LLM with instructions to cite page numbers, extract from tables over narrative, assign confidence, and decline when evidence is insufficient.

@@ -243,34 +243,71 @@ with st.sidebar:
         st.error("No indexed documents found in `results/`. Run `python run.py index` first.")
         st.stop()
 
-    doc_names = [f.replace("_structure.json", "") for f in structure_files]
-    selected_doc = st.selectbox("Select Document", doc_names, index=0)
+    all_doc_names = [f.replace("_structure.json", "") for f in structure_files]
 
-    # Resolve file paths
-    tree_path = os.path.join(results_dir, f"{selected_doc}_structure.json")
-    tables_path = os.path.join(results_dir, f"{selected_doc}_tables.json")
-    bm25_path = os.path.join(results_dir, f"{selected_doc}_bm25.json")
+    # Helper: find PDF for a document name
+    def _find_pdf(doc_name):
+        candidates = [
+            os.path.join(docs_dir, f"{doc_name}.pdf"),
+            os.path.join(docs_dir, f"{doc_name.replace('_', ' ')}.pdf"),
+        ]
+        pdfs_sub = os.path.join(docs_dir, "pdfs")
+        if os.path.isdir(pdfs_sub):
+            candidates.append(os.path.join(pdfs_sub, f"{doc_name}.pdf"))
+        return next((p for p in candidates if os.path.isfile(p)), None)
 
-    # Find the PDF
-    pdf_candidates = [
-        os.path.join(docs_dir, f"{selected_doc}.pdf"),
-        os.path.join(docs_dir, f"{selected_doc.replace('_', ' ')}.pdf"),
-    ]
-    pdf_path = next((p for p in pdf_candidates if os.path.isfile(p)), None)
+    # Build map of docs that have a matching PDF
+    docs_with_pdf = {name: _find_pdf(name) for name in all_doc_names if _find_pdf(name)}
 
-    if not pdf_path:
-        # Scan documents folder
-        if os.path.isdir(docs_dir):
-            for f in os.listdir(docs_dir):
-                if f.lower().endswith(".pdf"):
-                    pdf_path = os.path.join(docs_dir, f)
-                    break
+    # Toggle: show only docs with PDFs, or show all
+    show_all = st.checkbox("Show all indexed (even without PDF)", value=False)
 
-    if not pdf_path:
-        st.error(f"PDF not found for `{selected_doc}`. Place it in `documents/`.")
+    if show_all:
+        doc_names = all_doc_names
+    else:
+        doc_names = sorted(docs_with_pdf.keys())
+
+    if not doc_names:
+        st.error("No documents with matching PDFs found in `documents/`.")
         st.stop()
 
-    st.caption(f"📄 `{os.path.basename(pdf_path)}`")
+    selected_docs = st.multiselect(
+        "Select Document(s)",
+        doc_names,
+        default=[doc_names[0]] if doc_names else [],
+        help="Select one or more indexed documents to query.",
+    )
+
+    if not selected_docs:
+        st.warning("Select at least one document.")
+        st.stop()
+
+    # ── Upload a new PDF ──
+    st.markdown("---")
+    uploaded_file = st.file_uploader("Upload a PDF", type=["pdf"])
+    if uploaded_file is not None:
+        save_path = os.path.join(docs_dir, uploaded_file.name)
+        if not os.path.isfile(save_path):
+            os.makedirs(docs_dir, exist_ok=True)
+            with open(save_path, "wb") as out_f:
+                out_f.write(uploaded_file.getbuffer())
+            st.success(f"✅ Saved: {uploaded_file.name}")
+            st.info(f"Now index it: `python run.py index --pdf_path documents/{uploaded_file.name}`")
+            st.rerun()
+        else:
+            st.caption(f"✓ Already exists: {uploaded_file.name}")
+    st.markdown("---")
+
+    # Resolve file paths for each selected document
+    doc_configs = {}
+    for doc_name in selected_docs:
+        tree_path = os.path.join(results_dir, f"{doc_name}_structure.json")
+        pdf_path = docs_with_pdf.get(doc_name) or _find_pdf(doc_name)
+        if not pdf_path:
+            st.error(f"⚠️ PDF not found for `{doc_name}`. Place `{doc_name}.pdf` in `documents/` or upload it above.")
+            st.stop()
+        doc_configs[doc_name] = {"tree_path": tree_path, "pdf_path": pdf_path}
+        st.caption(f"📄 `{os.path.basename(pdf_path)}`")
 
     # Config
     config = ConfigLoader().load({})
@@ -279,28 +316,41 @@ with st.sidebar:
     st.markdown(f"**Model:** `{model}`")
 
 
-# ── Load document ───────────────────────────────────────────────────────────
+# ── Load all selected documents ─────────────────────────────────────────────
+loaded_docs = {}
 with st.spinner("Loading document indexes..."):
-    doc_data, structure, extraction, bm25 = load_document(pdf_path, tree_path)
+    for doc_name, cfg in doc_configs.items():
+        doc_data, structure, extraction, bm25 = load_document(cfg["pdf_path"], cfg["tree_path"])
+        loaded_docs[doc_name] = {
+            "doc_data": doc_data,
+            "structure": structure,
+            "extraction": extraction,
+            "bm25": bm25,
+            "pdf_path": cfg["pdf_path"],
+        }
 
-total_pages = len(extraction["pages"])
-total_tables = len(extraction.get("table_registry", []))
-total_terms = len(bm25.df)
 
-
-# ── Sidebar: Document info metrics ──────────────────────────────────────────
+# ── Sidebar: Document info metrics (per selected doc) ───────────────────────
 with st.sidebar:
-    st.markdown("### 📊 Document Stats")
-    c1, c2 = st.columns(2)
-    c1.metric("Pages", total_pages)
-    c2.metric("Tables", total_tables)
-    c1.metric("BM25 Terms", f"{total_terms:,}")
-    tree_nodes = count_tree_nodes(structure) if structure else 0
-    c2.metric("Tree Nodes", tree_nodes)
+    for doc_name, ld in loaded_docs.items():
+        extraction = ld["extraction"]
+        bm25 = ld["bm25"]
+        structure = ld["structure"]
+        total_pages = len(extraction["pages"])
+        total_tables = len(extraction.get("table_registry", []))
+        total_terms = len(bm25.df)
+        tree_nodes = count_tree_nodes(structure) if structure else 0
 
-    st.markdown("---")
-    st.markdown("### 🌳 Document Structure")
-    render_tree_sidebar(structure)
+        st.markdown(f"### 📊 {doc_name}")
+        c1, c2 = st.columns(2)
+        c1.metric("Pages", total_pages)
+        c2.metric("Tables", total_tables)
+        c1.metric("BM25 Terms", f"{total_terms:,}")
+        c2.metric("Tree Nodes", tree_nodes)
+
+        with st.expander("🌳 Document Structure", expanded=False):
+            render_tree_sidebar(structure)
+        st.markdown("---")
 
 
 # ── Main: Query Section ────────────────────────────────────────────────────
@@ -345,157 +395,152 @@ with st.expander("💡 Example questions", expanded=False):
 # ── Execute query ───────────────────────────────────────────────────────────
 if run_query and question:
     with st.spinner("Reasoning over document structure..."):
-        result = query_document(
-            question=question,
-            tree_structure=structure,
-            extraction_result=extraction,
-            bm25_index=bm25,
-            model=model,
-        )
+        all_results = {}
+        for doc_name, ld in loaded_docs.items():
+            all_results[doc_name] = query_document(
+                question=question,
+                tree_structure=ld["structure"],
+                extraction_result=ld["extraction"],
+                bm25_index=ld["bm25"],
+                model=model,
+            )
 
-    # Store result in session state for persistence
-    st.session_state["last_result"] = result
+    # Store results in session state for persistence
+    st.session_state["last_results"] = all_results
     st.session_state["last_question"] = question
 
 # Display results if available
-if "last_result" in st.session_state:
-    result = st.session_state["last_result"]
+if "last_results" in st.session_state:
+    all_results = st.session_state["last_results"]
     question = st.session_state["last_question"]
-    details = result.get("retrieval_details", {})
 
-    # ── Answer Panel ────────────────────────────────────────────────────
     st.markdown("---")
-    st.markdown("### 💬 Answer")
+    st.markdown("### 💬 Answers")
 
-    # Confidence + channel tags
-    conf_html = confidence_badge(result.get("confidence", ""))
-    channels_html = channel_tags(details)
-    st.markdown(f"**Confidence:** {conf_html} &nbsp;&nbsp; {channels_html}", unsafe_allow_html=True)
+    doc_tabs = st.tabs([f"📄 {doc_name}" for doc_name in all_results])
 
-    # Main answer
-    st.markdown(f'<div class="answer-box">{result["answer"]}</div>', unsafe_allow_html=True)
+    for tab, (doc_name, result) in zip(doc_tabs, all_results.items()):
+        ld = loaded_docs[doc_name]
+        pdf_path = ld["pdf_path"]
+        extraction = ld["extraction"]
+        details = result.get("retrieval_details", {})
 
-    # Key figures
-    if result.get("key_figures"):
-        st.markdown("**Key Figures:**")
-        fig_cols = st.columns(min(len(result["key_figures"]), 4))
-        for i, fig in enumerate(result["key_figures"][:4]):
-            fig_cols[i].markdown(
-                f'<div class="metric-card"><div class="value">{fig}</div></div>',
-                unsafe_allow_html=True,
-            )
+        with tab:
+            # ── Answer Panel ─────────────────────────────────────────────
+            conf_html = confidence_badge(result.get("confidence", ""))
+            channels_html = channel_tags(details)
+            st.markdown(f"**Confidence:** {conf_html} &nbsp;&nbsp; {channels_html}", unsafe_allow_html=True)
 
-    # LLM reasoning
-    if result.get("reasoning"):
-        with st.expander("🧠 LLM Reasoning", expanded=False):
-            st.info(result["reasoning"])
+            st.markdown(f'<div class="answer-box">{result["answer"]}</div>', unsafe_allow_html=True)
 
-    # ── Traceability Panel ──────────────────────────────────────────────
-    st.markdown("---")
-    st.markdown("### 🔗 Source Traceability")
+            if result.get("key_figures"):
+                st.markdown("**Key Figures:**")
+                fig_cols = st.columns(min(len(result["key_figures"]), 4))
+                for i, fig in enumerate(result["key_figures"][:4]):
+                    fig_cols[i].markdown(
+                        f'<div class="metric-card"><div class="value">{fig}</div></div>',
+                        unsafe_allow_html=True,
+                    )
 
-    source_pages = result.get("source_pages", [])
+            if result.get("reasoning"):
+                with st.expander("🧠 LLM Reasoning", expanded=False):
+                    st.info(result["reasoning"])
 
-    # Page pills
-    page_pills = " ".join(f'<span class="page-ref">Page {p}</span>' for p in source_pages)
-    st.markdown(f"**Source pages:** {page_pills}", unsafe_allow_html=True)
+            # ── Traceability Panel ────────────────────────────────────────
+            st.markdown("---")
+            st.markdown("#### 🔗 Source Traceability")
 
-    # Retrieval channel breakdown
-    trace_col1, trace_col2, trace_col3 = st.columns(3)
-    with trace_col1:
-        st.markdown("**🔵 BM25 Keyword Hits**")
-        for p in details.get("bm25_pages", []):
-            st.markdown(f"- Page {p}")
-    with trace_col2:
-        st.markdown("**🟣 Structure Navigation**")
-        for p in details.get("structure_pages", []):
-            st.markdown(f"- Page {p}")
-    with trace_col3:
-        st.markdown("**🔴 Table Matches**")
-        for p in details.get("table_pages", []):
-            st.markdown(f"- Page {p}")
+            source_pages = result.get("source_pages", [])
+            page_pills = " ".join(f'<span class="page-ref">Page {p}</span>' for p in source_pages)
+            st.markdown(f"**Source pages:** {page_pills}", unsafe_allow_html=True)
 
-    # ── PDF Page Viewer + Table Zoom ────────────────────────────────────
-    st.markdown("---")
-    st.markdown("### 📄 Source Pages & Tables")
+            trace_col1, trace_col2, trace_col3 = st.columns(3)
+            with trace_col1:
+                st.markdown("**🔵 BM25 Keyword Hits**")
+                for p in details.get("bm25_pages", []):
+                    st.markdown(f"- Page {p}")
+            with trace_col2:
+                st.markdown("**🟣 Structure Navigation**")
+                for p in details.get("structure_pages", []):
+                    st.markdown(f"- Page {p}")
+            with trace_col3:
+                st.markdown("**🔴 Table Matches**")
+                for p in details.get("table_pages", []):
+                    st.markdown(f"- Page {p}")
 
-    if source_pages:
-        # Page selector
-        selected_page = st.selectbox(
-            "Jump to page",
-            source_pages,
-            format_func=lambda p: f"Page {p}",
-        )
+            # ── PDF Page Viewer + Table Zoom ──────────────────────────────
+            st.markdown("---")
+            st.markdown("#### 📄 Source Pages & Tables")
 
-        view_col, table_col = st.columns([3, 2])
+            if source_pages:
+                selected_page = st.selectbox(
+                    "Jump to page",
+                    source_pages,
+                    format_func=lambda p: f"Page {p}",
+                    key=f"page_sel_{doc_name}",
+                )
 
-        with view_col:
-            # Render PDF page with table highlights
-            page_tables = []
-            for page_data in extraction["pages"]:
-                if page_data["page_num"] == selected_page:
-                    page_tables = page_data.get("tables", [])
-                    break
+                view_col, table_col = st.columns([3, 2])
 
-            highlight_bboxes = [t["bbox"] for t in page_tables if t.get("bbox")]
-            try:
-                page_img = render_pdf_page(pdf_path, selected_page, highlight_bboxes)
-                st.image(page_img, caption=f"Page {selected_page}", width="stretch")
-            except Exception as e:
-                st.error(f"Could not render page {selected_page}: {e}")
+                with view_col:
+                    page_tables = []
+                    for page_data in extraction["pages"]:
+                        if page_data["page_num"] == selected_page:
+                            page_tables = page_data.get("tables", [])
+                            break
 
-        with table_col:
-            st.markdown("**Tables on this page:**")
-            if not page_tables:
-                st.caption("No tables detected on this page.")
+                    highlight_bboxes = [t["bbox"] for t in page_tables if t.get("bbox")]
+                    try:
+                        page_img = render_pdf_page(pdf_path, selected_page, highlight_bboxes)
+                        st.image(page_img, caption=f"Page {selected_page}", width="stretch")
+                    except Exception as e:
+                        st.error(f"Could not render page {selected_page}: {e}")
+
+                with table_col:
+                    st.markdown("**Tables on this page:**")
+                    if not page_tables:
+                        st.caption("No tables detected on this page.")
+                    else:
+                        for tbl in page_tables:
+                            with st.expander(f"📊 {tbl['table_id']} — {', '.join(tbl.get('headers', [])[:3])}", expanded=True):
+                                if tbl.get("bbox"):
+                                    try:
+                                        crop_img = render_table_crop(pdf_path, selected_page, tbl["bbox"])
+                                        st.image(crop_img, caption="Table from PDF (zoomed)", width="stretch")
+                                    except Exception:
+                                        pass
+                                if tbl.get("scale"):
+                                    st.caption(f"📐 Scale: {tbl['scale']}")
+                                st.markdown(tbl["markdown"])
+                                if tbl.get("footnotes"):
+                                    st.markdown("**Footnotes:**")
+                                    for fn in tbl["footnotes"]:
+                                        st.caption(f"{fn.get('marker', '')} {fn.get('text', '')}")
+
+            # ── Full Table Registry ───────────────────────────────────────
+            st.markdown("---")
+            st.markdown("#### 📋 All Matched Tables for This Query")
+
+            table_registry = extraction.get("table_registry", [])
+            matched = search_tables(table_registry, question)
+
+            if not matched:
+                st.caption("No tables matched the query keywords.")
             else:
-                for tbl in page_tables:
-                    with st.expander(f"📊 {tbl['table_id']} — {', '.join(tbl.get('headers', [])[:3])}", expanded=True):
-                        # Zoomed table image from PDF
-                        if tbl.get("bbox"):
-                            try:
-                                crop_img = render_table_crop(pdf_path, selected_page, tbl["bbox"])
-                                st.image(crop_img, caption="Table from PDF (zoomed)", width="stretch")
-                            except Exception:
-                                pass
-
-                        # Scale annotation
-                        if tbl.get("scale"):
-                            st.caption(f"📐 Scale: {tbl['scale']}")
-
-                        # Structured markdown table
-                        st.markdown(tbl["markdown"])
-
-                        # Footnotes
-                        if tbl.get("footnotes"):
-                            st.markdown("**Footnotes:**")
-                            for fn in tbl["footnotes"]:
-                                st.caption(f"{fn.get('marker', '')} {fn.get('text', '')}")
-
-    # ── Full Table Registry ─────────────────────────────────────────────
-    st.markdown("---")
-    st.markdown("### 📋 All Matched Tables for This Query")
-
-    table_registry = extraction.get("table_registry", [])
-    matched = search_tables(table_registry, question)
-
-    if not matched:
-        st.caption("No tables matched the query keywords.")
-    else:
-        for i, tbl in enumerate(matched[:10]):
-            with st.expander(
-                f"Table {tbl['table_id']} — Page {tbl['page_num']} | {', '.join(tbl.get('headers', [])[:3])}",
-                expanded=(i < 3),
-            ):
-                top_row = st.columns([2, 1])
-                with top_row[0]:
-                    st.markdown(tbl["markdown"])
-                with top_row[1]:
-                    if tbl.get("bbox"):
-                        try:
-                            crop_img = render_table_crop(pdf_path, tbl["page_num"], tbl["bbox"])
-                            st.image(crop_img, caption="PDF table (zoomed)", width="stretch")
-                        except Exception:
-                            st.caption("Could not render table crop.")
-                    if tbl.get("scale"):
-                        st.caption(f"📐 Scale: {tbl['scale']}")
+                for i, tbl in enumerate(matched[:10]):
+                    with st.expander(
+                        f"Table {tbl['table_id']} — Page {tbl['page_num']} | {', '.join(tbl.get('headers', [])[:3])}",
+                        expanded=(i < 3),
+                    ):
+                        top_row = st.columns([2, 1])
+                        with top_row[0]:
+                            st.markdown(tbl["markdown"])
+                        with top_row[1]:
+                            if tbl.get("bbox"):
+                                try:
+                                    crop_img = render_table_crop(pdf_path, tbl["page_num"], tbl["bbox"])
+                                    st.image(crop_img, caption="PDF table (zoomed)", width="stretch")
+                                except Exception:
+                                    st.caption("Could not render table crop.")
+                            if tbl.get("scale"):
+                                st.caption(f"📐 Scale: {tbl['scale']}")

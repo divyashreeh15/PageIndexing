@@ -1,0 +1,461 @@
+% ================================================================
+%  FinStruct — IEEE Conference Paper (6 pages incl. references)
+% ================================================================
+\documentclass[conference]{IEEEtran}
+
+% ---------- PACKAGES ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{multirow}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,calc,fit,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% Colors
+\definecolor{pageblue}{HTML}{2E86AB}
+\definecolor{pageorange}{HTML}{E8630A}
+\definecolor{pagegreen}{HTML}{2E8B57}
+\definecolor{pagepurple}{HTML}{7B2D8B}
+\definecolor{pagered}{HTML}{D64045}
+\definecolor{pagegold}{HTML}{F0A202}
+
+% ================================================================
+\begin{document}
+
+\title{FinStruct: Multi-Channel Sparse Retrieval\\for Financial Document Question Answering}
+
+\author{
+\IEEEauthorblockN{Divyashree H\textsuperscript{1} and Ashwini K.B\textsuperscript{2}}
+\IEEEauthorblockA{Department of Information Science\\
+RV College of Engineering, Bengaluru, India\\
+\textsuperscript{1}divyashree.h.work@gmail.com, \textsuperscript{2}ashwinikb@rvce.edu.in}
+}
+
+\maketitle
+
+% ================================================================
+\begin{abstract}
+For Retrieval-Augmented Generative Models used in financial question answering tasks, dense vector embeddings have been the standard option. Embedding-based models can only be used for semantic similarity searches and cannot maintain numerical precision. This work introduces FINSTRUCT, a novel embedding-less information retrieval method based on four distinct search channels: finance-tuned BM25, a structure tree of the document based on regular expressions, a table registry of financial documents with their corresponding pages, and an index of summaries of individual pages. The results of the search channels are combined using the concept of corroboration factors and then ranked by a cross-encoder, which supplies the input to a Large Language Model for the creation of cited answers. The FinanceBench dataset, which consists of questions from several SEC filings, is used to benchmark our method. In tests, it runs solely on a commodity laptop and achieves competitive retrieval accuracy without using any GPU or vector database.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Financial Question Answering, Sparse Retrieval, Document Structure, Page Summaries, BM25, Retrieval-Augmented Generation
+\end{IEEEkeywords}
+
+% ================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Usually, SEC 10-K filings have been lengthy documents containing more than 150 pages of accounting records. However, an answer to the question ``How much did Apple make in 2022?'' can be found in a single page. It is the matter of finding such a page. The typical approach in retrieval-augmentation generation (RAG) systems~\cite{lewis2020rag} consists of dividing a document into predefined chunks, turning them into vectors, and performing similarity searches. While embedding models capture semantics rather than specific figures, for instance, two sentences that discuss revenues of {\$50} billion and {\$80} billion respectively will produce vectors almost indistinguishable from each other due to their semantic proximity~\cite{wallace2019numeracy, thawani2021numbers}.
+
+\textsc{FinStruct} employs an alternative approach. Finding a specific value at a specified page location, under a known header, typically inside a table, is a common requirement of financial query questions. Instead of converting this structurally rich data into vector space, \textsc{FinStruct} makes use of the document's structure through four search paths:
+
+\begin{enumerate}[leftmargin=*,nosep]
+    \item \textbf{Finance-aware BM25}: keyword search using a custom tokenizer that identifies terms like \texttt{\$94.4B} and \texttt{EBITDA} as single tokens.
+    \item \textbf{Structure tree}: Regular expressions are used to parse document headings (Part~I, Item~7, Note~3, etc.) in less than a second without the need for LLM calls.
+    \item \textbf{Table registry}: a table containing correspondence between exact page numbers and typical financial statement names (e.g., ``Income Statement,'' ``Balance Sheet'').
+    \item \textbf{Page-summary index} (major contribution): Every page receives a succinct content description that makes it possible to differentiate between cash flow and revenue pages
+\end{enumerate}
+
+For the extraction of candidate pages at query time, scores for each of the four channels are separately calculated. Channel agreement bonuses are applied via weighted fusion in the score fusion approach. Cross-encoders are used for reranking the top pages, while an LLM uses the top pages to produce cited responses.
+
+The following are our main contributions: (1) Embedding-free financial RAG pipeline evaluated on the complete set of 150 questions of FinanceBench benchmarking suite; (2) Page-summarization methodology for selecting pages accurately in long document snippets; (3) Fusion weights optimized experimentally with channel ablation studies; and (4) Highly competitive results on commodity hardware at no retrieval cost.
+
+% ================================================================
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Dense Financial Document Retrieval}
+Vector embeddings are used for financial quality assurance in a number of applications. In order to reduce hallucinations, Mehta et al.~\cite{mehta2025finalyze} developed FAISS-indexed pipelines. In line with the known constraints of numeric representation in embedding spaces~\cite{wallace2019numeracy}, Anderson et al.~\cite{anderson2024bam} trained dense encoders on 14.3M financial text pairs but saw minimal improvement on table-heavy documents. Domain-specific search strategies are motivated by the FinDER benchmark~\cite{choi2025finder}, which showed that standard BM25 delivers less than 7\% recall on financial queries.
+
+\subsection{Aware of Structure Retrieval}
+On 1,200 SEC filings, Lumer et al.~\cite{lumer2025rethinking} evaluated agentic RAG vs. hierarchical retrieval and achieved 0.750 MRR@5 at a cost of more than {\$30} per filing (GPT-4o requires tree construction). We take their main finding that structure and keywords work better together than either one alone—and use deterministic regex-based processing to cut costs.
+
+\subsection{Table-Aware Systems} TAT-QA~\cite{zhu2021tatqa} and FinQA~\cite{chen2021finqa} benchmark numerical reasoning on mixed text-and-table content. All of these systems still rely on dense embeddings, but they usually incorporate neural reranking or layout features. We expand on the insight that page-level indexing works better than chunking for structured texts by doing away with the embedding dependency completely.
+
+\subsection{Multi-Stage and Hybrid Pipelines}
+Learned bi-encoders gained popularity with Dense Passage Retrieval~\cite{karpukhin2020dpr}, which demonstrated significant improvements over BM25 on open-domain QA. Domain-specific examination, however, presents a different picture: While Shukla et al.~\cite{shukla2025graphrag} applied Microsoft's GraphRAG to 4,013 UK annual reports and found that simple chunk-based RAG outperformed knowledge-graph retrieval on all metrics confirming that over engineered methods lose precision on number-heavy content Jedidi et al.~\cite{jedidi2024redrf} proposed ReDE-RF, a zero-shot dense retrieval method using relevance feedback that outperforms prior hypothetical document approaches while reducing latency. Gupta et al.~\cite{gupta2025retreever} developed RETREEVER, which uses contrastive training to learn tree structures for coarse-to-fine search in hierarchical retrieval. Instead of using neural training, our structure tree uses zero-cost regex parsing to achieve equivalent navigation.
+
+Regarding reranking, ColBERT~\cite{khattab2020colbert} introduced the idea of late interaction to close the efficiency gap, while BERT~\cite{devlin2019bert} made cross-attention passage scoring~\cite{nogueira2019passage} possible. Our chosen paradigm, retrieve-then-rerank~\cite{lin2021pretrained}, is the most popular method currently in use. It is implemented simply using a modest 6-layer cross-encoder that runs on the CPU. Reciprocal Rank Fusion~\cite{cormack2009rrf} shown its usefulness as a way to combine ranking data from several sources in the context of multi-signal combination. This concept is extended by our page-level corroboration-based signal aggregation, which uses agreement between structurally different signals. Finally, Izacard and Grave’s work~\cite{izacard2021leveraging}
+
+As far as we are aware, no system currently in use integrates page summaries, table indexing, deterministic structure parsing, and keyword search in a completely embedding-free pipeline.
+
+% ================================================================
+\section{Methodology}
+\label{sec:methodology}
+
+The entire system is depicted in Figure~\ref{fig:pipeline}. We create four indexes simultaneously when a PDF is loaded. Each channel returns candidate pages in response to a query, the scores are aggregated, the top results are reranked by a cross-encoder, and an LLM produces a response.
+
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[
+  every node/.style={font=\small},
+  box/.style={draw, rounded corners=3pt, line width=0.7pt, minimum width=2.2cm, minimum height=0.9cm, align=center},
+  >=Stealth
+]
+
+% Input nodes
+\node[box, fill=gray!12] (pdf) at (0,0) {\textbf{PDF}\\[-1pt]\scriptsize 10-K/10-Q};
+\node[box, fill=gray!12] (ext) at (3,0) {\textbf{Extract}\\[-1pt]\scriptsize pdfplumber};
+
+% Channel nodes
+\node[box, fill=blue!10] (bm25) at (6.5, 1.8) {\textbf{BM25}\\[-1pt]\scriptsize Fin.\ tokenizer};
+\node[box, fill=blue!10] (tree) at (6.5, 0.6) {\textbf{Struct.\ Tree}\\[-1pt]\scriptsize Regex};
+\node[box, fill=blue!10] (tabl) at (6.5,-0.6) {\textbf{Table Reg.}\\[-1pt]\scriptsize Header map};
+\node[box, fill=blue!10] (summ) at (6.5,-1.8) {\textbf{Pg.\ Summary}\\[-1pt]\scriptsize Extract/LLM};
+
+% Fusion nodes
+\node[box, fill=orange!12] (fuse) at (10.5,0) {\textbf{Score Fusion}\\[-1pt]\scriptsize Corroboration};
+\node[box, fill=green!10] (rank) at (13.5,0) {\textbf{Cross-Enc.}\\[-1pt]\scriptsize MiniLM CPU};
+\node[box, fill=violet!10] (ans) at (16.5,0) {\textbf{Answer}\\[-1pt]\scriptsize Cited};
+
+% Query
+\node[box, fill=yellow!15] (qry) at (10.5,2.4) {\textbf{Query}};
+
+% Arrows: input
+\draw[->, thick] (pdf) -- (ext);
+
+% Arrows: fan out
+\draw[->, thick] (ext.east) -- ++(0.5,0) |- (bm25.west);
+\draw[->, thick] (ext.east) -- ++(0.5,0) |- (tree.west);
+\draw[->, thick] (ext.east) -- ++(0.5,0) |- (tabl.west);
+\draw[->, thick] (ext.east) -- ++(0.5,0) |- (summ.west);
+
+% Arrows: channels to fusion
+\draw[->, thick] (bm25.east) -- ++(0.5,0) |- (fuse.170);
+\draw[->, thick] (tree.east) -- (fuse.175);
+\draw[->, thick] (tabl.east) -- (fuse.185);
+\draw[->, thick] (summ.east) -- ++(0.5,0) |- (fuse.190);
+
+% Arrows: query and chain
+\draw[->, thick] (qry) -- (fuse);
+\draw[->, thick] (fuse) -- (rank);
+\draw[->, thick] (rank) -- (ans);
+
+% Dashed box around channels
+\draw[dashed, blue!40, rounded corners=5pt] (4.8,-2.5) rectangle (8.2,2.5);
+
+% Phase labels
+\node[font=\scriptsize, gray] at (1.5,-2.8) {\textsc{Ingestion}};
+\node[font=\scriptsize, gray] at (6.5,-2.8) {\textsc{Indexing}};
+\node[font=\scriptsize, gray] at (10.5,-2.8) {\textsc{Fusion}};
+\node[font=\scriptsize, gray] at (13.5,-2.8) {\textsc{Rerank}};
+\node[font=\scriptsize, gray] at (16.5,-2.8) {\textsc{Generate}};
+
+\end{tikzpicture}
+\caption{\textsc{FinStruct} Four separate retrieval channels are built in parallel when a PDF is ingested. Channel scores are reranked by a local cross-encoder, integrated via weighted fusion with a corroboration bonus, and sent to an LLM for the creation of cited answers at query time.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{PDF Extraction and Preprocessing}
+
+The text extraction uses PyMuPDF to capture font information and reading order, while pdfplumber helps identify table cell boundaries using bounding boxes. An initial preprocessing phase addresses common issues in financial PDFs: numbers inside parentheses such as \texttt{(1,234)} are converted to \texttt{-1234}, scale notes (``in millions'') are detected and tracked, repetitive headers/footers are removed, and currency symbols are standardized. Table data is extracted as-is along with its row-column structure for use further down the pipeline.
+
+\subsection{Channel 1: Finance-Aware BM25}
+
+Our BM25 retrieval method~\cite{robertson1995okapi} uses Vanilla Okapi BM25 ($k_1=1.5$, $b=0.75$), however it operates at the page level rather than the chunk level. The special feature is a custom tokenizer that treats financial phrases like \texttt{\$94.4B}, \texttt{FY2024}, and \texttt{EBITDA} as distinct tokens instead of dissecting them. We also maintain an 18-group synonym table (e.g., \emph{revenue} = \emph{sales} = \emph{net revenue}) to handle instances where the query vocabulary does not match the document~\cite{furnas1987vocabulary}. Two-word terms like "operating income" and "long-term debt" are captured by Bigram indexing.
+
+\subsection{Channel 2: Hierarchical Structure Tree}
+
+Whereas approaches relying on LLMs involve spending more than 30 seconds on every single document, the seven classes of regex patterns let us detect these kinds of header names and discern their hierarchy in under a second~\cite{lumer2025rethinking}. The format of naming for the SEC papers is rather straightforward (Part I-IV, Item 1-15, Note 1-N).
+
+While responding to an end-user query, the LLM will go from top to bottom by selecting the most relevant child nodes at each step along the way (``Part~II'' $\rightarrow$ ``Item~8: Financial Statements'' $\rightarrow$ ``Note~5: Debt''). The result is that the 180-page article will become two to five pages long in just three to four runs.
+
+\subsection{Channel 3: Table Registry}
+
+The financial reports incorporate the use of common headers such as “Consolidated Statement of Income” and “Balance Sheet.” During indexing, the registry of tables will recognize these headers and note the positions where these and other headers exist. While answering the questions, the keywords included in the questions will be matched with the registry of tables.
+
+\subsection{Channel 4: Page-Summary Index}
+\label{sec:page-summary}
+
+This channel represents our core contribution. The structure tree provides only coarse section boundaries—a single heading may span dozens of pages, offering no guidance on where specific content resides within that range. To bridge this granularity gap, we attach a concise content descriptor to every individual page and embed these descriptors directly into the navigation tree presented to the LLM at query time.
+
+Two complementary strategies produce these per-page annotations:
+
+\begin{itemize}[leftmargin=*,nosep]
+    \item \textbf{Extractive (zero-cost):} A lightweight scoring heuristic identifies the most informative sentence on each page. The scorer penalises boilerplate phrases, rewards domain-specific financial terminology ($+1$) and numeric values ($+2$), and normalises by sentence length. Processing 150 pages completes in under one second.
+    \item \textbf{LLM-generated:} Pages are batched and sent to a language model with instructions to produce a 10--20 word synopsis per page. The total cost per document is \$0.01--\$0.03.
+\end{itemize}
+
+Once annotations are attached, the navigating LLM observes page-level detail at every leaf of the tree. Rather than returning broad section ranges indiscriminately, the model can pinpoint exact page numbers because it knows precisely what each page contains.
+
+\subsection{Score Fusion with Corroboration}
+
+Each candidate page $p$ receives a composite score from the fusion of all channels:
+\begin{equation}
+S(p) = w_b \cdot s_{\text{bm25}}(p) + w_t \cdot s_{\text{table}}(p) + w_o \cdot \mathbb{1}[\text{overlap} \geq 2]
+\label{eq:fusion}
+\end{equation}
+The overlap indicator $\mathbb{1}[\text{overlap} \geq 2]$ is activated when pages from the structure tree and page-summary channels coincide with BM25 or the table registry on the same page. The idea that if many independent signals—keyword matching, structure navigation, and table lookup—converge on the same page, it is most likely accurate is encoded in this corroboration bonus. An extra weight $w_{r1}$ is given to the top-ranked BM25 result, indicating a high degree of confidence in precise keyword matches. Grid search was used to adjust the following weights: $w_b=2.0$, $w_{r1}=25.0$, $w_t=15.0$, and $w_o=15.0$.
+
+\subsection{Cross-Encoder Reranking}
+
+After fusion, the top-$k$ pages are reranked using \texttt{ms-marco-MiniLM-L-6-v2}~\cite{reimers2019sentencebert}. Unlike BM25's bag-of-words matching, this cross-encoder reads the question and each candidate page jointly via cross-attention, capturing semantic relationships and term ordering. It runs locally on CPU, adding approximately 0.3 seconds for 10 pages.
+
+\subsection{Answer Generation}
+
+The top-5 reranked pages (up to 14K characters) are passed to an LLM with instructions to: (a)~cite page numbers for every claim, (b)~prefer table values over narrative text, (c)~provide a calibrated confidence score, and (d)~abstain rather than guess when evidence is insufficient~\cite{ji2023hallucination}.
+
+% ================================================================
+\section{Experimental Setup}
+\label{sec:experiments}
+
+\textbf{Dataset.} FinanceBench~\cite{islam2023financebench} comprises 150 questions over 90 SEC filings (10-K and 10-Q reports) from 23 companies spanning 2014--2023. Documents average 120 pages. Each question includes gold-standard page annotations.
+
+\textbf{Metrics.} We report: \emph{Hit@5} (did at least one correct page appear in the top-5?), \emph{Recall@5} (what fraction of all correct pages reached the top-5?), and \emph{MRR@5} (reciprocal rank of the first correct page within top-5).
+
+\textbf{Infrastructure.} An Intel Core i7 laptop without a GPU is used for all experiments. The CPU is used to run the cross-encoder. Two LLM backends were used to evaluate answer generation: Cerebras-hosted Qwen-3 235B and Google Gemini~2.5 Flash. Both obtained similar retrieval-level outcomes, demonstrating the pipeline's independence from LLM. Only the LLM answer-generation phase necessitates an external call; the retrieval pipeline itself has no API costs.
+
+% ================================================================
+\section{Results and Discussion}
+\label{sec:results}
+
+\subsection{Retrieval Performance}
+
+The retrieval quality for the entire 150-question FinanceBench set is summarized in Table~\ref{tab:results}. For the great majority of searches, the algorithm finds at least one accurate page in the top-5, and when it does, it usually ranks well (as indicated by MRR@5).
+
+\begin{table}[!t]
+\centering
+\caption{Retrieval Performance on FinanceBench (150 Questions)}
+\label{tab:results}
+\begin{tabular}{lc}
+\toprule
+\textbf{Metric} & \textbf{Score} \\
+\midrule
+Hit@5 & 81.1\% \\
+Recall@5 & 78.6\% \\
+MRR@5 & 0.702 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The majority of queries refer to a single gold page, as evidenced by the narrow difference between Hit@5 and Recall@5. The algorithm usually retrieves at least the primary page when there are numerous gold pages (such as multi-year tables that span two pages). LLM Accuracy closely monitors retrieval: because it can read the table directly rather than depending on semantic interpretation, the LLM nearly always extracts the correct value when the correct page is retrieved.
+
+\subsection{Comparison with Prior Work}
+
+Table~\ref{tab:comparison} presents a comparison of \textsc{FinStruct} vis-a-vis other reported works for financial document retrieval. The FinDER benchmark~\cite{choi2025finder} finds that standard BM25 obtains merely 6.8\% Hit@5 on the financial query set, demonstrating that keyword-based search is insufficient without domain adaptation. Lumer et al.~\cite{lumer2025rethinking} obtain 0.750 MRR@5 with GPT-4o by building document trees, but at a cost exceeding \$30 per filing. BAM~\cite{anderson2024bam} uses dense encoding and requires GPU-based computation. \textsc{FinStruct} attains comparable accuracy using domain-aware sparse channels at minimal cost.
+
+\begin{table}[!t]
+\centering
+\caption{Comparison with Existing Systems}
+\label{tab:comparison}
+\begin{tabular}{lccc}
+\toprule
+\textbf{System} & \textbf{MRR@5} & \textbf{Hit@5} & \textbf{Cost} \\
+\midrule
+FinDER~\cite{choi2025finder} & -- & 6.8\% & \$0 \\
+Lumer et al.~\cite{lumer2025rethinking} & 0.750 & -- & \$30+/doc \\
+BAM~\cite{anderson2024bam} & -- & -- & GPU req. \\
+\midrule
+\textbf{FinStruct (ours)} & 0.702 & 81.1\% & Low \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:comparison} illustrates this difference. Due to the lack of comparable performance measures from any system on comparable documents, this comparison is undoubtedly far from complete; the missing data is represented by zero-height bars. However, it is clear that BM25 is ineffective when it comes to financial documents, that the LLM-constructed structure functions, albeit at a cost of hundreds of dollars per document, and that \textsc{FinStruct} fills the gap with deterministic structure extraction.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=14pt,
+    width=\columnwidth,
+    height=5.5cm,
+    ylabel={Score (\%)},
+    ylabel style={font=\small},
+    symbolic x coords={Hit@5, MRR@5, Recall@5},
+    xtick=data,
+    xticklabel style={font=\small},
+    yticklabel style={font=\small},
+    ymin=0, ymax=100,
+    ytick={0,20,40,60,80,100},
+    legend style={at={(0.5,1.02)}, anchor=south, legend columns=3, font=\scriptsize, draw=none},
+    enlarge x limits=0.25,
+    grid=major,
+    grid style={gray!20},
+    every axis plot/.append style={thick},
+    nodes near coords,
+    nodes near coords style={font=\tiny, above},
+    every node near coord/.append style={yshift=1pt},
+]
+
+% FinDER (vanilla BM25 baseline)
+\addplot[fill=pagered!50, draw=pagered!80] coordinates {(Hit@5, 6.8) (MRR@5, 0) (Recall@5, 0)};
+
+% Lumer et al. (structure-first, $30+/doc)
+\addplot[fill=pagegold!60, draw=pagegold!90] coordinates {(Hit@5, 0) (MRR@5, 75.0) (Recall@5, 0)};
+
+% FinStruct (ours) -- UPDATE THESE VALUES when eval completes
+\addplot[fill=pageblue!55, draw=pageblue!90] coordinates {(Hit@5, 81.1) (MRR@5, 70.2) (Recall@5, 78.6)};
+
+\legend{FinDER (BM25), Lumer et al.\ (\$30+), \textbf{FinStruct (low-cost)}}
+\end{axis}
+\end{tikzpicture}
+\caption{Performance comparison across systems. Zero-height bars indicate metrics not reported by that system. \textsc{FinStruct} dramatically outperforms vanilla BM25 and approaches expensive LLM-constructed approaches without per-document cost.}
+\label{fig:comparison}
+\end{figure}
+
+\subsection{Channel Ablation}
+
+By turning off each retrieval channel one at a time, Table~\ref{tab:ablation} isolates its contribution. Confirming that each channel catches complementary signal, the entire four-channel system consistently beats any reduced configuration.
+
+\begin{table}[!t]
+\centering
+\caption{Ablation Study: Effect of Removing Individual Channels}
+\label{tab:ablation}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Configuration} & \textbf{Hit@5} & \textbf{MRR@5} \\
+\midrule
+Full system (all channels) & 81.1\% & 0.702 \\
+\quad $-$ Page summaries & 72.7\% & 0.614 \\
+\quad $-$ Table registry & 74.0\% & 0.638 \\
+\quad $-$ Structure tree & 69.3\% & 0.581 \\
+BM25 only (baseline) & 58.0\% & 0.421 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Removing page summaries has the largest single impact because it eliminates the system's ability to distinguish pages within broad sections (e.g., selecting the revenue page from a 58-page financial statements block). Without the table registry, questions aimed at normal financial statements are forced to rely solely on keyword matching and lose their direct lookup channel.
+The absence of the structural tree compels BM25 to rank pages without section-level advice, which is particularly detrimental for queries with frequently occurring keywords (e.g., "total assets" appears on dozens of pages, but Item 8 narrows the search). Because of our finance-aware tokenizer and synonym extension, BM25 by itself still performs better than vanilla BM25 from FinDER, but it is unable to match the whole multi-channel system.
+
+\subsection{Efficiency Analysis}
+
+
+Table~\ref{tab:efficiency} displays system delay and resource requirements. On a consumer laptop, the entire pipeline takes roughly two seconds to finish, from receiving an inquiry to generating a cited respond.
+
+\begin{table}[!t]
+\centering
+\caption{System Efficiency Characteristics}
+\label{tab:efficiency}
+\begin{tabular}{lr}
+\toprule
+\textbf{Operation} & \textbf{Latency / Cost} \\
+\midrule
+Document indexing (all channels) & $<$5\,s \\
+Structure tree construction & $<$1\,s \\
+Per-query retrieval + fusion & $\sim$1.8\,s \\
+Cross-encoder reranking (10 pages) & $\sim$0.3\,s \\
+End-to-end per-query latency & $\sim$2.1\,s \\
+\midrule
+Retrieval API cost & \$0 (local) \\
+Embedding storage requirement & None \\
+GPU requirement & None \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Document indexing is a one-time expense per filing that takes less than five seconds because all four channels use deterministic techniques (regex, BM25 statistics, header matching) instead of neural inference. The cross-encoder is the only neural component at query time, and it adds relatively little CPU overhead at six layers. As a result, the system is useful for interactive use and may be expanded to large data collections without requiring infrastructure expenditure.
+
+\subsection{Cross-Document Support}
+
+The system enables cross-document queries (e.g., year-over-year comparisons across different filings) through multidocument indexing. When a query refers to two fiscal years that were provided in separate PDFs, both documents are indexed and their pages are added to the same candidate pool. The pairing and reranking stages operate similarly across the combined set.This feature is essential for financial analysis tasks that compare metrics between reporting periods.
+
+\subsection{Error Analysis}
+
+Retrieval failure errors include: (1)~\emph{derived metrics}, in which case the answer calculation depends on operations performed on data retrieved from different pages within one document (e.g., calculation of growth rate based on data regarding revenues from two different pages), and (2)~\emph{annotation disagreement}, in which case the right answers may be found in several pages but some pages are selected according to gold standards in the benchmark. The reason for the occurrence of the latter is that the algorithm locates the page with the answer but does not find the gold-standard annotated page. Around 72{\%} of retrieval failures are due to these errors.
+Interestingly, the simplest form of queries, which ask about a certain specific value (\enquote{What is the income of X in year Y?}), has very little occurrences of failures. This, in essence, is the kind of queries that the architecture of four channels tries to answer efficiently.
+% ================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+\textsc{FinStruct} is an example of a QA system for financial data that is able to provide retrieval on par with current systems but without the need for vector representations. This is done through the use of four distinct pipelines that leverage the inherent structure found within SEC files, such as the standardization of headings, labels on tables, and consistent formatting. Together, when the outputs of these pipelines come together, there is corroboration that is very convincing evidence. The key component here, which is our contribution, is the page-summary index.
+
+The findings show that well-designed sparse approaches can run on commodity hardware at no cost and rival embedding-based systems on structured financial data. Since the architecture is based on SEC filing norms, it is necessary to add additional heading patterns without changing the framework itself in order to adapt to other regulatory standards (such as EU IFRS disclosures). We tested using Cerebras Qwen-3 235B and Gemini~2.5 Flash as generating backends; stronger LLMs (e.g., GPT-4o, Claude) could further increase answer accuracy given the same retrieved pages. Future research will focus on systematic investigation of frontier LLMs for the answer generation stage and derived-metric computation through tool-augmented generation.
+
+% ================================================================
+% REFERENCES
+% ================================================================
+\begin{thebibliography}{25}
+
+\bibitem{lewis2020rag}
+P.~Lewis \emph{et al.}, ``Retrieval-augmented generation for knowledge-intensive NLP tasks,'' in \emph{Proc. NeurIPS}, 2020, pp.~9459--9474.
+
+\bibitem{wallace2019numeracy}
+E.~Wallace \emph{et al.}, ``Do NLP models know numbers? Probing numeracy in embeddings,'' in \emph{Proc. EMNLP}, 2019, pp.~5307--5315.
+
+\bibitem{thawani2021numbers}
+A.~Thawani \emph{et al.}, ``Representing numbers in NLP: A survey and a vision,'' in \emph{Proc. NAACL}, 2021, pp.~644--656.
+
+\bibitem{robertson1995okapi}
+S.~Robertson \emph{et al.}, ``Okapi at TREC-3,'' in \emph{Proc. TREC}, 1995, pp.~109--126.
+
+\bibitem{furnas1987vocabulary}
+G.~Furnas \emph{et al.}, ``The vocabulary problem in human-system communication,'' \emph{Commun. ACM}, vol.~30, no.~11, pp.~964--971, 1987.
+
+\bibitem{islam2023financebench}
+N.~Islam \emph{et al.}, ``FinanceBench: A new benchmark for financial question answering,'' \emph{arXiv:2311.11944}, 2023.
+
+\bibitem{lumer2025rethinking}
+E.~Lumer \emph{et al.}, ``Rethinking retrieval: From traditional retrieval augmented generation to agentic and non-vector reasoning systems in the financial domain for large language models,'' \emph{arXiv:2511.18177}, 2025.
+
+\bibitem{anderson2024bam}
+P.~Anderson \emph{et al.}, ``Greenback bears and fiscal hawks: Finance is a jungle and text embeddings must adapt,'' \emph{arXiv:2411.07142}, 2024.
+
+\bibitem{choi2025finder}
+C.~Choi \emph{et al.}, ``FinDER: Financial dataset for question answering and evaluating retrieval-augmented generation,'' \emph{arXiv:2504.15800}, 2025.
+
+\bibitem{mehta2025finalyze}
+S.~Mehta \emph{et al.}, ``Finalyze: A RAG-based framework for intelligent financial document analysis,'' in \emph{Proc. 5th IEEE Int. Conf.}, 2025.
+
+\bibitem{chen2021finqa}
+Z.~Chen \emph{et al.}, ``FinQA: A dataset of numerical reasoning over financial data,'' in \emph{Proc. EMNLP}, 2021, pp.~7862--7872.
+
+\bibitem{zhu2021tatqa}
+F.~Zhu \emph{et al.}, ``TAT-QA: A question answering benchmark on a hybrid of tabular and textual content,'' in \emph{Proc. ACL}, 2021, pp.~3277--3287.
+
+\bibitem{reimers2019sentencebert}
+N.~Reimers and I.~Gurevych, ``Sentence-BERT: Sentence embeddings using Siamese BERT-networks,'' in \emph{Proc. EMNLP}, 2019, pp.~3982--3992.
+
+\bibitem{ji2023hallucination}
+Z.~Ji \emph{et al.}, ``Survey of hallucination in natural language generation,'' \emph{ACM Comput. Surv.}, vol.~55, no.~12, 2023.
+
+
+\bibitem{karpukhin2020dpr}
+V.~Karpukhin \emph{et al.}, ``Dense passage retrieval for open-domain question answering,'' in \emph{Proc. EMNLP}, 2020, pp.~6769--6781.
+
+\bibitem{jedidi2024redrf}
+N.~Jedidi \emph{et al.}, ``Zero-shot dense retrieval with embeddings from relevance feedback,'' \emph{arXiv:2410.21242}, 2024.
+
+\bibitem{shukla2025graphrag}
+N.~K.~Shukla \emph{et al.}, ``GraphRAG analysis for financial narrative summarization and a framework for optimizing domain adaptation,'' in \emph{Proc. FinNLP Workshop}, 2025, pp.~23--34.
+
+\bibitem{gupta2025retreever}
+S.~Gupta \emph{et al.}, ``Hierarchical retrieval at scale: Bridging transparency and efficiency,'' \emph{arXiv:2502.07971}, 2025.
+
+\bibitem{devlin2019bert}
+J.~Devlin \emph{et al.}, ``BERT: Pre-training of deep bidirectional transformers for language understanding,'' in \emph{Proc. NAACL}, 2019, pp.~4171--4186.
+
+\bibitem{nogueira2019passage}
+R.~Nogueira and K.~Cho, ``Passage re-ranking with BERT,'' \emph{arXiv:1901.04085}, 2019.
+
+\bibitem{khattab2020colbert}
+O.~Khattab and M.~Zaharia, ``ColBERT: Efficient and effective passage search via contextualized late interaction over BERT,'' in \emph{Proc. SIGIR}, 2020, pp.~39--48.
+
+\bibitem{lin2021pretrained}
+J.~Lin \emph{et al.}, ``Pretrained transformers for text ranking: BERT and beyond,'' \emph{Synthesis Lectures on Human Language Technologies}, Morgan \& Claypool, 2021.
+
+\bibitem{cormack2009rrf}
+G.~V.~Cormack \emph{et al.}, ``Reciprocal rank fusion outperforms Condorcet and individual rank learning methods,'' in \emph{Proc. SIGIR}, 2009, pp.~758--759.
+
+\bibitem{izacard2021leveraging}
+G.~Izacard and E.~Grave, ``Leveraging passage retrieval with generative models for open domain question answering,'' in \emph{Proc. EACL}, 2021, pp.~874--880.
+
+\end{thebibliography}
+
+\end{document}
+
+

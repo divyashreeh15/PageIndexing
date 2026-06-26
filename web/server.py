@@ -10,9 +10,13 @@ import re
 import sys
 import json
 import base64
+import asyncio
+import uuid
+import time
 from pathlib import Path
 from contextlib import asynccontextmanager
 from typing import List
+from concurrent.futures import ThreadPoolExecutor
 
 import fitz  # PyMuPDF
 from fastapi import FastAPI, Request, HTTPException, Query, UploadFile, File
@@ -28,7 +32,11 @@ from pageindexing.table_extractor import extract_tables_and_text, load_extractio
 from pageindexing.bm25_index import build_bm25_index, BM25Index
 from pageindexing.heuristic_tree import build_heuristic_tree
 from pageindexing.retriever import query_document
+from pageindexing.multi_retriever import DocumentCatalog, DocumentLoader, query_multiple_documents
+from pageindexing.graph_rag import FinancialKnowledgeGraph
+from pageindexing.multimodal import load_multimodal
 from pageindexing.utils import ConfigLoader
+from pageindexing.llm import llm_completion
 from pageindexing import store as db
 
 # ── Globals loaded at startup ───────────────────────────────────────────────
@@ -37,6 +45,7 @@ MODEL: str = ""
 RESULTS_DIR = ROOT / "results"
 DOCS_DIR = ROOT / "documents"
 MONGO_OK = False
+_executor = ThreadPoolExecutor(max_workers=4)
 
 
 def _count_tree_nodes(nodes) -> int:
@@ -129,7 +138,8 @@ def _discover_documents():
                 extraction = extract_tables_and_text(str(pdf_path))
                 save_extraction(extraction, str(tables_cache))
 
-            bm25 = build_bm25_index(extraction)
+            tree_list = structure if isinstance(structure, list) else [structure]
+            bm25 = build_bm25_index(extraction, tree_structure=tree_list)
             total_pages = len(extraction["pages"])
             total_tables = len(extraction.get("table_registry", []))
 
@@ -175,7 +185,7 @@ def _extract_highlight_terms(result: dict) -> list:
 async def lifespan(app: FastAPI):
     global DOCS, MODEL, MONGO_OK
     config = ConfigLoader().load({})
-    MODEL = getattr(config, "model", "cerebras/llama3.1-8b")
+    MODEL = getattr(config, "model", "cerebras/qwen-3-235b-a22b-instruct-2507")
 
     # Check MongoDB
     MONGO_OK = db.is_available()
@@ -238,15 +248,66 @@ async def api_query(request: Request):
         raise HTTPException(400, f"Unknown document: {doc_name}")
 
     doc = DOCS[doc_name]
-    result = query_document(
+
+    # Load optional graph and multimodal data if available
+    knowledge_graph = None
+    multimodal_data = None
+    graph_path = RESULTS_DIR / f"{doc_name}_graph.json"
+    mm_path = RESULTS_DIR / f"{doc_name}_multimodal.json"
+    if graph_path.exists():
+        knowledge_graph = FinancialKnowledgeGraph.load(str(graph_path))
+    if mm_path.exists():
+        multimodal_data = load_multimodal(str(mm_path))
+
+    loop = asyncio.get_event_loop()
+    result = await loop.run_in_executor(_executor, lambda: query_document(
         question=question,
         tree_structure=doc["structure"],
         extraction_result=doc["extraction"],
         bm25_index=doc["bm25"],
         model=MODEL,
-    )
+        knowledge_graph=knowledge_graph,
+        multimodal_data=multimodal_data,
+    ))
     # Attach auto-extracted highlight terms for the frontend
     result["highlight_terms"] = _extract_highlight_terms(result)
+    return JSONResponse(result)
+
+
+@app.post("/api/query-multi")
+async def api_query_multi(request: Request):
+    """Query across multiple (or all) indexed documents."""
+    body = await request.json()
+    question = body.get("question", "").strip()
+    doc_names = body.get("documents", [])  # empty = auto-select
+    top_k = body.get("top_k_docs", 2)
+
+    if not question:
+        raise HTTPException(400, "Question is required")
+
+    catalog = DocumentCatalog(results_dir=str(RESULTS_DIR))
+    loader = DocumentLoader()
+
+    # If specific docs requested, validate them
+    specific = doc_names if doc_names else None
+
+    loop = asyncio.get_event_loop()
+    result = await loop.run_in_executor(_executor, lambda: query_multiple_documents(
+        question=question,
+        catalog=catalog,
+        loader=loader,
+        model=MODEL,
+        top_k_docs=top_k,
+        specific_docs=specific,
+    ))
+
+    # Extract highlight terms from the synthesized answer
+    result["highlight_terms"] = _extract_highlight_terms(result)
+
+    # Also extract per-document highlight terms
+    for per_doc in result.get("per_document_results", []):
+        per_doc["highlight_terms"] = _extract_highlight_terms(per_doc)
+
     return JSONResponse(result)
 
 
@@ -344,8 +405,9 @@ def _index_pdf(pdf_path: str, doc_name: str) -> dict:
     # Step 1: Extract tables + text
     extraction = extract_tables_and_text(pdf_path)
 
-    # Step 2: Build BM25
-    bm25 = build_bm25_index(extraction)
+    # Step 2: Build BM25 (with tree structure for section heading field boost)
+    tree_list = structure if isinstance(structure, list) else [structure]
+    bm25 = build_bm25_index(extraction, tree_structure=tree_list)
 
     # Step 3: Build heuristic tree (instant, zero LLM calls)
     tree_result = build_heuristic_tree(pdf_path)
@@ -449,6 +511,260 @@ async def api_documents():
          "terms": v["total_terms"], "tree_nodes": v["tree_nodes"]}
         for k, v in DOCS.items()
     ])
+
+
+# ── Chat Session Store (in-memory, no LangChain) ────────────────────────────
+
+# Session ID → { "messages": [...], "doc": str, "created": float, "retrieval_context": [...] }
+_CHAT_SESSIONS: dict = {}
+_MAX_SESSIONS = 100
+_MAX_HISTORY_TURNS = 20  # keep last N turns to fit in context window
+
+
+def _get_or_create_session(session_id: str = None, doc_name: str = None) -> tuple[str, dict]:
+    """Get existing session or create a new one. Returns (session_id, session)."""
+    if session_id and session_id in _CHAT_SESSIONS:
+        session = _CHAT_SESSIONS[session_id]
+        # Update doc if changed
+        if doc_name and doc_name != session.get("doc"):
+            session["doc"] = doc_name
+        return session_id, session
+
+    # Create new session
+    sid = uuid.uuid4().hex[:12]
+
+    # Evict oldest sessions if over limit
+    if len(_CHAT_SESSIONS) >= _MAX_SESSIONS:
+        oldest = sorted(_CHAT_SESSIONS.items(), key=lambda x: x[1]["created"])
+        for old_id, _ in oldest[:len(_CHAT_SESSIONS) - _MAX_SESSIONS + 1]:
+            del _CHAT_SESSIONS[old_id]
+
+    _CHAT_SESSIONS[sid] = {
+        "messages": [],        # [{role, content, timestamp, ...metadata}]
+        "doc": doc_name or "",
+        "created": time.time(),
+        "retrieval_context": [],  # accumulated context from retrieval results
+    }
+    return sid, _CHAT_SESSIONS[sid]
+
+
+def _build_chat_history(session: dict) -> list[dict]:
+    """Build LLM-compatible chat history from session messages (last N turns)."""
+    history = []
+    msgs = session["messages"][-_MAX_HISTORY_TURNS * 2:]  # user+assistant pairs
+    for msg in msgs:
+        if msg["role"] in ("user", "assistant"):
+            history.append({"role": msg["role"], "content": msg["content"]})
+    return history
+
+
+def _build_follow_up_prompt(question: str, session: dict, retrieval_result: dict) -> str:
+    """Build a context-enriched prompt for follow-up questions.
+
+    Includes conversation summary + new retrieval context so the LLM
+    can answer with full history awareness.
+    """
+    # Gather prior Q&A pairs as a compact summary
+    prior_turns = []
+    for msg in session["messages"][-_MAX_HISTORY_TURNS * 2:]:
+        if msg["role"] == "user":
+            prior_turns.append(f"User: {msg['content']}")
+        elif msg["role"] == "assistant":
+            # Keep just the answer, not the full metadata
+            answer_text = msg.get("answer", msg["content"])
+            if len(answer_text) > 400:
+                answer_text = answer_text[:400] + "..."
+            prior_turns.append(f"Assistant: {answer_text}")
+
+    conversation_summary = "\n".join(prior_turns[-10:])  # last 5 turns
+
+    # Get retrieval context from the current question
+    new_context = retrieval_result.get("answer", "")
+    source_pages = retrieval_result.get("source_pages", [])
+    key_figures = retrieval_result.get("key_figures", [])
+
+    prompt = f"""You are a senior financial analyst in a multi-turn conversation about SEC filings.
+
+CONVERSATION HISTORY:
+{conversation_summary}
+
+NEW RETRIEVAL CONTEXT (from document search for the latest question):
+Answer from retrieval: {new_context}
+Source pages: {source_pages}
+Key figures: {', '.join(key_figures) if key_figures else 'None'}
+
+CURRENT QUESTION: {question}
+
+RULES:
+- Use the conversation history to understand context and resolve references like "it", "that company", "the same period", etc.
+- Use EXACT figures from the retrieval context. Do not round or estimate.
+- Cite page numbers for every claim.
+- If the question refers to something discussed earlier, use the conversation history.
+- If the retrieval context doesn't contain the answer, say so.
+
+Return JSON:
+{{
+    "answer": "<your answer with exact figures and page citations>",
+    "confidence": "high" or "medium" or "low",
+    "key_figures": ["$X.XB revenue", "XX% growth", etc.],
+    "source_pages": [<page numbers>]
+}}"""
+    return prompt
+
+
+@app.get("/chat", response_class=HTMLResponse)
+async def chat_page(request: Request):
+    doc_list = [
+        {"name": k, "pages": v["total_pages"], "tables": v["total_tables"]}
+        for k, v in DOCS.items()
+    ]
+    return templates.TemplateResponse(
+        request, "chat.html",
+        {"documents": doc_list, "model": MODEL},
+    )
+
+
+@app.post("/api/chat")
+async def api_chat(request: Request):
+    """Chat endpoint with conversation memory.
+
+    Accepts:
+        session_id: optional, to continue a conversation
+        question: the user's question
+        document: which document to search
+    Returns:
+        session_id, answer, confidence, key_figures, source_pages, highlight_terms
+    """
+    body = await request.json()
+    question = body.get("question", "").strip()
+    doc_name = body.get("document", "")
+    session_id = body.get("session_id", None)
+
+    if not question:
+        raise HTTPException(400, "Question is required")
+    if doc_name and doc_name not in DOCS:
+        raise HTTPException(400, f"Unknown document: {doc_name}")
+
+    # Get or create session
+    sid, session = _get_or_create_session(session_id, doc_name)
+    is_follow_up = len(session["messages"]) > 0
+
+    # Add user message to session
+    session["messages"].append({
+        "role": "user",
+        "content": question,
+        "timestamp": time.time(),
+    })
+
+    doc = DOCS.get(doc_name or session.get("doc", ""))
+    if not doc:
+        raise HTTPException(400, "No document selected")
+
+    effective_doc = doc_name or session.get("doc", "")
+
+    # Load optional graph and multimodal data
+    knowledge_graph = None
+    multimodal_data = None
+    graph_path = RESULTS_DIR / f"{effective_doc}_graph.json"
+    mm_path = RESULTS_DIR / f"{effective_doc}_multimodal.json"
+    if graph_path.exists():
+        knowledge_graph = FinancialKnowledgeGraph.load(str(graph_path))
+    if mm_path.exists():
+        multimodal_data = load_multimodal(str(mm_path))
+
+    # Step 1: Always run retrieval to get fresh context
+    loop = asyncio.get_event_loop()
+    retrieval_result = await loop.run_in_executor(_executor, lambda: query_document(
+        question=question,
+        tree_structure=doc["structure"],
+        extraction_result=doc["extraction"],
+        bm25_index=doc["bm25"],
+        model=MODEL,
+        knowledge_graph=knowledge_graph,
+        multimodal_data=multimodal_data,
+    ))
+
+    # Step 2: If this is a follow-up, re-synthesize with conversation context
+    if is_follow_up:
+        follow_up_prompt = _build_follow_up_prompt(question, session, retrieval_result)
+
+        from pageindexing.utils import extract_json
+        raw_response = await loop.run_in_executor(
+            _executor,
+            lambda: llm_completion(model=MODEL, prompt=follow_up_prompt, max_tokens=2000)
+        )
+        if raw_response:
+            parsed = extract_json(raw_response)
+            if isinstance(parsed, dict):
+                retrieval_result["answer"] = parsed.get("answer", retrieval_result.get("answer", ""))
+                retrieval_result["confidence"] = parsed.get("confidence", retrieval_result.get("confidence", "unknown"))
+                if parsed.get("key_figures"):
+                    retrieval_result["key_figures"] = parsed["key_figures"]
+                if parsed.get("source_pages"):
+                    retrieval_result["source_pages"] = parsed["source_pages"]
+
+    # Step 3: Add assistant response to session
+    answer_text = retrieval_result.get("answer", "No answer generated.")
+    session["messages"].append({
+        "role": "assistant",
+        "content": answer_text,
+        "answer": answer_text,
+        "confidence": retrieval_result.get("confidence", "unknown"),
+        "key_figures": retrieval_result.get("key_figures", []),
+        "source_pages": retrieval_result.get("source_pages", []),
+        "timestamp": time.time(),
+    })
+
+    # Build response
+    highlight_terms = _extract_highlight_terms(retrieval_result)
+    return JSONResponse({
+        "session_id": sid,
+        "answer": answer_text,
+        "confidence": retrieval_result.get("confidence", "unknown"),
+        "key_figures": retrieval_result.get("key_figures", []),
+        "source_pages": retrieval_result.get("source_pages", []),
+        "highlight_terms": highlight_terms,
+        "retrieval_details": retrieval_result.get("retrieval_details", {}),
+        "turn": len([m for m in session["messages"] if m["role"] == "user"]),
+        "document": effective_doc,
+    })
+
+
+@app.get("/api/chat/history/{session_id}")
+async def api_chat_history(session_id: str):
+    """Get conversation history for a session."""
+    if session_id not in _CHAT_SESSIONS:
+        raise HTTPException(404, "Session not found")
+
+    session = _CHAT_SESSIONS[session_id]
+    messages = []
+    for msg in session["messages"]:
+        entry = {
+            "role": msg["role"],
+            "content": msg["content"],
+            "timestamp": msg.get("timestamp", 0),
+        }
+        if msg["role"] == "assistant":
+            entry["confidence"] = msg.get("confidence", "unknown")
+            entry["key_figures"] = msg.get("key_figures", [])
+            entry["source_pages"] = msg.get("source_pages", [])
+            entry["highlight_terms"] = _extract_highlight_terms(msg)
+        messages.append(entry)
+
+    return JSONResponse({
+        "session_id": session_id,
+        "document": session.get("doc", ""),
+        "messages": messages,
+        "turn_count": len([m for m in messages if m["role"] == "user"]),
+    })
+
+
+@app.delete("/api/chat/{session_id}")
+async def api_chat_clear(session_id: str):
+    """Clear a chat session."""
+    if session_id in _CHAT_SESSIONS:
+        del _CHAT_SESSIONS[session_id]
+    return JSONResponse({"status": "ok"})
 
 
 # ── Run ─────────────────────────────────────────────────────────────────────

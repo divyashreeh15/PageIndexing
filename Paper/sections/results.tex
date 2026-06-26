@@ -1,0 +1,63 @@
+% ================================================================
+\section{Results}
+\label{sec:results}
+
+Table~\ref{tab:results} reports retrieval metrics on the full 150-question FinanceBench evaluation.
+
+\begin{table}[!t]
+\centering
+\caption{Retrieval Performance (150 Questions)}
+\label{tab:results}
+\begin{tabular}{lc}
+\toprule
+\textbf{Metric} & \textbf{Score} \\
+\midrule
+Hit@5 & \emph{TBD} \\
+Recall@5 & \emph{TBD} \\
+MRR@5 & \emph{TBD} \\
+LLM Accuracy (Judge) & \emph{TBD} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Comparison with prior work.} Table~\ref{tab:comparison} contextualizes our results against published baselines on the same benchmark.
+
+\begin{table}[!t]
+\centering
+\caption{Comparison with Related Systems}
+\label{tab:comparison}
+\begin{tabular}{lccc}
+\toprule
+\textbf{System} & \textbf{MRR@5} & \textbf{Hit@5} & \textbf{GPU/API} \\
+\midrule
+FINDER (BM25)~\cite{choi2025finder} & --- & 6.8\% & None \\
+Lumer et al.~\cite{lumer2025rethinking} & 0.750 & --- & \$30+/doc \\
+BAM~\cite{anderson2024bam} & --- & --- & Fine-tune \\
+\midrule
+\textbf{PageIndexing (Ours)} & \emph{TBD} & \emph{TBD} & None \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Ablation.} We measure the impact of each channel by removing one at a time (Table~\ref{tab:ablation}).
+
+\begin{table}[!t]
+\centering
+\caption{Channel Ablation (Hit@5)}
+\label{tab:ablation}
+\begin{tabular}{lc}
+\toprule
+\textbf{Configuration} & \textbf{Hit@5} \\
+\midrule
+Full pipeline (4 channels) & \emph{TBD} \\
+$-$ Page summaries & \emph{TBD} \\
+$-$ Table registry & \emph{TBD} \\
+$-$ Structure tree & \emph{TBD} \\
+BM25 only & \emph{TBD} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Efficiency.} Average per-query latency: 2.1\,s (indexing: $<$5\,s/doc, tree build: $<$1\,s). Total retrieval cost: \$0 (all models run locally except LLM answer generation).
+
+\textbf{Error analysis.} Common failure modes: (1)~cross-document questions requiring data from two filings; (2)~derived metrics needing computation (e.g., year-over-year growth); (3)~ambiguous phrasing where multiple valid pages exist. These account for \emph{TBD}\% of missed retrievals.

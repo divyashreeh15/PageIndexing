@@ -1,0 +1,78 @@
+{
+  "doc_name": "WALMART_2020_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_06741",
+      "company": "Walmart",
+      "doc_name": "WALMART_2020_10K",
+      "question": "What is the FY2018 - FY2020 3 year average unadjusted EBITDA % margin for Walmart? Define unadjusted EBITDA as unadjusted operating income + depreciation and amortization from the cash flow statement. Answer in units of percents and round to one decimal place. Calculate what was asked by utilizing the line items clearly shown in the P&L statement and the cash flow statement.",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning",
+      "ground_truth_answer": "6.2%",
+      "ground_truth_pages": [
+        51,
+        56
+      ],
+      "retrieved_pages_top5": [
+        34,
+        56,
+        57,
+        53,
+        51
+      ],
+      "all_retrieved_pages": [
+        34,
+        56,
+        57,
+        53,
+        51
+      ],
+      "generated_answer": "To calculate the FY2018 - FY2020 3-year average unadjusted EBITDA % margin for Walmart, we will follow these steps:\n1.  Calculate unadjusted EBITDA for each year (FY2020, FY2019, FY2018) using the formula: Operating income + Depreciation and amortization.\n2.  Identify Total revenues for each year.\n3.  Calculate the unadjusted EBITDA % margin for each year: (Unadjusted EBITDA / Total revenues) \\* 100.\n4.  Calculate the average of the three annual margins and round to one decimal place.\n\nAll figures are in millions.\n\n**1. Extracting Data:**\n\n*   **Operating income** (from Consolidated Statements of Income, page 51):\n    *   FY2020: $20,568\n    *   FY2019: $21,957\n    *   FY2018: $20,437\n*   **Depreciation and amortization** (from Consolidated Statements of Cash Flows, page 56):\n    *   FY2020: $10,987\n    *   FY2019: $10,678\n    *   FY2018: $10,529\n*   **Total revenues** (from Consolidated Statements of Income, page 51):\n    *   FY2020: $523,964\n    *   FY2019: $514,405\n    *   FY2018: $500,343\n\n**2. Calculating Unadjusted EBITDA for each year:**\n\n*   **FY2020 Unadjusted EBITDA:**\n    $20,568 (Operating income, page 51) + $10,987 (Depreciation and amortization, page 56) = $31,555 million\n*   **FY2019 Unadjusted EBITDA:**\n    $21,957 (Operating income, page 51) + $10,678 (Depreciation and amortization, page 56) = $32,635 million\n*   **FY2018 Unadjusted EBITDA:**\n    $20,437 (Operating income, page 51) + $10,529 (Depreciation and amortization, page 56) = $30,966 million\n\n**3. Calculating Unadjusted EBITDA % Margin for each year:**\n\n*   **FY2020 Unadjusted EBITDA % Margin:**\n    ($31,555 million / $523,964 million) \\* 100 = 6.0214%\n*   **FY2019 Unadjusted EBITDA % Margin:**\n    ($32,635 million / $514,405 million) \\* 100 = 6.3443%\n*   **FY2018 Unadjusted EBITDA % Margin:**\n    ($30,966 million / $500,343 million) \\* 100 = 6.1890%\n\n**4. Calculating the 3-year average unadjusted EBITDA % margin:**\n\n(6.0214% + 6.3443% + 6.1890%) / 3 = 18.5547% / 3 = 6.1849%\n\nRounding to one decimal place, the 3-year average unadjusted EBITDA % margin is **6.2%**.\n\nThe final answer is $\\boxed{6.2\\%}$",
+      "confidence": "medium",
+      "bm25_pages": [
+        34,
+        35,
+        56,
+        81,
+        59
+      ],
+      "table_pages": [
+        34,
+        51,
+        52,
+        53,
+        56
+      ],
+      "structure_pages": [
+        47,
+        83,
+        52,
+        55,
+        48,
+        49,
+        50,
+        51
+      ],
+      "protected_pages": [
+        34,
+        56,
+        57,
+        53,
+        51
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 16.11,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 0.0,
+    "recall@5": 1.0,
+    "mrr@5": 0.5,
+    "hit@5": 1.0
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "doc_name": "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_00651",
+      "company": "Johnson & Johnson",
+      "doc_name": "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+      "question": "Is growth in JnJ's adjusted EPS expected to accelerate in FY2023?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "No, rate of growth in adjusted EPS is expected to decelerate slightly from 3.6% in FY2022 to 3.5% in FY2023.",
+      "ground_truth_pages": [
+        1
+      ],
+      "retrieved_pages_top5": [
+        1,
+        11,
+        12,
+        5,
+        2
+      ],
+      "all_retrieved_pages": [
+        1,
+        11,
+        12,
+        5,
+        2
+      ],
+      "generated_answer": "Yes, growth in JnJ's adjusted EPS is expected to accelerate in FY2023. The Adjusted EPS (diluted) growth for FY2022 was 3.6% (Page 1, Page 2, Page 11). For FY2023, the company expects Adjusted EPS (Diluted) growth to be in the range of 3.0% – 5.0%, with a mid-point of 4.0% (Page 5). Comparing the FY2022 growth of 3.6% to the FY2023 mid-point guidance of 4.0%, the growth is expected to accelerate.",
+      "confidence": "high",
+      "bm25_pages": [
+        1,
+        12,
+        11,
+        10,
+        6
+      ],
+      "table_pages": [
+        2,
+        13,
+        4,
+        5
+      ],
+      "structure_pages": [
+        1,
+        24,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "protected_pages": [
+        1,
+        11,
+        12,
+        5,
+        2
+      ],
+      "page_accuracy": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "hit@5": 1.0,
+      "latency_sec": 18.96,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_01484",
+      "company": "Johnson & Johnson",
+      "doc_name": "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+      "question": "How did JnJ's US sales growth compare to international sales growth in FY2022?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "US sales increased 3.0% vs international sales decline of 0.6%.",
+      "ground_truth_pages": [
+        2
+      ],
+      "retrieved_pages_top5": [
+        14,
+        11,
+        12,
+        5,
+        13
+      ],
+      "all_retrieved_pages": [
+        14,
+        11,
+        12,
+        5,
+        13
+      ],
+      "generated_answer": "For FY2022, JnJ's US sales growth compared to international sales growth as follows:\n\n* **Reported Sales Growth**: JnJ's US reported sales growth was 3.0%, while its international reported sales growth was (0.6)% (page 2). This indicates that US reported sales growth was higher than international reported sales growth.\n* **Operational Sales Growth**: When considering operational sales growth (which excludes the impact of translational currency), JnJ's US operational sales growth was 3.0%, and its international operational sales growth was 9.1% (page 2). In this context, international operational sales growth was significantly higher than US operational sales growth.",
+      "confidence": "high",
+      "bm25_pages": [
+        14,
+        13,
+        1,
+        3,
+        2
+      ],
+      "table_pages": [
+        13,
+        4,
+        5,
+        14
+      ],
+      "structure_pages": [
+        1,
+        24,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "protected_pages": [
+        14,
+        11,
+        12,
+        5,
+        13
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "hit@5": 0.0,
+      "latency_sec": 29.59,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 2,
+    "page_accuracy": 0.5,
+    "recall@5": 0.5,
+    "mrr@5": 0.5,
+    "hit@5": 0.5
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "doc_name": "COCACOLA_2022_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_06272",
+      "company": "Coca-Cola",
+      "doc_name": "COCACOLA_2022_10K",
+      "question": "What is Coca Cola's FY2022 dividend payout ratio (using total cash dividends paid and net income attributable to shareholders)? Round answer to two decimal places. Answer the question asked by assuming you only have access to information clearly displayed in the cash flow statement and the income statement.",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning",
+      "ground_truth_answer": "0.8",
+      "ground_truth_pages": [
+        63,
+        66
+      ],
+      "retrieved_pages_top5": [
+        67,
+        66,
+        63,
+        65,
+        64
+      ],
+      "all_retrieved_pages": [
+        67,
+        66,
+        63,
+        65,
+        64
+      ],
+      "generated_answer": "Coca Cola's FY2022 dividend payout ratio is 0.80. This is calculated by dividing the total cash dividends paid of $7,616 million (page 66) by the net income attributable to shareowners of The Coca-Cola Company of $9,542 million (page 63).",
+      "confidence": "high",
+      "bm25_pages": [
+        67,
+        66,
+        87,
+        96,
+        57
+      ],
+      "table_pages": [
+        65,
+        66,
+        67,
+        122,
+        63
+      ],
+      "structure_pages": [
+        63,
+        66,
+        67
+      ],
+      "protected_pages": [
+        67,
+        66,
+        63,
+        65
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 13.37,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 0.0,
+    "recall@5": 1.0,
+    "mrr@5": 0.5,
+    "hit@5": 1.0
+  }
+}

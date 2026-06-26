@@ -1,0 +1,75 @@
+{
+  "doc_name": "BESTBUY_2017_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_02608",
+      "company": "Best Buy",
+      "doc_name": "BESTBUY_2017_10K",
+      "question": "In agreement with the information outlined in the income statement, what is the FY2015 - FY2017 3 year average net profit margin (as a %) for Best Buy? Answer in units of percents and round to one decimal place.",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning",
+      "ground_truth_answer": "2.8%",
+      "ground_truth_pages": [
+        56
+      ],
+      "retrieved_pages_top5": [
+        56,
+        26,
+        57,
+        91,
+        31
+      ],
+      "all_retrieved_pages": [
+        56,
+        26,
+        57,
+        91,
+        31
+      ],
+      "generated_answer": "The FY2015 net profit margin for Best Buy was (1,233 / 40,339) * 100 = 3.056%. The FY2016 net profit margin was (897 / 39,528) * 100 = 2.269%. The FY2017 net profit margin was (1,228 / 39,403) * 100 = 3.117%. All figures for \"Net earnings attributable to Best Buy Co., Inc. shareholders\" and \"Revenue\" are from page 56, page 26, and page 31. \n\nThe 3-year average net profit margin is (3.056% + 2.269% + 3.117%) / 3 = 8.442% / 3 = 2.814%. \n\nRounded to one decimal place, the FY2015 - FY2017 3-year average net profit margin for Best Buy is **2.8%**.",
+      "confidence": "high",
+      "bm25_pages": [
+        56,
+        91,
+        36,
+        26,
+        81
+      ],
+      "table_pages": [
+        76,
+        77,
+        55,
+        57,
+        58
+      ],
+      "structure_pages": [
+        26,
+        27,
+        50,
+        52,
+        97,
+        28,
+        29,
+        30
+      ],
+      "protected_pages": [
+        56,
+        26,
+        57
+      ],
+      "page_accuracy": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "hit@5": 1.0,
+      "latency_sec": 17.83,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "hit@5": 1.0
+  }
+}

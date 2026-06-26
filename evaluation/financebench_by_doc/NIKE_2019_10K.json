@@ -1,0 +1,66 @@
+{
+  "doc_name": "NIKE_2019_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_03531",
+      "company": "Nike",
+      "doc_name": "NIKE_2019_10K",
+      "question": "According to the details clearly outlined within the balance sheet, how much total current assets did Nike have at the end of FY2019? Answer in USD millions.",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Information extraction",
+      "ground_truth_answer": "$16525.00",
+      "ground_truth_pages": [
+        54
+      ],
+      "retrieved_pages_top5": [
+        54,
+        77,
+        82,
+        70,
+        29
+      ],
+      "all_retrieved_pages": [
+        54,
+        77,
+        82,
+        70,
+        29
+      ],
+      "generated_answer": "According to the Consolidated Balance Sheets, Nike had total current assets of $15,134 million at the end of FY2019 (May 31, 2019), as stated on page 54.",
+      "confidence": "high",
+      "bm25_pages": [
+        54,
+        64,
+        77,
+        82,
+        68
+      ],
+      "table_pages": [
+        75,
+        77,
+        78,
+        22
+      ],
+      "structure_pages": [
+        54
+      ],
+      "protected_pages": [
+        54,
+        77
+      ],
+      "page_accuracy": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "hit@5": 1.0,
+      "latency_sec": 8.42,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "hit@5": 1.0
+  }
+}

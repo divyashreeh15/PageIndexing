@@ -1,0 +1,76 @@
+{
+  "doc_name": "LOCKHEEDMARTIN_2022_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_03718",
+      "company": "Lockheed Martin",
+      "doc_name": "LOCKHEEDMARTIN_2022_10K",
+      "question": "What is Lockheed Martin's 2 year total revenue CAGR from FY2020 to FY2022 (in units of percents and round to one decimal place)? Provide a response to the question by primarily using the statement of income.",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning",
+      "ground_truth_answer": "0.4%",
+      "ground_truth_pages": [
+        63
+      ],
+      "retrieved_pages_top5": [
+        70,
+        63,
+        64,
+        61,
+        68
+      ],
+      "all_retrieved_pages": [
+        70,
+        63,
+        64,
+        61,
+        68
+      ],
+      "generated_answer": "Lockheed Martin's 2-year total revenue CAGR from FY2020 to FY2022 is 0.4%. This is calculated using Net sales of $65,398 million for FY2020 and $65,984 million for FY2022, both found in the 'Operating results' table on page 28 and the 'Consolidated Statements of Earnings' on page 63.",
+      "confidence": "high",
+      "bm25_pages": [
+        70,
+        61,
+        81,
+        52,
+        41
+      ],
+      "table_pages": [
+        66,
+        39,
+        86,
+        28,
+        63
+      ],
+      "structure_pages": [
+        60,
+        107,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "protected_pages": [
+        70,
+        63,
+        64,
+        61
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 13.88,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 0.0,
+    "recall@5": 1.0,
+    "mrr@5": 0.5,
+    "hit@5": 1.0
+  }
+}

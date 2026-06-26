@@ -1,0 +1,192 @@
+{
+  "doc_name": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_01488",
+      "company": "Johnson & Johnson",
+      "doc_name": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+      "question": "Which business segment of JnJ will be treated as a discontinued operation from August 30, 2023 onward?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "The Consumer Health business segment will be treated as a discontinued operation from August 30, 2023 onward.",
+      "ground_truth_pages": [
+        4
+      ],
+      "retrieved_pages_top5": [
+        4,
+        1,
+        6,
+        2,
+        12
+      ],
+      "all_retrieved_pages": [
+        4,
+        1,
+        6,
+        2,
+        12
+      ],
+      "generated_answer": "From August 30, 2023, onward, Johnson & Johnson's Consumer Health business, formerly Kenvue Inc., will be presented as a discontinued operation (page 4).",
+      "confidence": "high",
+      "bm25_pages": [
+        4,
+        2,
+        1,
+        22,
+        23
+      ],
+      "table_pages": [
+        1,
+        6
+      ],
+      "structure_pages": [
+        9,
+        27,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "protected_pages": [
+        4,
+        1,
+        6
+      ],
+      "page_accuracy": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "hit@5": 1.0,
+      "latency_sec": 8.82,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_01490",
+      "company": "Johnson & Johnson",
+      "doc_name": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+      "question": "What is the amount of the gain accruing to JnJ as a result of the separation of its Consumer Health business segment, as of August 30, 2023?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "JnJ will make a gain of approximately $20 billion from the separation of its Consumer Health business segment.",
+      "ground_truth_pages": [
+        4
+      ],
+      "retrieved_pages_top5": [
+        4,
+        6,
+        1,
+        27,
+        25
+      ],
+      "all_retrieved_pages": [
+        4,
+        6,
+        1,
+        27,
+        25
+      ],
+      "generated_answer": "The document states that Johnson & Johnson will present its Consumer Health business financial results as discontinued operations, including a gain of approximately $20 billion in the third quarter of 2023, as a result of the completion of the Kenvue separation exchange offer (page 4). However, an exact figure for the gain is not provided, as the document uses the term \"approximately $20 billion\" (page 4).",
+      "confidence": "high",
+      "bm25_pages": [
+        4,
+        2,
+        8,
+        1,
+        6
+      ],
+      "table_pages": [
+        1,
+        6
+      ],
+      "structure_pages": [
+        9,
+        27,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "protected_pages": [
+        4,
+        6,
+        1
+      ],
+      "page_accuracy": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "hit@5": 1.0,
+      "latency_sec": 14.47,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_01491",
+      "company": "Johnson & Johnson",
+      "doc_name": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+      "question": "What is the amount of the cash proceeds that JnJ realised from the separation of Kenvue (formerly Consumer Health business segment), as of August 30, 2023?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "JnJ realised $13.2 billion in cash proceeds from the separation of Kenvue.",
+      "ground_truth_pages": [
+        4
+      ],
+      "retrieved_pages_top5": [
+        4,
+        6,
+        1,
+        2,
+        15
+      ],
+      "all_retrieved_pages": [
+        4,
+        6,
+        1,
+        2,
+        15
+      ],
+      "generated_answer": "Johnson & Johnson (JnJ) secured $13.2 billion in cash proceeds from the Kenvue debt offering and initial public offering as of August 30, 2023 (page 4, page 6).",
+      "confidence": "high",
+      "bm25_pages": [
+        4,
+        2,
+        6,
+        8,
+        1
+      ],
+      "table_pages": [
+        1,
+        6
+      ],
+      "structure_pages": [
+        9,
+        27,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "protected_pages": [
+        4,
+        6,
+        1
+      ],
+      "page_accuracy": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "hit@5": 1.0,
+      "latency_sec": 9.57,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 3,
+    "page_accuracy": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "hit@5": 1.0
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "doc_name": "FOOTLOCKER_2022_8K_dated_2022-08-19",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_00839",
+      "company": "Foot Locker",
+      "doc_name": "FOOTLOCKER_2022_8K_dated_2022-08-19",
+      "question": "Does Foot Locker's new CEO have previous CEO experience in a similar company to Footlocker?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "Yes. She was previous CEO of Ulta Beauty which means she had to manage a large retail company that has brick and mortar + online business. So yes she was a CEO in a similar company to Foot Locker before this.",
+      "ground_truth_pages": [
+        2
+      ],
+      "retrieved_pages_top5": [
+        30,
+        2,
+        5,
+        29,
+        27
+      ],
+      "all_retrieved_pages": [
+        30,
+        2,
+        5,
+        29,
+        27
+      ],
+      "generated_answer": "Yes, Foot Locker's new CEO, Mary N. Dillon, has previous CEO experience in a company that is similar in its retail business model. Ms. Dillon served as Chief Executive Officer of Ulta Beauty, Inc. from July 2013 through June 2021 (page 2). Ulta Beauty is described as a \"successful omni-channel retailer\" (page 29), which is similar to Foot Locker's business as a \"specialty athletic retailer\" (page 29). The document also states her experience includes leadership roles in \"retail\" (page 29).",
+      "confidence": "high",
+      "bm25_pages": [
+        30,
+        29,
+        5,
+        28,
+        20
+      ],
+      "table_pages": [
+        2,
+        3
+      ],
+      "structure_pages": [
+        4,
+        28,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "protected_pages": [
+        30,
+        2,
+        5
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 15.22,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 0.0,
+    "recall@5": 1.0,
+    "mrr@5": 0.5,
+    "hit@5": 1.0
+  }
+}

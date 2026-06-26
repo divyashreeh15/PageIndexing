@@ -1,0 +1,206 @@
+{
+  "doc_name": "MGMRESORTS_2022Q4_EARNINGS",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_00382",
+      "company": "MGM Resorts",
+      "doc_name": "MGMRESORTS_2022Q4_EARNINGS",
+      "question": "Which region had the Highest EBITDAR Contribution for MGM during FY2022?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "Las Vegas resorts contributed ~90% of company level EBITDAR during FY2022.",
+      "ground_truth_pages": [
+        13
+      ],
+      "retrieved_pages_top5": [
+        7,
+        11,
+        12,
+        4,
+        14
+      ],
+      "all_retrieved_pages": [
+        7,
+        11,
+        12,
+        4,
+        14
+      ],
+      "generated_answer": "The region with the highest EBITDAR Contribution for MGM during FY2022 was Las Vegas Strip Resorts, with an Adjusted Property EBITDAR of $3,142,308,000 (page 13).\n\nKey figures for FY2022 (Twelve Months Ended December 31, 2022):\n*   **Las Vegas Strip Resorts:** $3,142,308,000 (page 13)\n*   Regional Operations: $1,294,630,000 (page 13)\n*   MGM China: $(203,136,000) (page 13)",
+      "confidence": "medium",
+      "bm25_pages": [
+        7,
+        4,
+        11,
+        2,
+        14
+      ],
+      "table_pages": [
+        3,
+        4,
+        11,
+        12,
+        14
+      ],
+      "structure_pages": [
+        1,
+        15,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "protected_pages": [
+        7,
+        11,
+        12,
+        4,
+        14
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "hit@5": 0.0,
+      "latency_sec": 9.2,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_01911",
+      "company": "MGM Resorts",
+      "doc_name": "MGMRESORTS_2022Q4_EARNINGS",
+      "question": "What was MGM's interest coverage ratio using FY2022 Adjusted EBIT as the numerator and annual Interest Expense as the denominator?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "As adjusted EBIT is negative, coverage ratio is zero",
+      "ground_truth_pages": [
+        14
+      ],
+      "retrieved_pages_top5": [
+        11,
+        12,
+        14,
+        1,
+        13
+      ],
+      "all_retrieved_pages": [
+        11,
+        12,
+        14,
+        1,
+        13
+      ],
+      "generated_answer": "MGM's interest coverage ratio using FY2022 Adjusted EBIT as the numerator and annual Interest Expense as the denominator was -3.2529606. This is calculated as follows:\n\n1. **Adjusted EBIT for FY2022:**\n * Adjusted EBITDAR: $3,497,254,000 (Page 14)\n * Less: Depreciation and amortization: $3,482,050,000 (Page 14)\n * Less: Triple-net operating lease and ground lease rent expense: $1,950,566,000 (Page 14)\n * Adjusted EBIT = $3,497,254,000 - $3,482,050,000 - $1,950,566,000 = -$1,935,362,000\n\n2. **Annual Interest Expense for FY2022:**\n * Interest expense, net of amounts capitalized: $594,954,000 (Page 14)\n\n3. **Interest Coverage Ratio:**\n * Interest Coverage Ratio = Adjusted EBIT / Annual Interest Expense\n * Interest Coverage Ratio = -$1,935,362,000 / $594,954,000 = -3.2529606",
+      "confidence": "high",
+      "bm25_pages": [
+        11,
+        7,
+        14,
+        12,
+        9
+      ],
+      "table_pages": [
+        4,
+        11,
+        12,
+        14,
+        15
+      ],
+      "structure_pages": [
+        1,
+        15,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "protected_pages": [
+        11,
+        12,
+        14
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.3333333333333333,
+      "hit@5": 1.0,
+      "latency_sec": 16.45,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_01912",
+      "company": "MGM Resorts",
+      "doc_name": "MGMRESORTS_2022Q4_EARNINGS",
+      "question": "Which region had the worst topline performance for MGM during FY2022?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "MGM China experienced the worst topline performance amongst the other regions presented. Its revenue declined 44% in FY2022 whereas the other regions presented increased their revenues.",
+      "ground_truth_pages": [
+        3,
+        4
+      ],
+      "retrieved_pages_top5": [
+        7,
+        8,
+        9,
+        4,
+        3
+      ],
+      "all_retrieved_pages": [
+        7,
+        8,
+        9,
+        4,
+        3
+      ],
+      "generated_answer": "MGM China had the worst topline performance for MGM during FY2022.\n\nMGM China's net revenues for FY2022 were $673,593, compared to $1,210,761 in FY2021, representing a decrease of $537,168 (page 13). This is a 44% decrease, as explicitly stated in the document (page 4).\n\nIn comparison:\n*   Las Vegas Strip Resorts' net revenues increased from $4,737,185 in FY2021 to $8,398,372 in FY2022 (page 13).\n*   Regional Operations' net revenues increased from $3,392,363 in FY2021 to $3,815,885 in FY2022 (page 13).\n*   Management and other operations' net revenues decreased from $339,831 in FY2021 to $239,635 in FY2022, a decrease of $100,196 (page 13).\n\nMGM China experienced the largest absolute and percentage decrease in net revenues among all regions/operations.\n\n**Key Figures:**\n*   MGM China Net Revenues FY2022: $673,593 (page 13)\n*   MGM China Net Revenues FY2021: $1,210,761 (page 13)\n*   MGM China Net Revenue Decrease: $537,168 (page 13)\n*   MGM China Net Revenue Percentage Decrease: 44% (page 4)",
+      "confidence": "medium",
+      "bm25_pages": [
+        7,
+        9,
+        8,
+        13,
+        5
+      ],
+      "table_pages": [
+        3,
+        4,
+        11,
+        12,
+        13
+      ],
+      "structure_pages": [
+        1,
+        15,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "protected_pages": [
+        7,
+        8,
+        9,
+        4,
+        3
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.25,
+      "hit@5": 1.0,
+      "latency_sec": 20.23,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 3,
+    "page_accuracy": 0.0,
+    "recall@5": 0.6667,
+    "mrr@5": 0.1944,
+    "hit@5": 0.6667
+  }
+}

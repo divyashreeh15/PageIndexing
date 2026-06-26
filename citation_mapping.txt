@@ -1,0 +1,280 @@
+============================================================
+WHAT I DID → WHO TO CITE
+============================================================
+A mapping of every component/contribution in this project
+to the papers that justify, inspire, or validate each one.
+============================================================
+
+
+1. OVERALL SYSTEM CONCEPT: Vectorless RAG for Financial Documents
+   ─────────────────────────────────────────────────────────────
+   What I did:
+   - Built a fully vectorless RAG system (no embeddings, no vector DB)
+   - Applied to SEC 10-K financial filings
+   - Argued that vector similarity destroys numbers/tables
+
+   Cite:
+   • Lumer et al., "Rethinking Retrieval: From Traditional RAG to Agentic
+     and Non-Vector Reasoning Systems in the Financial Domain," arXiv:2511.18177, 2025.
+     (Your BASE PAPER — first to compare vector vs non-vector RAG on SEC filings)
+
+   • VectifyAI, "PageIndex," GitHub, 2024.
+     https://github.com/VectifyAI/PageIndex
+     (Original PageIndex system achieving 98.7% on FinanceBench — your inspiration)
+
+   • Akarsu et al., "From BM25 to Corrective RAG: Benchmarking Retrieval
+     Strategies for Text-and-Table Documents," arXiv:2604.01733, 2026.
+     (Proves BM25 OUTPERFORMS dense retrieval on financial docs — validates your thesis)
+
+
+2. BM25 KEYWORD RETRIEVAL CHANNEL
+   ─────────────────────────────────
+   What I did:
+   - Page-level BM25 index with bigrams
+   - Financial term tokenization (dollar amounts, tickers, dates)
+   - Used as primary sparse retrieval channel
+
+   Cite:
+   • Robertson & Zaragoza, "The Probabilistic Relevance Framework: BM25
+     and Beyond," Foundations and Trends in IR, 2009.
+     (Original BM25 algorithm)
+
+   • Akarsu et al., arXiv:2604.01733, 2026.
+     (Shows BM25 outperforms SOTA dense retrieval on financial text+table docs)
+
+   • Kim et al., "Optimizing Retrieval Strategies for Financial QA in RAG
+     Systems," arXiv:2503.15191, 2025. (ICLR 2025 Workshop)
+     (Hybrid sparse+dense retrieval on 10-K reports; validates BM25 for finance)
+
+
+3. HIERARCHICAL STRUCTURE TREE (Heuristic Tree Builder)
+   ─────────────────────────────────────────────────────
+   What I did:
+   - Regex-based heuristic tree builder for 10-K filings (zero LLM cost)
+   - Detects PART/Item/Note headings automatically
+   - LLM navigates tree to find relevant pages (reasoning-based retrieval)
+
+   Cite:
+   • VectifyAI, "PageIndex," GitHub, 2024.
+     (Original hierarchical node tree concept for document navigation)
+
+   • Lumer et al., arXiv:2511.18177, 2025.
+     (Evaluated hierarchical node-based systems; found TOC selection bottleneck
+      — which your heuristic approach solves)
+
+   • Hashmi, "Adaptive Query Routing: A Tier-Based Framework for Hybrid
+     Retrieval," arXiv:2604.14222, 2026.
+     (Tree Reasoning scored 0.938 on FinanceBench vs Vector RAG's 0.821)
+
+   • Ma et al., "Robust Hierarchical Structures for Document Analytics (SHED),"
+     Technical Report, UC Berkeley.
+     https://ruiying-ma.github.io/data/Tech_Robust_Hierarchical_Structures_for_Document_Analytics.pdf
+     (Hierarchical structures for RAG on financial documents with table extraction)
+
+
+4. TABLE-AWARE RETRIEVAL CHANNEL
+   ──────────────────────────────
+   What I did:
+   - pdfplumber-based table extraction preserving row/column structure
+   - Table header matching for retrieval
+   - Tables stored raw (no flattening into prose)
+
+   Cite:
+   • Ni et al., "Multimodal RAG for Financial Documents: BART-based NER and
+     Attention-based Table Parsing," The Visual Computer, 2026.
+     https://link.springer.com/article/10.1007/s00371-026-04467-1
+     (Multi-channel fusion with BM25 + table parsing for financial QA)
+
+   • Kimura et al., "Understanding Tables in Financial Documents," CEUR-WS
+     Vol-3854, 2024.
+     (Structured information extraction from financial tables)
+
+   • Akarsu et al., arXiv:2604.01733, 2026.
+     (Benchmarks retrieval on mixed text+table financial documents specifically)
+
+
+5. THREE-CHANNEL FUSION WITH ADAPTIVE WEIGHTING
+   ─────────────────────────────────────────────
+   What I did:
+   - Fused BM25 + Structure Tree + Table retrieval scores
+   - Grid-search optimized weights (BM25=2.0, BM25_rank1=25.0, Table=15.0, Overlap=15.0)
+   - Ablation study proves fusion (1.0 recall) vs BM25-only (0.2)
+
+   Cite:
+   • Hashmi, arXiv:2604.14222, 2026.
+     (Adaptive Hybrid Retrieval combining vector + tree reasoning with routing)
+
+   • Kim et al., arXiv:2503.15191, 2025.
+     (Three-phase pipeline: pre-retrieval, retrieval, post-retrieval for financial QA)
+
+   • Cormack et al., "Reciprocal Rank Fusion outperforms Condorcet and
+     individual Rank Learning Methods," SIGIR 2009.
+     (Foundational work on rank fusion methods)
+
+
+6. CROSS-ENCODER RERANKING
+   ────────────────────────
+   What I did:
+   - cross-encoder/ms-marco-MiniLM-L-6-v2 (local, zero API cost)
+   - Reranks fused candidates before final top-5 selection
+
+   Cite:
+   • Lumer et al., arXiv:2511.18177, 2025.
+     (Shows cross-encoder reranking gives +59% MRR improvement; 0.160 → 0.750)
+
+   • Nogueira & Cho, "Passage Re-ranking with BERT," arXiv:1901.04085, 2019.
+     (Foundational cross-encoder reranking work)
+
+   • Akarsu et al., arXiv:2604.01733, 2026.
+     (Two-stage hybrid + neural reranking achieves best Recall@5=0.816, MRR@3=0.605)
+
+
+7. EVALUATION METHODOLOGY (MRR@5, Recall@5, LLM-as-Judge)
+   ────────────────────────────────────────────────────────
+   What I did:
+   - MRR@5 and Recall@5 retrieval metrics with ground-truth pages
+   - LLM-as-a-judge pairwise evaluation (6 criteria)
+   - Question complexity taxonomy: single_hop, multi_hop, summary
+   - 100-question benchmark on 5 SEC 10-K filings
+
+   Cite:
+   • Lumer et al., arXiv:2511.18177, 2025.
+     (Same evaluation framework: MRR@5, Recall@5, LLM-as-judge on SEC filings)
+
+   • Lai et al., "SEC-QA: A Systematic Evaluation Corpus for Financial QA,"
+     FinNLP 2025. https://aclanthology.org/2025.finnlp-2.15.pdf
+     (Purpose-built benchmark for document + page retrieval on SEC filings)
+
+   • Choe et al., "Hierarchical Retrieval with Evidence Curation for Open-Domain
+     Financial QA (HiREC)," ACL Findings 2025.
+     https://aclanthology.org/2025.findings-acl.855/
+     (LOFin benchmark: 145K SEC docs, 1,595 QA pairs)
+
+   • Jiang et al., "Fin-RATE: A Real-world Financial Analytics and Tracking
+     Evaluation Benchmark for LLMs on SEC Filings," arXiv:2602.07294, 2026.
+     (Hierarchical retrieval design with multi-complexity QA pairs on SEC filings)
+
+
+8. PDF PARSING & TEXT EXTRACTION (pdfplumber + financial cleanup)
+   ──────────────────────────────────────────────────────────────
+   What I did:
+   - pdfplumber for table-preserving extraction
+   - Financial cleanup heuristics (spacing artifacts, running headers)
+   - Page-level text storage (no chunking)
+
+   Cite:
+   • Zhang et al., "Document Parsing Unveiled: Techniques, Challenges, and
+     Prospects for Structured Information Extraction," arXiv:2410.21169, 2024.
+     (Comprehensive survey of PDF parsing including table extraction)
+
+   • Upadhyay et al., "On the Comprehensibility of Multi-structured Financial
+     Documents using LLMs and Pre-processing Tools," arXiv:2506.05182, 2025.
+     (Complex PDF extraction for financial documents with tables/charts)
+
+
+9. MONGODB CACHING & PERSISTENCE
+   ──────────────────────────────
+   What I did:
+   - Tree, tables, BM25 data persisted in MongoDB (FinanceTreeDB)
+   - Avoids re-indexing on repeated queries
+
+   Cite:
+   • (General software engineering practice — no specific paper needed,
+     but can reference your system design section)
+
+
+10. LLM INTEGRATION (Cerebras free tier, Qwen 235B)
+    ─────────────────────────────────────────────────
+    What I did:
+    - Used Cerebras free-tier API (Qwen-3-235B, Llama 3.1-8B)
+    - LLM for tree navigation and answer generation
+    - Zero-cost inference (no OpenAI/Azure dependency)
+
+    Cite:
+    • Lumer et al., arXiv:2511.18177, 2025.
+      (Used GPT-4o — contrast with your zero-cost approach)
+
+    • Hashmi, arXiv:2604.14222, 2026.
+      (Used GPT-4 for LLM-as-judge and generation)
+
+
+11. ABLATION STUDY (Proving Each Channel Matters)
+    ──────────────────────────────────────────────
+    What I did:
+    - Full fusion (3-channel): 1.0 page recall
+    - Deterministic (no LLM nav): 0.8 page recall
+    - BM25 only: 0.2 page recall
+    - Proves 5x improvement from fusion
+
+    Cite:
+    • Akarsu et al., arXiv:2604.01733, 2026.
+      (Ablation on fusion methods and reranker depth for text+table docs)
+
+    • Hashmi, arXiv:2604.14222, 2026.
+      (Ablation across 4 query complexity tiers showing no single method dominates)
+
+
+12. WEIGHT OPTIMIZATION (Grid Search)
+    ──────────────────────────────────
+    What I did:
+    - Grid search over fusion weights
+    - +0.038 MRR@5, +0.09 Recall@5 improvement over hand-tuned defaults
+
+    Cite:
+    • Kim et al., arXiv:2503.15191, 2025.
+      (Optimized retrieval pipeline with systematic tuning for financial QA)
+
+
+============================================================
+COMPLETE CITATION LIST (BibTeX-ready)
+============================================================
+
+[1] Lumer et al., "Rethinking Retrieval: From Traditional RAG to Agentic
+    and Non-Vector Reasoning Systems in the Financial Domain for LLMs,"
+    arXiv:2511.18177, Nov 2025.
+
+[2] VectifyAI, "PageIndex," GitHub, 2024.
+    https://github.com/VectifyAI/PageIndex
+
+[3] Akarsu, Karaman, Mierbach, "From BM25 to Corrective RAG: Benchmarking
+    Retrieval Strategies for Text-and-Table Documents,"
+    arXiv:2604.01733, Apr 2026.
+
+[4] Hashmi, "Adaptive Query Routing: A Tier-Based Framework for Hybrid
+    Retrieval Across Financial, Legal, and Medical Documents,"
+    arXiv:2604.14222, Apr 2026.
+
+[5] Choe, Kim, Jung, "Hierarchical Retrieval with Evidence Curation for
+    Open-Domain Financial QA on Standardized Documents,"
+    ACL Findings 2025.
+
+[6] Kim, Song, Seo, Kim, "Optimizing Retrieval Strategies for Financial
+    QA Documents in RAG Systems," arXiv:2503.15191, Mar 2025.
+    (ICLR 2025 Workshop)
+
+[7] Lai et al., "SEC-QA: A Systematic Evaluation Corpus for Financial QA,"
+    FinNLP 2025.
+
+[8] Jiang et al., "Fin-RATE: A Real-world Financial Analytics and Tracking
+    Evaluation Benchmark for LLMs on SEC Filings," arXiv:2602.07294, 2026.
+
+[9] Ni et al., "Multimodal RAG for Financial Documents," The Visual
+    Computer, Springer, 2026.
+
+[10] Ma et al., "Robust Hierarchical Structures for Document Analytics,"
+     UC Berkeley Technical Report.
+
+[11] Robertson & Zaragoza, "The Probabilistic Relevance Framework: BM25
+     and Beyond," Foundations and Trends in IR, 2009.
+
+[12] Nogueira & Cho, "Passage Re-ranking with BERT," arXiv:1901.04085, 2019.
+
+[13] Cormack et al., "Reciprocal Rank Fusion outperforms Condorcet and
+     individual Rank Learning Methods," SIGIR 2009.
+
+[14] Zhang et al., "Document Parsing Unveiled," arXiv:2410.21169, 2024.
+
+[15] Rawat, "When Does Hierarchical Retrieval Beat Vector Search? A
+     Cross-Domain Empirical Study," SSRN:6476618, Mar 2026.
+
+============================================================

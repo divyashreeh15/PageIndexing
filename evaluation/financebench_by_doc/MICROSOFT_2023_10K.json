@@ -1,0 +1,74 @@
+{
+  "doc_name": "MICROSOFT_2023_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_00552",
+      "company": "Microsoft",
+      "doc_name": "MICROSOFT_2023_10K",
+      "question": "Has Microsoft increased its debt on balance sheet between FY2023 and the FY2022 period?",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Numerical reasoning",
+      "ground_truth_answer": "No. Microsoft decreased its debt by $2.5bn in FY 2023 vs FY 2022.",
+      "ground_truth_pages": [
+        60
+      ],
+      "retrieved_pages_top5": [
+        60,
+        76,
+        102,
+        63,
+        107
+      ],
+      "all_retrieved_pages": [
+        60,
+        76,
+        102,
+        63,
+        107
+      ],
+      "generated_answer": "No, Microsoft has not increased its debt on the balance sheet between FY2023 and the FY2022 period. \n\nFor FY2023 (June 30, 2023), the total debt was $47,237,000,000, consisting of a Current portion of long-term debt of $5,247,000,000 and Long-term debt of $41,990,000,000 (page 60).\n\nFor FY2022 (June 30, 2022), the total debt was $49,781,000,000, consisting of a Current portion of long-term debt of $2,749,000,000 and Long-term debt of $47,032,000,000 (page 60).\n\nTherefore, the total debt decreased from FY2022 to FY2023.",
+      "confidence": "high",
+      "bm25_pages": [
+        60,
+        66,
+        81,
+        48,
+        87
+      ],
+      "table_pages": [
+        72,
+        73,
+        76,
+        77
+      ],
+      "structure_pages": [
+        40,
+        56,
+        58,
+        102,
+        63,
+        101,
+        41,
+        42
+      ],
+      "protected_pages": [
+        60,
+        76,
+        102
+      ],
+      "page_accuracy": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "hit@5": 1.0,
+      "latency_sec": 15.34,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "hit@5": 1.0
+  }
+}

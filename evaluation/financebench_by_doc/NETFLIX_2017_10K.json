@@ -1,0 +1,76 @@
+{
+  "doc_name": "NETFLIX_2017_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_03282",
+      "company": "Netflix",
+      "doc_name": "NETFLIX_2017_10K",
+      "question": "What is Netflix's year end FY2017 total current liabilities (in USD millions)? Base your judgments on the information provided primarily in the balance sheet.",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Information extraction",
+      "ground_truth_answer": "$5466.00",
+      "ground_truth_pages": [
+        45
+      ],
+      "retrieved_pages_top5": [
+        31,
+        45,
+        46,
+        50,
+        44
+      ],
+      "all_retrieved_pages": [
+        31,
+        45,
+        46,
+        50,
+        44
+      ],
+      "generated_answer": "Netflix's total current liabilities for year end FY2017 were $5,466.312 million (Page 45).",
+      "confidence": "high",
+      "bm25_pages": [
+        31,
+        30,
+        45,
+        32,
+        54
+      ],
+      "table_pages": [
+        42,
+        43,
+        44,
+        45
+      ],
+      "structure_pages": [
+        40,
+        41,
+        45,
+        47,
+        65,
+        48,
+        49,
+        50
+      ],
+      "protected_pages": [
+        31,
+        45,
+        46,
+        50,
+        44
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 11.56,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 0.0,
+    "recall@5": 1.0,
+    "mrr@5": 0.5,
+    "hit@5": 1.0
+  }
+}

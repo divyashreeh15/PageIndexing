@@ -1,0 +1,9 @@
+% ================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+PageIndexing demonstrates that embedding-free retrieval can be competitive for financial document QA. By exploiting the predictable structure of SEC filings---regular headings, labeled tables, standardized formatting---four sparse channels recover relevant pages without vector search. The page-summary index, our primary contribution, bridges the gap between coarse tree sections and precise page targets at near-zero cost.
+
+\textbf{Limitations.} The regex-based tree parser assumes SEC formatting conventions; non-standard filings require fallback heuristics. LLM answer quality depends on the context window and instruction following of the generation model.
+
+\textbf{Future work.} Extension to multi-document reasoning (cross-year comparisons), derived-metric computation via tool-augmented generation, and adaptation to non-English regulatory filings.

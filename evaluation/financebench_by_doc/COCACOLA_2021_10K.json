@@ -1,0 +1,75 @@
+{
+  "doc_name": "COCACOLA_2021_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_09724",
+      "company": "Coca-Cola",
+      "doc_name": "COCACOLA_2021_10K",
+      "question": "What is Coca Cola's FY2021 COGS % margin? Calculate what was asked by utilizing the line items clearly shown in the income statement.",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning",
+      "ground_truth_answer": "39.7%",
+      "ground_truth_pages": [
+        62
+      ],
+      "retrieved_pages_top5": [
+        77,
+        111,
+        69,
+        75,
+        108
+      ],
+      "all_retrieved_pages": [
+        77,
+        111,
+        69,
+        75,
+        108
+      ],
+      "generated_answer": "Coca Cola's FY2021 Cost of goods sold was $15,357 million and its Net Operating Revenues were $38,655 million (page 62). \n\nTo calculate the COGS % margin for FY2021:\n($15,357 million / $38,655 million) * 100 = 39.72704953046959%\n\nTherefore, Coca Cola's FY2021 COGS % margin is 39.73%.",
+      "confidence": "high",
+      "bm25_pages": [
+        77,
+        108,
+        42,
+        69,
+        119
+      ],
+      "table_pages": [
+        65,
+        66,
+        111,
+        122,
+        62
+      ],
+      "structure_pages": [
+        62,
+        68,
+        76,
+        69,
+        70,
+        71,
+        72,
+        73
+      ],
+      "protected_pages": [
+        77,
+        111,
+        69
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "hit@5": 0.0,
+      "latency_sec": 12.37,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 0.0,
+    "recall@5": 0.0,
+    "mrr@5": 0.0,
+    "hit@5": 0.0
+  }
+}

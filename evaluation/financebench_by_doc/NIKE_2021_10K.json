@@ -1,0 +1,71 @@
+{
+  "doc_name": "NIKE_2021_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_04080",
+      "company": "Nike",
+      "doc_name": "NIKE_2021_10K",
+      "question": "When primarily referencing the income statement and the statement of financial position, what is the FY2021 inventory turnover ratio for Nike? Inventory turnover ratio is defined as: (FY2021 COGS) / (average inventory between FY2020 and FY2021). Round your answer to two decimal places.",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning",
+      "ground_truth_answer": "3.46",
+      "ground_truth_pages": [
+        59,
+        61
+      ],
+      "retrieved_pages_top5": [
+        70,
+        61,
+        62,
+        71,
+        57
+      ],
+      "all_retrieved_pages": [
+        70,
+        61,
+        62,
+        71,
+        57
+      ],
+      "generated_answer": "I cannot calculate the FY2021 inventory turnover ratio because the FY2021 Cost of Goods Sold (COGS) is not available in the provided document context. The document does not include a consolidated income statement with the necessary COGS figure. \n\nHowever, the inventory figures are:\n* FY2021 Inventory: $7,367 million (page 61, page 71)\n* FY2020 Inventory: $6,854 million (page 61, page 71)\n\nUsing these figures, the average inventory between FY2020 and FY2021 is:\n($7,367 million + $6,854 million) / 2 = $7,110.5 million.",
+      "confidence": "high",
+      "bm25_pages": [
+        70,
+        50,
+        71,
+        67,
+        17
+      ],
+      "table_pages": [
+        27,
+        82,
+        43,
+        84
+      ],
+      "structure_pages": [
+        59,
+        61,
+        71
+      ],
+      "protected_pages": [
+        70,
+        61,
+        62,
+        71
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.5,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 14.3,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 0.0,
+    "recall@5": 0.5,
+    "mrr@5": 0.5,
+    "hit@5": 1.0
+  }
+}

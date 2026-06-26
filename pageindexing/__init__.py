@@ -6,6 +6,9 @@ from .tree_builder import build_tree_index
 from .heuristic_tree import build_heuristic_tree
 from .summarizer import generate_summaries
 from .retriever import query_document
+from .graph_rag import FinancialKnowledgeGraph, build_knowledge_graph, graph_retrieve
+from .multimodal import extract_multimodal, save_multimodal, load_multimodal, inject_captions_into_extraction
+from .multi_retriever import DocumentCatalog, DocumentLoader, query_multiple_documents, batch_index
 from .utils import ConfigLoader, extract_json, JsonLogger
 from .financial_cleanup import (
     clean_extracted_text,

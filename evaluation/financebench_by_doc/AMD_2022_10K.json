@@ -1,0 +1,460 @@
+{
+  "doc_name": "AMD_2022_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_00222",
+      "company": "AMD",
+      "doc_name": "AMD_2022_10K",
+      "question": "Does AMD have a reasonably healthy liquidity profile based on its quick ratio for FY22? If the quick ratio is not relevant to measure liquidity, please state that and explain why.",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Logical reasoning (based on numerical reasoning) OR Logical reasoning",
+      "ground_truth_answer": "Yes. The quick ratio is 1.57, calculated as (cash and cash equivalents+Short term investments+Accounts receivable, net+receivables from related parties)/ (current liabilities).",
+      "ground_truth_pages": [
+        56
+      ],
+      "retrieved_pages_top5": [
+        53,
+        56,
+        57,
+        45,
+        46
+      ],
+      "all_retrieved_pages": [
+        53,
+        56,
+        57,
+        45,
+        46
+      ],
+      "generated_answer": "Yes, AMD appears to have a reasonably healthy liquidity profile based on its quick ratio for FY22. The quick ratio is a relevant measure of liquidity, indicating a company's ability to meet its short-term obligations with its most liquid assets (excluding inventory).\n\nFor FY22 (December 31, 2022), AMD's quick ratio is calculated as follows:\n* **Cash and cash equivalents:** $4,835,000,000 (page 56)\n* **Short-term investments:** $1,020,000,000 (page 56)\n* **Accounts receivable, net:** $4,126,000,000 (page 56)\n* **Total current liabilities:** $6,369,000,000 (page 56)\n\n**Quick Ratio** = (Cash and cash equivalents + Short-term investments + Accounts receivable, net) / Total current liabilities\n**Quick Ratio** = ($4,835,000,000 + $1,020,000,000 + $4,126,000,000) / $6,369,000,000\n**Quick Ratio** = $9,981,000,000 / $6,369,000,000\n**Quick Ratio** = 1.56709059506987\n\nA quick ratio of 1.56709059506987 indicates that AMD has $1.56709059506987 in highly liquid assets for every $1.00 of current liabilities. Generally, a quick ratio above 1.0 is considered healthy, as it suggests the company can cover its short-term obligations without needing to sell its inventory. Therefore, based on this ratio, AMD demonstrates a strong ability to meet its immediate financial obligations.",
+      "confidence": "high",
+      "bm25_pages": [
+        53,
+        36,
+        18,
+        70,
+        45
+      ],
+      "table_pages": [
+        86,
+        56,
+        57,
+        58,
+        59
+      ],
+      "structure_pages": [
+        43,
+        52,
+        54,
+        109,
+        101,
+        44,
+        45,
+        46
+      ],
+      "protected_pages": [
+        53,
+        56,
+        57,
+        45,
+        46
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 18.32,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_00995",
+      "company": "AMD",
+      "doc_name": "AMD_2022_10K",
+      "question": "What are the major products and services that AMD sells as of FY22?",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Information extraction",
+      "ground_truth_answer": "AMD sells server microprocessors (CPUs) and graphics processing units (GPUs), data processing units (DPUs), Field Programmable Gate Arrays (FPGAs), and Adaptive System-on-Chip (SoC) products for data centers; CPUs, accelerated processing units (APUs) that integrate CPUs and GPUs, and chipsets for desktop and notebook personal computers; discrete GPUs, and semi-custom SoC products and development services; and embedded CPUs, GPUs, APUs, FPGAs, and Adaptive SoC products.",
+      "ground_truth_pages": [
+        4
+      ],
+      "retrieved_pages_top5": [
+        60,
+        4,
+        67,
+        11,
+        7
+      ],
+      "all_retrieved_pages": [
+        60,
+        4,
+        67,
+        11,
+        7
+      ],
+      "generated_answer": "As of FY22, Advanced Micro Devices, Inc. (AMD) sells a diverse range of major products and services, which include:\n* **Microprocessors (CPUs)**: These include x86 microprocessors, server CPUs (such as the AMD EPYC™ Series processors, including the 4th Gen AMD EPYC 9004 Series, AMD EPYC 7003 Series, and AMD EPYC 7002 Series), desktop CPUs (such as the AMD Ryzen™ and AMD Athlon™ series processors, including Ryzen 7000 Series and Ryzen 5000 Series), and embedded CPUs (including low-power versions of AMD Athlon, AMD Geode™, AMD Ryzen, AMD EPYC, AMD R-Series, and G-Series processors). (pages 4, 7, 11, 60, 67)\n* **Graphics Processing Units (GPUs)**: These are offered as standalone devices or incorporated into accelerated processing units (APUs). Categories include data center and professional GPUs (such as the AMD Instinct™ family of GPU accelerator products, including AMD Instinct MI200 Series, Radeon™ PRO V families, Radeon Instinct, Radeon PRO V-series, and AMD Instinct accelerators), discrete GPUs, embedded GPUs (AMD Embedded Radeon graphics), consumer graphics (AMD Radeon graphics), and professional graphics (AMD Radeon PRO graphics). (pages 4, 7, 11, 60, 67)\n* **Accelerated Processing Units (APUs)**: These products integrate both CPUs and GPUs. (pages 4, 60, 67)\n* **Chipsets**: Primarily for desktop and notebook personal computers. (pages 4, 11, 60, 67)\n* **Data Processing Units (DPUs)**: Including P4 programmable AMD Pensando DPUs, which were added through the acquisition of Pensando Systems, Inc. in May 2022. (pages 4, 6, 7, 60, 67)\n* **Field Programmable Gate Arrays (FPGAs)**: Such as Virtex™ and Kintex™ FPGA products, and specific brands like Virtex-6, Virtex-7, Virtex UltraScale+, Kintex-7, Kintex UltraScale, Kintex UltraScale+, Artix-7, Artix UltraScale+, Spartan-6, and Spartan-7. These were added through the acquisition of Xilinx, Inc. in February 2022. (pages 4, 6, 7, 11, 60, 67)\n* **Adaptive System-on-Chip (SoC) products**: Including Zynq™, Zynq MPSoC, and Versal™ Adaptive SoC products, with brands like Zynq-7000, Zynq UltraScale+ MPSoC, Zynq UltraScale+ RFSoCs, Versal HBM, Versal Premium, Versal Prime, Versal AI Core, Versal AI Edge, Vitis, and Vivado. These were also added through the Xilinx acquisition. (pages 4, 6, 7, 11, 60, 67)\n* **Semi-custom SoC products and development services**. (pages 4, 60, 67)\n* **Microprocessor and SoC development services and technology**. (page 60)\n* **Compute and network acceleration board products**: Sold under the Alveo™ brand, including Alveo™ accelerator cards. (pages 7, 11)\n* **Intellectual Property (IP) portfolio**: From time to time, AMD may also sell or license portions of its IP portfolio. (pages 4, 6, 60, 67)",
+      "confidence": "high",
+      "bm25_pages": [
+        60,
+        7,
+        11,
+        24,
+        35
+      ],
+      "table_pages": [
+        44,
+        56,
+        57,
+        58,
+        59
+      ],
+      "structure_pages": [
+        4,
+        16,
+        60,
+        65,
+        67,
+        68,
+        5,
+        6
+      ],
+      "protected_pages": [
+        60,
+        4,
+        67
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 23.65,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_01198",
+      "company": "AMD",
+      "doc_name": "AMD_2022_10K",
+      "question": "What drove revenue change as of the FY22 for AMD?",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Information extraction",
+      "ground_truth_answer": "In 2022, AMD reported Higher sales of their EPYC server processors, higher semi-custom product sales, and the inclusion of Xilinx embedded product sales",
+      "ground_truth_pages": [
+        43
+      ],
+      "retrieved_pages_top5": [
+        48,
+        54,
+        55,
+        68,
+        67
+      ],
+      "all_retrieved_pages": [
+        48,
+        54,
+        55,
+        68,
+        67
+      ],
+      "generated_answer": "For the fiscal year 2022 (FY22), AMD's net revenue was $23,601,000,000, an increase of 44% compared to $16,434,000,000 in 2021 (Page 43, Page 54). The increase in net revenue was driven by:\n* A 64% increase in Data Center segment revenue, primarily due to higher sales of EPYC™ server processors. Data Center segment revenue was $6,043,000,000 in 2022 compared to $3,694,000,000 in 2021 (Page 43, Page 48).\n* A 21% increase in Gaming segment revenue, primarily due to higher semi-custom product sales. Gaming segment revenue was $6,805,000,000 in 2022 compared to $5,607,000,000 in 2021 (Page 43, Page 48).\n* A significant increase in Embedded segment revenue, driven by the inclusion of Xilinx embedded product sales. Embedded segment revenue was $4,552,000,000 in 2022 compared to $246,000,000 in 2021 (Page 43, Page 48).\n\nThis growth was partially offset by:\n* A 10% decrease in Client segment revenue, primarily due to lower processor shipments driven by a weak PC market and significant inventory correction actions across the PC supply chain. Client segment revenue was $6,201,000,000 in 2022 compared to $6,887,000,000 in 2021 (Page 43, Page 48).",
+      "confidence": "high",
+      "bm25_pages": [
+        48,
+        68,
+        60,
+        43,
+        49
+      ],
+      "table_pages": [
+        54,
+        56,
+        57,
+        58,
+        59
+      ],
+      "structure_pages": [
+        43,
+        52,
+        67,
+        68,
+        101,
+        44,
+        45,
+        46
+      ],
+      "protected_pages": [
+        48,
+        54,
+        55,
+        68,
+        67
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "hit@5": 0.0,
+      "latency_sec": 19.8,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_00917",
+      "company": "AMD",
+      "doc_name": "AMD_2022_10K",
+      "question": "What drove operating margin change as of the FY22 for AMD? If operating margin is not a useful metric for a company like this, then please state that and explain why.",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Logical reasoning (based on numerical reasoning) OR Numerical reasoning OR Logical reasoning",
+      "ground_truth_answer": "The decrease in AMD's operating income was primarily driven by amortization of intangible assets associated with the Xilinx acquisition",
+      "ground_truth_pages": [
+        43
+      ],
+      "retrieved_pages_top5": [
+        49,
+        43,
+        73,
+        48,
+        32
+      ],
+      "all_retrieved_pages": [
+        49,
+        43,
+        73,
+        48,
+        32
+      ],
+      "generated_answer": "As of FY22, AMD's operating margin decreased significantly.\n\n**Operating Margin Calculation:**\n*   **FY22:**\n    *   Total operating income (loss): $1,264 million (page 48, table p48_t1)\n    *   Total net revenue: $23,601 million (page 48, table p48_t1)\n    *   Operating Margin = ($1,264 million / $23,601 million) * 100 = 5.355705266725986%\n*   **FY21:**\n    *   Total operating income (loss): $3,648 million (page 48, table p48_t1)\n    *   Total net revenue: $16,434 million (page 48, table p48_t1)\n    *   Operating Margin = ($3,648 million / $16,434 million) * 100 = 22.1978824388463%\n\nThe operating margin decreased from 22.1978824388463% in FY21 to 5.355705266725986% in FY22.\n\n**Drivers of Operating Margin Change:**\nThe primary driver for the decrease in operating margin was a substantial decrease in operating income, despite a significant increase in net revenue. The document explicitly states: \"Operating income for 2022 was $1.3 billion compared to operating income of $3.6 billion for 2021. The decrease in operating income was primarily driven by amortization of intangible assets associated with the Xilinx acquisition.\" (page 43).\n\nKey factors contributing to this change include:\n1.  **Amortization of Acquisition-Related Intangibles:** This was the most significant factor.\n    *   In FY22, total amortization of acquisition-related intangibles amounted to $3,548 million, comprising $1,448 million in Cost of sales and $2,100 million in operating expenses. This is a substantial increase from FY21, which had $0 million in amortization of acquisition-related intangibles (page 49, table p49_t1).\n    *   This amortization also contributed to a decrease in gross margin, which fell from 48% in 2021 to 45% in 2022 (page 49).\n    *   The \"All Other\" segment's operating loss, which includes $3.5 billion of amortization of acquisition-related intangibles, significantly increased from $(409) million in 2021 to $(4,979) million in 2022 (page 48, 49).\n2.  **Increased Operating Expenses:**\n    *   Research and development expenses increased from $2,845 million in FY21 to $5,005 million in FY22 (page 49, table p49_t1).\n    *   Marketing, general and administrative expenses increased from $1,448 million in FY21 to $2,336 million in FY22 (page 49, table p49_t1).\n    *   Stock-based compensation expense (part of the \"All Other\" operating loss) increased from $379 million in 2021 to $1.1 billion in 2022 (page 49).\n    *   Acquisition-related costs (also part of the \"All Other\" operating loss) increased from $42 million in 2021 to $452 million in 2022 (page 49).\n\n**Usefulness of Operating Margin:**\nOperating margin is a useful metric for a company like AMD. The document itself highlights the importance of operating income by providing detailed segment-level operating income (loss) data for Data Center, Client, Gaming, Embedded, and All Other segments (page 48, table p48_t1). It also discusses the drivers of operating income changes for these segments (page 48, 49). Operating margin, which is operating income as a percentage of net revenue, is a standard profitability metric that indicates how efficiently a company is managing its core business operations to generate profit from its sales, before accounting for non-operating items like interest and taxes. For a technology company with significant R&D, marketing, and acquisition activities, it is crucial for evaluating the effectiveness of its business model and the impact of strategic investments and acquisitions on its operational profitability.\n\n**Key Figures:**\n*   FY22 Operating Margin: 5.355705266725986%\n*   FY21 Operating Margin: 22.1978824388463%\n*   FY22 Total operating income: $1,264 million (page 48)\n*   FY21 Total operating income: $3,648 million (page 48)\n*   FY22 Total net revenue: $23,601 million (page 48)\n*   FY21 Total net revenue: $16,434 million (page 48)\n*   FY22 Amortization of acquisition-related intangibles (Cost of sales): $1,448 million (page 49)\n*   FY22 Amortization of acquisition-related intangibles (Operating expenses): $2,100 million (page 49)\n*   FY21 Amortization of acquisition-related intangibles: $0 million (page 49)\n*   FY22 \"All Other\" operating loss: $(4,979) million (page 48)\n*   FY21 \"All Other\" operating loss: $(409) million (page 48)",
+      "confidence": "medium",
+      "bm25_pages": [
+        49,
+        43,
+        73,
+        50,
+        46
+      ],
+      "table_pages": [
+        73,
+        56,
+        57,
+        58,
+        59
+      ],
+      "structure_pages": [
+        4,
+        16,
+        43,
+        52,
+        101,
+        5,
+        6,
+        7
+      ],
+      "protected_pages": [
+        49,
+        43,
+        73
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 30.65,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_01279",
+      "company": "AMD",
+      "doc_name": "AMD_2022_10K",
+      "question": "Among operations, investing, and financing activities, which brought in the most (or lost the least) cash flow for AMD in FY22?",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Numerical reasoning",
+      "ground_truth_answer": "In 2022, AMD brought in the most cashflow from Operations",
+      "ground_truth_pages": [
+        58
+      ],
+      "retrieved_pages_top5": [
+        59,
+        58,
+        51,
+        52,
+        37
+      ],
+      "all_retrieved_pages": [
+        59,
+        58,
+        51,
+        52,
+        37
+      ],
+      "generated_answer": "Among operations, investing, and financing activities, operating activities brought in the most cash flow for AMD in FY22. Operating activities provided $3,565,000,000 in cash flow, while investing activities provided $1,999,000,000, and financing activities used $3,264,000,000 (page 58).",
+      "confidence": "high",
+      "bm25_pages": [
+        59,
+        51,
+        58,
+        52,
+        37
+      ],
+      "table_pages": [
+        44,
+        51,
+        56,
+        58,
+        59
+      ],
+      "structure_pages": [
+        43,
+        52,
+        101,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "protected_pages": [
+        59,
+        58,
+        51,
+        52
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 10.05,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_00563",
+      "company": "AMD",
+      "doc_name": "AMD_2022_10K",
+      "question": "From FY21 to FY22, excluding Embedded, in which AMD reporting segment did sales proportionally increase the most?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "Data Center",
+      "ground_truth_pages": [
+        48
+      ],
+      "retrieved_pages_top5": [
+        48,
+        54,
+        55,
+        67,
+        68
+      ],
+      "all_retrieved_pages": [
+        48,
+        54,
+        55,
+        67,
+        68
+      ],
+      "generated_answer": "From FY21 to FY22, excluding the Embedded segment, the **Data Center** segment had the largest proportional increase in sales.\n\n* **Data Center** sales increased from $3,694 million in FY21 to $6,043 million in FY22, representing a proportional increase of 63.59% (page 68).\n* **Client** sales decreased from $6,887 million in FY21 to $6,201 million in FY22, representing a proportional decrease of 9.96% (page 68).\n* **Gaming** sales increased from $5,607 million in FY21 to $6,805 million in FY22, representing a proportional increase of 21.37% (page 68).",
+      "confidence": "high",
+      "bm25_pages": [
+        48,
+        68,
+        67,
+        43,
+        6
+      ],
+      "table_pages": [
+        54,
+        56,
+        57,
+        58,
+        59
+      ],
+      "structure_pages": [
+        43,
+        52,
+        67,
+        68,
+        44,
+        45,
+        46,
+        47
+      ],
+      "protected_pages": [
+        48,
+        54,
+        55,
+        67,
+        68
+      ],
+      "page_accuracy": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "hit@5": 1.0,
+      "latency_sec": 14.16,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_00757",
+      "company": "AMD",
+      "doc_name": "AMD_2022_10K",
+      "question": "Did AMD report customer concentration in FY22?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "Yes, one customer accounted for 16% of consolidated net revenue",
+      "ground_truth_pages": [
+        12
+      ],
+      "retrieved_pages_top5": [
+        80,
+        71,
+        72,
+        60,
+        11
+      ],
+      "all_retrieved_pages": [
+        80,
+        71,
+        72,
+        60,
+        11
+      ],
+      "generated_answer": "Yes, AMD reported customer concentration in FY22. One customer accounted for approximately 18% of the total consolidated accounts receivable balance as of December 31, 2022 (page 80).",
+      "confidence": "high",
+      "bm25_pages": [
+        80,
+        8,
+        7,
+        11,
+        71
+      ],
+      "table_pages": [
+        71,
+        72,
+        44,
+        54,
+        58
+      ],
+      "structure_pages": [
+        17,
+        38,
+        80,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "protected_pages": [
+        80,
+        71,
+        72
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "hit@5": 0.0,
+      "latency_sec": 8.67,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 7,
+    "page_accuracy": 0.1429,
+    "recall@5": 0.7143,
+    "mrr@5": 0.4286,
+    "hit@5": 0.7143
+  }
+}

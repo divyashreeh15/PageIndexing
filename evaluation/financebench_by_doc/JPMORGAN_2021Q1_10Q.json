@@ -1,0 +1,121 @@
+{
+  "doc_name": "JPMORGAN_2021Q1_10Q",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_00299",
+      "company": "JPMorgan",
+      "doc_name": "JPMORGAN_2021Q1_10Q",
+      "question": "Which of JPM's business segments had the lowest net revenue in 2021 Q1?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "Corporate. Its net revenue was -$473 million.",
+      "ground_truth_pages": [
+        19
+      ],
+      "retrieved_pages_top5": [
+        160,
+        79,
+        80,
+        9,
+        30
+      ],
+      "all_retrieved_pages": [
+        160,
+        79,
+        80,
+        9,
+        30
+      ],
+      "generated_answer": "The business segment with the lowest net revenue in 2021 Q1 was Corporate, with a total net revenue of $(473) million (page 160).\n\nHere are the total net revenues for each business segment in 2021 Q1:\n*   **Corporate:** $(473) million (page 160)\n*   **Commercial Banking:** $2,393 million (page 160)\n*   **Asset & Wealth Management:** $4,077 million (page 160)\n*   **Consumer & Community Banking:** $12,517 million (page 160)\n*   **Corporate & Investment Bank:** $14,605 million (page 160)",
+      "confidence": "medium",
+      "bm25_pages": [
+        160,
+        18,
+        9,
+        28,
+        6
+      ],
+      "table_pages": [
+        100,
+        12,
+        81,
+        56,
+        57
+      ],
+      "structure_pages": [],
+      "protected_pages": [
+        160,
+        79,
+        80
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "hit@5": 0.0,
+      "latency_sec": 13.24,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_02119",
+      "company": "JPMorgan",
+      "doc_name": "JPMORGAN_2021Q1_10Q",
+      "question": "If JPM went bankrupted by the end by 2021 Q1 and liquidated all of its assets to pay its shareholders, how much could each shareholder get?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "They could receive $66.56 per share.",
+      "ground_truth_pages": [
+        6
+      ],
+      "retrieved_pages_top5": [
+        161,
+        81,
+        40,
+        141,
+        148
+      ],
+      "all_retrieved_pages": [
+        161,
+        81,
+        40,
+        141,
+        148
+      ],
+      "generated_answer": "If JPM went bankrupt by the end of 2021 Q1 and liquidated all of its assets to pay its shareholders, each common shareholder could get $82.31. This figure represents the book value per common share as of March 31, 2021, which is calculated as common stockholders' equity divided by the number of common shares outstanding.\n\nHere's the breakdown:\n*   **Common stockholders' equity** as of March 31, 2021, was $249,151 million (page 3).\n*   **Number of common shares outstanding** as of March 31, 2021, was 3,027,128,112 (page 1).\n*   **Book value per share** as of March 31, 2021, was $82.31 (page 3).\n\nThis book value per share is derived from the common stockholders' equity ($249,151,000,000) divided by the common shares outstanding (3,027,128,112), which equals approximately $82.31 per share.\n\n**Confidence:** High\n**Source Pages:** 1, 3\n**Key Figures:** $82.31 book value per share, $249,151 million common stockholders' equity, 3,027,128,112 common shares outstanding",
+      "confidence": "medium",
+      "bm25_pages": [
+        161,
+        17,
+        82,
+        81,
+        148
+      ],
+      "table_pages": [
+        100,
+        6,
+        12,
+        81,
+        56
+      ],
+      "structure_pages": [
+        172
+      ],
+      "protected_pages": [
+        161,
+        81
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "hit@5": 0.0,
+      "latency_sec": 26.06,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 2,
+    "page_accuracy": 0.0,
+    "recall@5": 0.0,
+    "mrr@5": 0.0,
+    "hit@5": 0.0
+  }
+}

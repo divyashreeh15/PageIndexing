@@ -1,0 +1,76 @@
+{
+  "doc_name": "KRAFTHEINZ_2019_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_10499",
+      "company": "Kraft Heinz",
+      "doc_name": "KRAFTHEINZ_2019_10K",
+      "question": "What is Kraft Heinz's FY2019 inventory turnover ratio? Inventory turnover ratio is defined as: (FY2019 COGS) / (average inventory between FY2018 and FY2019). Round your answer to two decimal places. Please base your judgments on the information provided primarily in the balance sheet and the P&L statement.",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning",
+      "ground_truth_answer": "6.25",
+      "ground_truth_pages": [
+        50,
+        52
+      ],
+      "retrieved_pages_top5": [
+        79,
+        52,
+        53,
+        54,
+        55
+      ],
+      "all_retrieved_pages": [
+        79,
+        52,
+        53,
+        54,
+        55
+      ],
+      "generated_answer": "Kraft Heinz's FY2019 inventory turnover ratio is **6.25**.\n\nHere's the breakdown:\n* **FY2019 Cost of Products Sold (COGS):** $16,830,000,000 (Page 50)\n* **FY2019 Inventory:** $2,721,000,000 (Page 52)\n* **FY2018 Inventory:** $2,667,000,000 (Page 52)\n\n**Calculation:**\n1. **Average Inventory:** ($2,721,000,000 + $2,667,000,000) / 2 = $2,694,000,000\n2. **Inventory Turnover Ratio:** $16,830,000,000 / $2,694,000,000 = 6.247216035634744\n3. **Rounded to two decimal places:** 6.25",
+      "confidence": "high",
+      "bm25_pages": [
+        79,
+        63,
+        67,
+        104,
+        13
+      ],
+      "table_pages": [
+        50,
+        51,
+        52,
+        54
+      ],
+      "structure_pages": [
+        90,
+        101,
+        109,
+        123,
+        124,
+        91,
+        92,
+        93
+      ],
+      "protected_pages": [
+        79,
+        52,
+        53,
+        54
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.5,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 15.2,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 0.0,
+    "recall@5": 0.5,
+    "mrr@5": 0.5,
+    "hit@5": 1.0
+  }
+}

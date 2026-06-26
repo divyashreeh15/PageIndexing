@@ -1,0 +1,29 @@
+{
+  "n_questions": 150,
+  "ablation": {
+    "BM25-only": {
+      "hit@5": 0.58,
+      "recall@5": 0.5233,
+      "mrr@5": 0.3749,
+      "page_accuracy": 0.26
+    },
+    "BM25 + Table": {
+      "hit@5": 0.58,
+      "recall@5": 0.5233,
+      "mrr@5": 0.3854,
+      "page_accuracy": 0.28
+    },
+    "BM25 + Table + Tree (no CE)": {
+      "hit@5": 0.6533,
+      "recall@5": 0.59,
+      "mrr@5": 0.3902,
+      "page_accuracy": 0.26
+    },
+    "Full (+ Cross-Encoder)": {
+      "hit@5": 0.7467,
+      "recall@5": 0.6956,
+      "mrr@5": 0.4771,
+      "page_accuracy": 0.26
+    }
+  }
+}

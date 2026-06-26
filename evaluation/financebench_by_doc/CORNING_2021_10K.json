@@ -1,0 +1,75 @@
+{
+  "doc_name": "CORNING_2021_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_02981",
+      "company": "Corning",
+      "doc_name": "CORNING_2021_10K",
+      "question": "Taking into account the information outlined in the income statement, what is the FY2019 - FY2021 3 year average unadjusted operating income % margin for Corning? Answer in units of percents and round to one decimal place.",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning",
+      "ground_truth_answer": "10.3%",
+      "ground_truth_pages": [
+        65
+      ],
+      "retrieved_pages_top5": [
+        65,
+        68,
+        70,
+        40,
+        85
+      ],
+      "all_retrieved_pages": [
+        65,
+        68,
+        70,
+        40,
+        85
+      ],
+      "generated_answer": "The FY2019 - FY2021 3-year average unadjusted operating income % margin for Corning is 10.3%. \n\nHere are the figures and calculations:\n* **FY2021:** Operating income was $2,112 million and Net sales were $14,082 million (page 65). The operating income % margin was ($2,112 / $14,082) * 100 = 14.99787%.\n* **FY2020:** Operating income was $509 million and Net sales were $11,303 million (page 65). The operating income % margin was ($509 / $11,303) * 100 = 4.50323%.\n* **FY2019:** Operating income was $1,306 million and Net sales were $11,503 million (page 65). The operating income % margin was ($1,306 / $11,503) * 100 = 11.35356%.\n\nThe sum of these percentages is 14.99787% + 4.50323% + 11.35356% = 30.85466%. \n\nThe 3-year average is 30.85466% / 3 = 10.28489%. Rounded to one decimal place, the average is 10.3%.",
+      "confidence": "high",
+      "bm25_pages": [
+        65,
+        33,
+        28,
+        36,
+        32
+      ],
+      "table_pages": [
+        65,
+        67,
+        68,
+        69,
+        92
+      ],
+      "structure_pages": [
+        65,
+        70,
+        110,
+        71,
+        72,
+        73,
+        74,
+        75
+      ],
+      "protected_pages": [
+        65,
+        68,
+        70
+      ],
+      "page_accuracy": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "hit@5": 1.0,
+      "latency_sec": 14.34,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "hit@5": 1.0
+  }
+}

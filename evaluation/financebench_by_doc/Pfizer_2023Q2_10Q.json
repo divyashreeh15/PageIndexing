@@ -1,0 +1,183 @@
+{
+  "doc_name": "Pfizer_2023Q2_10Q",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_00283",
+      "company": "Pfizer",
+      "doc_name": "Pfizer_2023Q2_10Q",
+      "question": "How much does Pfizer expect to pay to spin off Upjohn in the future in USD million?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "77.78",
+      "ground_truth_pages": [
+        41
+      ],
+      "retrieved_pages_top5": [
+        34,
+        59,
+        64,
+        10,
+        8
+      ],
+      "all_retrieved_pages": [
+        34,
+        59,
+        64,
+        10,
+        8
+      ],
+      "generated_answer": "The document states that the Upjohn Business \"was spun-off on November 16, 2020\" (page 6). Since the spin-off has already occurred, Pfizer does not expect to pay to spin off Upjohn in the future. The document does not provide any information about future expected payments related to the Upjohn spin-off.",
+      "confidence": "high",
+      "bm25_pages": [
+        34,
+        37,
+        35,
+        14,
+        41
+      ],
+      "table_pages": [
+        4,
+        8,
+        10,
+        12,
+        59
+      ],
+      "structure_pages": [
+        64
+      ],
+      "protected_pages": [
+        34,
+        59,
+        64
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "hit@5": 0.0,
+      "latency_sec": 7.89,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_00724",
+      "company": "Pfizer",
+      "doc_name": "Pfizer_2023Q2_10Q",
+      "question": "For Pfizer, which geographic region had the biggest drop in Q22023 year over year revenues (on a percentage basis)?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "Developed Rest of the World",
+      "ground_truth_pages": [
+        38
+      ],
+      "retrieved_pages_top5": [
+        46,
+        3,
+        4,
+        8,
+        10
+      ],
+      "all_retrieved_pages": [
+        46,
+        3,
+        4,
+        8,
+        10
+      ],
+      "generated_answer": "I cannot find the exact answer to this question within the provided document context. The document provides revenue data by geographic region for the \"First Six Months of 2023 vs. First Six Months of 2022\" (Year-to-Date) on page 46, but it does not provide a breakdown of revenues by geographic region specifically for the \"Three Months Ended\" (Q2) periods. The \"Condensed Consolidated Statements of Income\" on page 8 only provides worldwide revenues for the three-month periods.",
+      "confidence": "medium",
+      "bm25_pages": [
+        46,
+        49,
+        38,
+        42,
+        40
+      ],
+      "table_pages": [
+        4,
+        8,
+        10,
+        12,
+        59
+      ],
+      "structure_pages": [],
+      "protected_pages": [
+        46,
+        3,
+        4,
+        8,
+        10
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "hit@5": 0.0,
+      "latency_sec": 12.54,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_02419",
+      "company": "Pfizer",
+      "doc_name": "Pfizer_2023Q2_10Q",
+      "question": "As of Q2'2023, is Pfizer spinning off any large business segments?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "Yes, it's spinning off Upjohn.",
+      "ground_truth_pages": [
+        41
+      ],
+      "retrieved_pages_top5": [
+        37,
+        45,
+        46,
+        6,
+        4
+      ],
+      "all_retrieved_pages": [
+        37,
+        45,
+        46,
+        6,
+        4
+      ],
+      "generated_answer": "No, as of Q2'2023, the document does not indicate that Pfizer is spinning off any large business segments. The financial statements show negligible amounts for \"Discontinued operations\" for the periods ended July 2, 2023, specifically (2) million for the three months and (1) million for the six months (page 8). The cash flow statement also shows zero for \"Discontinued operations\" and \"Net cash provided by/(used in) operating activities from discontinued operations\" for 2023 (page 12). The document mentions a past spin-off of the Upjohn Business in November 2020 (page 37) and a proposed acquisition of Seagen in March 2023 (page 13), but no current or planned large spin-offs.",
+      "confidence": "high",
+      "bm25_pages": [
+        37,
+        38,
+        13,
+        45,
+        41
+      ],
+      "table_pages": [
+        4,
+        68,
+        6,
+        12,
+        59
+      ],
+      "structure_pages": [
+        64,
+        65
+      ],
+      "protected_pages": [
+        37,
+        45,
+        46,
+        6,
+        4
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "hit@5": 0.0,
+      "latency_sec": 12.03,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 3,
+    "page_accuracy": 0.0,
+    "recall@5": 0.0,
+    "mrr@5": 0.0,
+    "hit@5": 0.0
+  }
+}

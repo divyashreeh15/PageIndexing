@@ -1,0 +1,71 @@
+{
+  "doc_name": "NETFLIX_2015_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_04458",
+      "company": "Netflix",
+      "doc_name": "NETFLIX_2015_10K",
+      "question": "We want to calculate a financial metric. Please help us compute it by basing your answers off of the statement of income and the statement of cash flows. Here's the question: what is the FY2015 unadjusted EBITDA % margin for Netflix? Calculate unadjusted EBITDA using unadjusted operating income and D&A (from cash flow statement).",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning",
+      "ground_truth_answer": "5.4%",
+      "ground_truth_pages": [
+        40,
+        42
+      ],
+      "retrieved_pages_top5": [
+        42,
+        40,
+        39,
+        27,
+        38
+      ],
+      "all_retrieved_pages": [
+        42,
+        40,
+        39,
+        27,
+        38
+      ],
+      "generated_answer": "To calculate the FY2015 unadjusted EBITDA % margin for Netflix, we first determine the unadjusted EBITDA by adding the operating income and depreciation and amortization (D&A) from the cash flow statement. Then, we divide this by the total revenues.\n\n1. **FY2015 Operating Income:** $305,826 (in thousands) (Page 40)\n2. **FY2015 Depreciation and amortization of property, equipment and intangibles:** $62,283 (in thousands) (Page 42)\n3. **FY2015 Revenues:** $6,779,511 (in thousands) (Page 40)\n\n**Calculation of unadjusted EBITDA:**\nUnadjusted EBITDA = Operating Income + Depreciation and amortization of property, equipment and intangibles\nUnadjusted EBITDA = $305,826 + $62,283 = $368,109 (in thousands)\n\n**Calculation of unadjusted EBITDA % margin:**\nUnadjusted EBITDA % margin = (Unadjusted EBITDA / Revenues) * 100\nUnadjusted EBITDA % margin = ($368,109 / $6,779,511) * 100\nUnadjusted EBITDA % margin = 5.4296%",
+      "confidence": "high",
+      "bm25_pages": [
+        42,
+        47,
+        27,
+        30,
+        59
+      ],
+      "table_pages": [
+        39,
+        40,
+        41,
+        42,
+        43
+      ],
+      "structure_pages": [
+        38,
+        40,
+        42
+      ],
+      "protected_pages": [
+        42,
+        40,
+        39
+      ],
+      "page_accuracy": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "hit@5": 1.0,
+      "latency_sec": 19.07,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "hit@5": 1.0
+  }
+}

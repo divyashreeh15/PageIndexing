@@ -1,0 +1,76 @@
+{
+  "doc_name": "PAYPAL_2022_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_00080",
+      "company": "Paypal",
+      "doc_name": "PAYPAL_2022_10K",
+      "question": "Does Paypal have positive working capital based on FY2022 data? If working capital is not a useful or relevant metric for this company, then please state that and explain why.",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Numerical reasoning OR Logical reasoning",
+      "ground_truth_answer": "Yes. Paypal has a positive working capital of $ 1.6Bn as of FY2022 end.",
+      "ground_truth_pages": [
+        61
+      ],
+      "retrieved_pages_top5": [
+        70,
+        61,
+        62,
+        36,
+        84
+      ],
+      "all_retrieved_pages": [
+        70,
+        61,
+        62,
+        36,
+        84
+      ],
+      "generated_answer": "Yes, PayPal has positive working capital based on FY2022 data. As of December 31, 2022, PayPal's Total current assets were $57,517,000,000 and Total current liabilities were $45,101,000,000 (page 61). This results in a positive working capital of $12,416,000,000 ($57,517,000,000 - $45,101,000,000).\n\nThe document does not explicitly state that working capital is not a useful or relevant metric for PayPal. However, given PayPal's business as a payments platform (page 8), a significant portion of its current assets and liabilities consists of \"Funds receivable and customer accounts\" ($36,357,000,000) and \"Funds payable and amounts due to customers\" ($40,107,000,000) for FY2022 (page 61). These large, often offsetting, balances represent customer funds held by the company, which are typically not available for the company's general operating expenses. This characteristic can limit the traditional interpretation of working capital as a measure of operational liquidity for such a financial technology company.",
+      "confidence": "high",
+      "bm25_pages": [
+        70,
+        45,
+        30,
+        8,
+        107
+      ],
+      "table_pages": [
+        64,
+        65,
+        122,
+        123,
+        61
+      ],
+      "structure_pages": [
+        33,
+        52,
+        56,
+        120,
+        34,
+        35,
+        36,
+        37
+      ],
+      "protected_pages": [
+        70,
+        61,
+        62,
+        36
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 25.32,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 0.0,
+    "recall@5": 1.0,
+    "mrr@5": 0.5,
+    "hit@5": 1.0
+  }
+}

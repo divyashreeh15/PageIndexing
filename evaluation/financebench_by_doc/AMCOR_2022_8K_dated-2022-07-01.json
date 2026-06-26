@@ -1,0 +1,66 @@
+{
+  "doc_name": "AMCOR_2022_8K_dated-2022-07-01",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_01935",
+      "company": "Amcor",
+      "doc_name": "AMCOR_2022_8K_dated-2022-07-01",
+      "question": "What was the key agenda of the AMCOR's 8k filing dated 1st July 2022?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "Amcor Finance (USA), Inc. and Amcor Flexibles North America, Inc., entered into supplemental indentures relating to Guaranteed Senior Notes due 2026 and 2028. This involved the substitution of the Substitute Issuer (Amcor Flexibles North America) for the Former Issuer (Amcor Finance) and the assumption of covenants under the indentures. (In essence a novation agreement)",
+      "ground_truth_pages": [
+        2
+      ],
+      "retrieved_pages_top5": [
+        1,
+        2,
+        7,
+        3,
+        4
+      ],
+      "all_retrieved_pages": [
+        1,
+        2,
+        7,
+        3,
+        4
+      ],
+      "generated_answer": "The key agenda of AMCOR's 8-K filing dated July 1, 2022, was the substitution of Amcor Flexibles North America, Inc. (the \"Substitute Issuer\") for Amcor Finance (USA), Inc. (the \"Former Issuer\") as the issuer under certain indentures, and the assumption by the Substitute Issuer of the covenants of the Former Issuer under these indentures. This was effected through a Second Supplemental Indenture and a First Supplemental Indenture, both dated June 30, 2022. These indentures relate to the Former Issuer's 3.625% Guaranteed Senior Notes due 2026 and 4.500% Guaranteed Senior Notes due 2028 (under both the 2016 Indenture and the 2019 Indenture) (page 2).\n\n**Key figures:**\n* Former Issuer: Amcor Finance (USA), Inc. (page 2)\n* Substitute Issuer: Amcor Flexibles North America, Inc. (page 2)\n* Date of Supplemental Indentures: June 30, 2022 (page 2)",
+      "confidence": "medium",
+      "bm25_pages": [
+        1,
+        3,
+        2,
+        5,
+        8
+      ],
+      "table_pages": [],
+      "structure_pages": [
+        1,
+        2,
+        7,
+        8,
+        9
+      ],
+      "protected_pages": [
+        1,
+        2,
+        7
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 8.66,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 0.0,
+    "recall@5": 1.0,
+    "mrr@5": 0.5,
+    "hit@5": 1.0
+  }
+}

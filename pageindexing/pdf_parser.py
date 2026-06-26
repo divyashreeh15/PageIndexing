@@ -1,8 +1,10 @@
 """
 PDF text extraction and page tokenization.
 Supports multiple parsers with layout-aware extraction for higher accuracy.
+Converts extracted text to page-wise markdown for better LLM comprehension.
 """
 
+import re
 import PyPDF2
 import pymupdf
 from io import BytesIO
@@ -131,3 +133,100 @@ def get_pdf_name(pdf_path) -> str:
         meta = reader.metadata
         return meta.title if meta and meta.title else "Untitled"
     return "Untitled"
+
+
+# ── Markdown Conversion ──────────────────────────────────────────────────────
+
+# Patterns for detecting headings in financial documents
+_ALLCAPS_HEADING_RE = re.compile(
+    r'^([A-Z][A-Z\s&,\-/\']{8,80})$',  # all-caps line, 8-80 chars
+    re.MULTILINE,
+)
+
+_MIXED_HEADING_RE = re.compile(
+    r'^((?:Item|ITEM|Note|NOTE|Part|PART)\s+\d+[A-Z]?\.?\s*.{0,80})$',
+    re.MULTILINE,
+)
+
+# Lines that look like bullet points
+_BULLET_RE = re.compile(
+    r'^(\s*)[•●■◦▪‣\-\*]\s+(.+)$',
+    re.MULTILINE,
+)
+
+# Numbered list items: "1.", "2)", "(a)", etc.
+_NUMBERED_LIST_RE = re.compile(
+    r'^(\s*)(?:\d{1,2}[.)]\s+|\([a-z0-9]\)\s+)(.+)$',
+    re.MULTILINE,
+)
+
+# False-positive headings to skip (common running headers / page labels)
+_SKIP_HEADINGS = {
+    'TABLE OF CONTENTS',
+    'UNITED STATES',
+    'SECURITIES AND EXCHANGE COMMISSION',
+    'WASHINGTON',
+}
+
+
+def text_to_markdown(text: str) -> str:
+    """
+    Convert raw extracted PDF text to lightweight markdown.
+
+    Detects:
+    - ALL-CAPS headings → ## Heading
+    - Item/Part/Note headings → ## Heading
+    - Bullet points → - item
+    - Numbered lists → 1. item
+    - Preserves paragraph breaks
+
+    Does NOT touch table regions (those come from table_extractor as markdown).
+    """
+    if not text:
+        return text
+
+    lines = text.split('\n')
+    md_lines = []
+    prev_was_blank = False
+
+    for line in lines:
+        stripped = line.strip()
+
+        # Skip empty lines but preserve paragraph breaks
+        if not stripped:
+            if not prev_was_blank:
+                md_lines.append('')
+                prev_was_blank = True
+            continue
+        prev_was_blank = False
+
+        # Check for Item/Part/Note heading (highest priority)
+        if _MIXED_HEADING_RE.match(stripped):
+            md_lines.append(f'## {stripped}')
+            continue
+
+        # Check for ALL-CAPS heading
+        if (_ALLCAPS_HEADING_RE.match(stripped)
+                and stripped.upper() not in _SKIP_HEADINGS
+                and not re.match(r'^[\d\s,.\-\$%]+$', stripped)   # not a number line
+                and len(stripped.split()) <= 12):                   # not a paragraph
+            md_lines.append(f'## {stripped}')
+            continue
+
+        # Check for bullet points
+        bullet_m = _BULLET_RE.match(line)
+        if bullet_m:
+            md_lines.append(f'- {bullet_m.group(2).strip()}')
+            continue
+
+        # Check for numbered list items
+        num_m = _NUMBERED_LIST_RE.match(line)
+        if num_m:
+            # Keep the original numbering but clean up
+            md_lines.append(line.strip())
+            continue
+
+        # Regular paragraph text
+        md_lines.append(stripped)
+
+    return '\n'.join(md_lines)

@@ -1,0 +1,73 @@
+{
+  "doc_name": "AMCOR_2020_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_03882",
+      "company": "Amcor",
+      "doc_name": "AMCOR_2020_10K",
+      "question": "What is Amcor's year end FY2020 net AR (in USD millions)? Address the question by adopting the perspective of a financial analyst who can only use the details shown within the balance sheet.",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Information extraction",
+      "ground_truth_answer": "$1616.00",
+      "ground_truth_pages": [
+        50
+      ],
+      "retrieved_pages_top5": [
+        41,
+        50,
+        51,
+        56,
+        58
+      ],
+      "all_retrieved_pages": [
+        41,
+        50,
+        51,
+        56,
+        58
+      ],
+      "generated_answer": "Amcor's year-end FY2020 net AR (Trade receivables, net) is $1,615.9 million USD, as reported on the Consolidated Balance Sheet as of June 30, 2020 (page 50).",
+      "confidence": "high",
+      "bm25_pages": [
+        41,
+        60,
+        61,
+        58,
+        56
+      ],
+      "table_pages": [
+        96,
+        50,
+        51,
+        52,
+        91
+      ],
+      "structure_pages": [
+        56,
+        57,
+        58,
+        59
+      ],
+      "protected_pages": [
+        41,
+        50,
+        51,
+        56,
+        58
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 8.23,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 0.0,
+    "recall@5": 1.0,
+    "mrr@5": 0.5,
+    "hit@5": 1.0
+  }
+}

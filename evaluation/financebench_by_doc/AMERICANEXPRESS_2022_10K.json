@@ -1,0 +1,452 @@
+{
+  "doc_name": "AMERICANEXPRESS_2022_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_00476",
+      "company": "American Express",
+      "doc_name": "AMERICANEXPRESS_2022_10K",
+      "question": "Which debt securities are registered to trade on a national securities exchange under American Express' name as of 2022?",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Information extraction",
+      "ground_truth_answer": "There are none",
+      "ground_truth_pages": [
+        1
+      ],
+      "retrieved_pages_top5": [
+        99,
+        98,
+        157,
+        1,
+        162
+      ],
+      "all_retrieved_pages": [
+        99,
+        98,
+        157,
+        1,
+        162
+      ],
+      "generated_answer": "Based on the document context provided, only Common Shares are registered to trade on a national securities exchange under American Express' name as of 2022. No debt securities are listed as registered.\n\nThe \"Securities registered pursuant to Section 12(b) of the Act\" section on page 1 explicitly states:\n*   **Title of each class:** Common Shares (par value $0.20 per Share)\n*   **Trading Symbol(s):** AXP\n*   **Name of each exchange on which registered:** New York Stock Exchange\n\nThis section does not list any debt securities. While the document mentions \"Description of American Express Company's securities registered pursuant to Section 12 of the Securities Exchange Act of 1934, as amended (incorporated by reference to Exhibit 4.2 of the Company's Annual Report on Form 10-K (Commission File No. 1-7657) for the year ended December 31,2020)\" on page 162, the content of this incorporated exhibit for 2022 is not provided in the given document context. Therefore, based *only* on the information available in the provided text, no debt securities are registered.\n\n**Key figures:**\n*   Common Shares are registered on the New York Stock Exchange (page 1).\n*   No debt securities are listed as registered (page 1).",
+      "confidence": "medium",
+      "bm25_pages": [
+        99,
+        1,
+        68,
+        67,
+        69
+      ],
+      "table_pages": [
+        96,
+        98,
+        99,
+        157,
+        254
+      ],
+      "structure_pages": [
+        43,
+        90,
+        124,
+        126,
+        44,
+        45,
+        46,
+        47
+      ],
+      "protected_pages": [
+        99,
+        98,
+        157
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.25,
+      "hit@5": 1.0,
+      "latency_sec": 14.45,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_01028",
+      "company": "American Express",
+      "doc_name": "AMERICANEXPRESS_2022_10K",
+      "question": "What are the geographies that American Express primarily operates in as of 2022?",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Information extraction",
+      "ground_truth_answer": "United States, EMEA, APAC, and LACC",
+      "ground_truth_pages": [
+        155
+      ],
+      "retrieved_pages_top5": [
+        153,
+        157,
+        43,
+        252,
+        6
+      ],
+      "all_retrieved_pages": [
+        153,
+        157,
+        43,
+        252,
+        6
+      ],
+      "generated_answer": "American Express primarily operates in the United States and outside the United States, with its payments network extending to approximately 103 countries and territories as of 2022 (page 6, page 153). The company's reportable operating segments consider geographic considerations primarily as the United States versus outside the United States (page 153). Its International Card Services (ICS) segment specifically issues a wide range of proprietary consumer, small business, and corporate cards outside the United States (page 153).",
+      "confidence": "medium",
+      "bm25_pages": [
+        153,
+        63,
+        157,
+        152,
+        64
+      ],
+      "table_pages": [
+        99,
+        100,
+        252,
+        157,
+        254
+      ],
+      "structure_pages": [
+        4,
+        24,
+        43,
+        90,
+        153,
+        155,
+        5,
+        6
+      ],
+      "protected_pages": [
+        153,
+        157,
+        43
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "hit@5": 0.0,
+      "latency_sec": 11.42,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_00723",
+      "company": "American Express",
+      "doc_name": "AMERICANEXPRESS_2022_10K",
+      "question": "Does AMEX have an improving operating margin profile as of 2022? If operating margin is not a useful metric for a company like this, then state that and explain why.",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Numerical reasoning OR information extraction",
+      "ground_truth_answer": "Performance is not measured through operating margin",
+      "ground_truth_pages": [
+        96
+      ],
+      "retrieved_pages_top5": [
+        99,
+        47,
+        43,
+        53,
+        147
+      ],
+      "all_retrieved_pages": [
+        99,
+        47,
+        43,
+        53,
+        147
+      ],
+      "generated_answer": "Based on the provided document context, the operating margin for American Express (AMEX) cannot be calculated as of 2022 because the necessary consolidated \"Operating Income\" or \"Total Expenses\" figures are not explicitly provided in the relevant tables. While \"Total revenues net of interest expense\" is available, the consolidated operating expenses required to derive operating income are not.\n\nFor a financial services company like AMEX, which is described as a \"globally integrated payments company\" offering \"Credit card, charge card, banking and other payment and financing products\" (page 43), the traditional operating margin metric (typically calculated as Operating Income / Revenue) is often not the most useful or straightforward measure of profitability. This is because:\n1.  **Core Business is Financial Intermediation:** AMEX's primary operations involve generating interest income from loans and incurring interest expense on funding (page 47). These interest-related activities are central to its business model, unlike a non-financial company where interest expense is typically a financing cost separate from operations. The \"Total revenues net of interest expense\" (page 47) already reflects a key aspect of its financial operations.\n2.  **Provisions for Credit Losses:** A significant \"operating\" cost for AMEX is \"Provisions for credit losses\" (e.g., $2,182 million in 2022, page 99), which are directly tied to its lending activities. Including or excluding this in a standard \"operating income\" calculation can vary by industry and definition.\n\nFor financial institutions, other metrics are often more relevant for assessing operational performance and profitability, such as:\n*   **Net Interest Margin (NIM):** Measures the profitability of a company's lending and borrowing activities.\n*   **Efficiency Ratio:** Compares non-interest expenses to total revenue (net interest income plus non-interest income), indicating how well a company manages its overhead.\n*   **Return on Assets (ROA) and Return on Equity (ROE):** Broader profitability measures that consider the overall utilization of assets and equity.",
+      "confidence": "medium",
+      "bm25_pages": [
+        99,
+        157,
+        104,
+        47,
+        72
+      ],
+      "table_pages": [
+        98,
+        99,
+        174,
+        253,
+        254
+      ],
+      "structure_pages": [
+        43,
+        90,
+        96,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "protected_pages": [
+        99,
+        47,
+        43
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "hit@5": 0.0,
+      "latency_sec": 26.02,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_00720",
+      "company": "American Express",
+      "doc_name": "AMERICANEXPRESS_2022_10K",
+      "question": "What drove gross margin change as of the FY2022 for American Express? If gross margin is not a useful metric for a company like this, then please state that and explain why.",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Logical reasoning (based on numerical reasoning) OR Numerical reasoning OR Logical reasoning",
+      "ground_truth_answer": "Performance is not measured through gross margin",
+      "ground_truth_pages": [
+        96
+      ],
+      "retrieved_pages_top5": [
+        135,
+        95,
+        96,
+        98,
+        190
+      ],
+      "all_retrieved_pages": [
+        135,
+        95,
+        96,
+        98,
+        190
+      ],
+      "generated_answer": "Gross margin is not a useful metric for American Express.\n\nAmerican Express is a financial services company, and its Consolidated Statements of Income (page 96) do not present a \"gross margin\" line item or a \"cost of goods sold\" (COGS) figure. Unlike manufacturing or retail companies that sell physical products and incur direct costs of production or acquisition (COGS), financial services companies generate revenue primarily from interest income, discount revenue, and various fees. Their expenses are related to funding costs (interest expense), credit losses, Card Member rewards, marketing, salaries, and other operating activities. The structure of their income statement reflects these revenue and expense categories rather than a traditional gross profit calculation. Therefore, gross margin is not a relevant or commonly reported metric for a company like American Express.",
+      "confidence": "medium",
+      "bm25_pages": [
+        135,
+        190,
+        119,
+        118,
+        98
+      ],
+      "table_pages": [
+        98,
+        99,
+        100,
+        174,
+        254
+      ],
+      "structure_pages": [
+        43,
+        90,
+        96,
+        101,
+        156,
+        44,
+        45,
+        46
+      ],
+      "protected_pages": [
+        135,
+        95,
+        96,
+        98
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.3333333333333333,
+      "hit@5": 1.0,
+      "latency_sec": 10.45,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_01351",
+      "company": "American Express",
+      "doc_name": "AMERICANEXPRESS_2022_10K",
+      "question": "How much has the effective tax rate of American Express changed between FY2021 and FY2022?",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Numerical reasoning",
+      "ground_truth_answer": "The effective tax rate for American Express has changed/dropped from 24.6% in FY 2021 to 21.6% in FY 2022.",
+      "ground_truth_pages": [
+        44
+      ],
+      "retrieved_pages_top5": [
+        146,
+        148,
+        147,
+        188,
+        49
+      ],
+      "all_retrieved_pages": [
+        146,
+        148,
+        147,
+        188,
+        49
+      ],
+      "generated_answer": "The effective tax rate of American Express changed by -3.0% between FY2021 and FY2022. In FY2022, the effective tax rate was 21.6% (page 44, page 146), and in FY2021, it was 24.6% (page 44, page 146).",
+      "confidence": "high",
+      "bm25_pages": [
+        146,
+        148,
+        84,
+        49,
+        44
+      ],
+      "table_pages": [
+        99,
+        146,
+        157,
+        253,
+        254
+      ],
+      "structure_pages": [
+        96,
+        146,
+        147,
+        148
+      ],
+      "protected_pages": [
+        146,
+        148,
+        147
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "hit@5": 0.0,
+      "latency_sec": 10.12,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_01964",
+      "company": "American Express",
+      "doc_name": "AMERICANEXPRESS_2022_10K",
+      "question": "What was the largest liability in American Express's Balance Sheet in 2022?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "Customer deposits",
+      "ground_truth_pages": [
+        98
+      ],
+      "retrieved_pages_top5": [
+        152,
+        98,
+        99,
+        157,
+        135
+      ],
+      "all_retrieved_pages": [
+        152,
+        98,
+        99,
+        157,
+        135
+      ],
+      "generated_answer": "The largest liability in American Express's Balance Sheet in 2022 was Customer deposits, with a value of $110,239,000,000 (page 98).",
+      "confidence": "high",
+      "bm25_pages": [
+        152,
+        99,
+        157,
+        65,
+        64
+      ],
+      "table_pages": [
+        99,
+        157,
+        252,
+        253,
+        254
+      ],
+      "structure_pages": [
+        98,
+        134,
+        157,
+        135,
+        136,
+        137,
+        138,
+        139
+      ],
+      "protected_pages": [
+        152,
+        98,
+        99,
+        157,
+        135
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 9.38,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_01981",
+      "company": "American Express",
+      "doc_name": "AMERICANEXPRESS_2022_10K",
+      "question": "Was American Express able to retain card members during 2022?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "Yes",
+      "ground_truth_pages": [
+        45
+      ],
+      "retrieved_pages_top5": [
+        29,
+        4,
+        5,
+        120,
+        85
+      ],
+      "all_retrieved_pages": [
+        29,
+        4,
+        5,
+        120,
+        85
+      ],
+      "generated_answer": "Yes, American Express was able to retain card members during 2022. The total proprietary cards-in-force worldwide increased from 71.4 million at December 31, 2021, to 76.7 million at December 31, 2022. This increase indicates successful retention and growth of card members.\n\nSpecifically, the proprietary cards-in-force for 2022 were 76.7 million (page 5), which is a sum of 41.7 million (page 56), 14.9 million (page 59), and 20.1 million (page 62). For 2021, the proprietary cards-in-force totaled 71.4 million, derived from 39.0 million (page 56), 13.4 million (page 59), and 19.0 million (page 62).",
+      "confidence": "high",
+      "bm25_pages": [
+        29,
+        85,
+        7,
+        5,
+        4
+      ],
+      "table_pages": [
+        254,
+        56,
+        252,
+        253,
+        62
+      ],
+      "structure_pages": [
+        4,
+        24,
+        25,
+        39,
+        43,
+        90,
+        5,
+        6
+      ],
+      "protected_pages": [
+        29,
+        4,
+        5
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "hit@5": 0.0,
+      "latency_sec": 22.1,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 7,
+    "page_accuracy": 0.0,
+    "recall@5": 0.4286,
+    "mrr@5": 0.1548,
+    "hit@5": 0.4286
+  }
+}

@@ -1,0 +1,8 @@
+% ================================================================
+\begin{abstract}
+Retrieval-Augmented Generation systems built on dense embeddings struggle with financial documents because embedding models encode context rather than numeric values---two passages with different dollar amounts can map to nearly identical vectors. PageIndexing avoids embeddings entirely. It combines a finance-aware BM25 index, a regex-built structure tree, a table registry, and a page-summary index that gives the retriever a content map of every page. A corroboration bonus rewards multi-channel agreement, and a local cross-encoder reranks candidates before answer generation. We evaluate on FinanceBench (150 questions, 90 SEC filings) and report retrieval and accuracy metrics. The pipeline runs on a standard laptop with no GPU, no vector database, and no paid embedding APIs.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Financial QA, Sparse Retrieval, Document Structure, Page Summaries, BM25, RAG
+\end{IEEEkeywords}

@@ -1,0 +1,395 @@
+{
+  "total_questions": 150,
+  "correct": 106,
+  "incorrect": 44,
+  "breakdown": {
+    "retrieval_failure": 15,
+    "generation_failure": 21,
+    "refusal": 8
+  },
+  "by_type": {
+    "metrics-generated": 11,
+    "domain-relevant": 18,
+    "novel-generated": 15
+  },
+  "retrieval_failures": [
+    {
+      "id": "financebench_id_04672",
+      "question": "Assume that you are a public equities analyst. Answer the following question by primarily using info",
+      "doc": "3M_2018_10K",
+      "gt_pages": [
+        58
+      ],
+      "retrieved": [
+        81,
+        62,
+        65,
+        99,
+        47
+      ]
+    },
+    {
+      "id": "financebench_id_00757",
+      "question": "Did AMD report customer concentration in FY22?",
+      "doc": "AMD_2022_10K",
+      "gt_pages": [
+        12
+      ],
+      "retrieved": [
+        80,
+        71,
+        72,
+        60,
+        11
+      ]
+    },
+    {
+      "id": "financebench_id_01028",
+      "question": "What are the geographies that American Express primarily operates in as of 2022?",
+      "doc": "AMERICANEXPRESS_2022_10K",
+      "gt_pages": [
+        155
+      ],
+      "retrieved": [
+        153,
+        157,
+        43,
+        252,
+        6
+      ]
+    },
+    {
+      "id": "financebench_id_01902",
+      "question": "Which Best Buy product category performed the best (by top line) in the domestic (USA) Market during",
+      "doc": "BESTBUY_2024Q2_10Q",
+      "gt_pages": [
+        18
+      ],
+      "retrieved": [
+        13,
+        2,
+        3,
+        17,
+        14
+      ]
+    },
+    {
+      "id": "financebench_id_01091",
+      "question": "Has Boeing reported any materially important ongoing legal battles from FY2022?",
+      "doc": "BOEING_2022_10K",
+      "gt_pages": [
+        113
+      ],
+      "retrieved": [
+        4,
+        24,
+        90,
+        188,
+        187
+      ]
+    },
+    {
+      "id": "financebench_id_01290",
+      "question": "Who are the primary customers of Boeing as of FY2022?",
+      "doc": "BOEING_2022_10K",
+      "gt_pages": [
+        8,
+        10,
+        14
+      ],
+      "retrieved": [
+        118,
+        81,
+        43,
+        41,
+        19
+      ]
+    },
+    {
+      "id": "financebench_id_01107",
+      "question": "Has CVS Health reported any materially important ongoing legal battles from 2022, 2021 and 2020?",
+      "doc": "CVSHEALTH_2022_10K",
+      "gt_pages": [
+        173,
+        174
+      ],
+      "retrieved": [
+        77,
+        36,
+        48,
+        166,
+        210
+      ]
+    },
+    {
+      "id": "financebench_id_00669",
+      "question": "What drove gross margin change as of FY2022 for JnJ? If gross margin is not a useful metric for a co",
+      "doc": "JOHNSON_JOHNSON_2022_10K",
+      "gt_pages": [
+        34
+      ],
+      "retrieved": [
+        47,
+        44,
+        59,
+        35,
+        90
+      ]
+    },
+    {
+      "id": "financebench_id_01484",
+      "question": "How did JnJ's US sales growth compare to international sales growth in FY2022?",
+      "doc": "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+      "gt_pages": [
+        2
+      ],
+      "retrieved": [
+        14,
+        11,
+        12,
+        5,
+        13
+      ]
+    },
+    {
+      "id": "financebench_id_02119",
+      "question": "If JPM went bankrupted by the end by 2021 Q1 and liquidated all of its assets to pay its shareholder",
+      "doc": "JPMORGAN_2021Q1_10Q",
+      "gt_pages": [
+        6
+      ],
+      "retrieved": [
+        161,
+        81,
+        40,
+        141,
+        148
+      ]
+    },
+    {
+      "id": "financebench_id_01009",
+      "question": "What are the geographies that Pepsico primarily operates in as of FY2022?",
+      "doc": "PEPSICO_2022_10K",
+      "gt_pages": [
+        4,
+        5
+      ],
+      "retrieved": [
+        103,
+        62,
+        63,
+        66,
+        67
+      ]
+    },
+    {
+      "id": "financebench_id_01328",
+      "question": "What is the quantity of restructuring costs directly outlined in Pepsico's income statements for FY2",
+      "doc": "PEPSICO_2022_10K",
+      "gt_pages": [
+        78
+      ],
+      "retrieved": [
+        49,
+        93,
+        94,
+        31,
+        64
+      ]
+    },
+    {
+      "id": "financebench_id_00702",
+      "question": "Were there any potential events that are not in Pfizer's standard business operations that substanti",
+      "doc": "PFIZER_2021_10K",
+      "gt_pages": [
+        57
+      ],
+      "retrieved": [
+        81,
+        39,
+        40,
+        34,
+        70
+      ]
+    },
+    {
+      "id": "financebench_id_00283",
+      "question": "How much does Pfizer expect to pay to spin off Upjohn in the future in USD million?",
+      "doc": "Pfizer_2023Q2_10Q",
+      "gt_pages": [
+        41
+      ],
+      "retrieved": [
+        34,
+        59,
+        64,
+        10,
+        8
+      ]
+    },
+    {
+      "id": "financebench_id_02419",
+      "question": "As of Q2'2023, is Pfizer spinning off any large business segments?",
+      "doc": "Pfizer_2023Q2_10Q",
+      "gt_pages": [
+        41
+      ],
+      "retrieved": [
+        37,
+        45,
+        46,
+        6,
+        4
+      ]
+    }
+  ],
+  "generation_failures": [
+    {
+      "id": "financebench_id_00499",
+      "question": "Is 3M a capital-intensive business based on FY2022 data?",
+      "gt_answer": "No, the company is managing its CAPEX and Fixed Assets pretty efficiently, which is evident from bel",
+      "our_answer": "Based on the FY2022 data provided in the document, 3M's capital expenditures (Purchases of property,",
+      "reason": ""
+    },
+    {
+      "id": "financebench_id_00807",
+      "question": "Does 3M have a reasonably healthy liquidity profile based on its quick ratio for Q2 of FY2023? If th",
+      "gt_answer": "No. The quick ratio for 3M was 0.96 by Jun'23 close, which needs a bit of an improvement to touch th",
+      "our_answer": "Based on its quick ratio for Q2 of FY2023, 3M does not appear to have a reasonably healthy liquidity",
+      "reason": ""
+    },
+    {
+      "id": "financebench_id_00941",
+      "question": "Which debt securities are registered to trade on a national securities exchange under 3M's name as o",
+      "gt_answer": "Following debt securities registered under 3M's name are listed to trade on the New York Stock Excha",
+      "our_answer": "As of Q2 of 2023, the following debt securities are registered to trade on a national securities exc",
+      "reason": ""
+    },
+    {
+      "id": "financebench_id_00540",
+      "question": "Roughly how many times has AES Corporation sold its inventory in FY2022? Calculate inventory turnove",
+      "gt_answer": "AES has converted inventory 9.5 times in FY 2022.",
+      "our_answer": "AES Corporation sold its inventory approximately 12.14 times in FY2022.\n\n**Calculation of Inventory ",
+      "reason": ""
+    },
+    {
+      "id": "financebench_id_10420",
+      "question": "Based on the information provided primarily in the statement of financial position and the statement",
+      "gt_answer": "-0.02",
+      "our_answer": "To calculate AES's FY2022 Return on Assets (ROA), we need the FY2022 net income and the average tota",
+      "reason": ""
+    },
+    {
+      "id": "financebench_id_08286",
+      "question": "By drawing conclusions from the information stated only in the income statement, what is Amazon's FY",
+      "gt_answer": "$11588.00",
+      "our_answer": "Amazon's FY2019 net income attributable to shareholders is $11,588,000,000 (USD millions). This figu",
+      "reason": ""
+    },
+    {
+      "id": "financebench_id_00799",
+      "question": "Has AMCOR's quick ratio improved or declined between FY2023 and FY2022? If the quick ratio is not so",
+      "gt_answer": "The quick ratio has slightly improved from 0.67 times to 0.69 times between FY 2023 and FY 2022.(3.4",
+      "our_answer": "AMCOR's quick ratio improved between FY2023 and FY2022. \n\nFor FY2023, the quick ratio was calculated",
+      "reason": ""
+    },
+    {
+      "id": "financebench_id_00222",
+      "question": "Does AMD have a reasonably healthy liquidity profile based on its quick ratio for FY22? If the quick",
+      "gt_answer": "Yes. The quick ratio is 1.57, calculated as (cash and cash equivalents+Short term investments+Accoun",
+      "our_answer": "Yes, AMD appears to have a reasonably healthy liquidity profile based on its quick ratio for FY22. T",
+      "reason": ""
+    },
+    {
+      "id": "financebench_id_05718",
+      "question": "How much (in USD billions) did American Water Works pay out in cash dividends for FY2020? Compute or",
+      "gt_answer": "$0.40",
+      "our_answer": "American Water Works paid out $0.389 billion in cash dividends for FY2020. This is based on the 'Div",
+      "reason": "The ground truth answer is $0.40 billion, while the generated answer states $0.389 billion. These are different values ($400 million vs $389 million) and not a matter of rounding, making the generated answer incorrect."
+    },
+    {
+      "id": "financebench_id_00460",
+      "question": "Was there any change in the number of Best Buy stores between Q2 of FY2024 and FY2023?",
+      "gt_answer": "Yes, there is decline in number stores by 1.32% from 982 stores in Q2 FY 2023 to 969 by the end of Q",
+      "our_answer": "Yes, there was a change in the number of Best Buy stores between Q2 of FY2024 and FY2023. The number",
+      "reason": ""
+    },
+    {
+      "id": "financebench_id_00585",
+      "question": "How does Boeing's effective tax rate in FY2022 compare to FY2021?",
+      "gt_answer": "Effective tax rate in FY2022 was 0.62%, compared to  -14.76% in FY2021.",
+      "our_answer": "Boeing's effective income tax rate in FY2022 was (0.6)% compared to 14.8% in FY2021 (page 24).",
+      "reason": "The generated answer provides incorrect signs for both FY2022 and FY2021 effective tax rates. Ground truth states 0.62% for FY2022 and -14.76% for FY2021, while the generated answer states (0.6)% (implying -0.6%) for FY2022 and 14.8% for FY2021. The difference in sign makes the values materially different."
+    },
+    {
+      "id": "financebench_id_00005",
+      "question": "Does Corning have positive working capital based on FY2022 data? If working capital is not a useful ",
+      "gt_answer": "Yes. Corning had a positive working capital amount of $831 million by FY 2022 close. This answer con",
+      "our_answer": "Corning has positive working capital based on FY2022 data.\n\nFor the fiscal year ended December 31, 2",
+      "reason": ""
+    },
+    {
+      "id": "financebench_id_00790",
+      "question": "Is CVS Health a capital-intensive business based on FY2022 data?",
+      "gt_answer": "Yes, CVS Health requires an extensive asset base to operate, which is evident from its ROA of only 1",
+      "our_answer": "No, CVS Health does not appear to be a capital-intensive business based on FY2022 data. For the fisc",
+      "reason": ""
+    },
+    {
+      "id": "financebench_id_00651",
+      "question": "Is growth in JnJ's adjusted EPS expected to accelerate in FY2023?",
+      "gt_answer": "No, rate of growth in adjusted EPS is expected to decelerate slightly from 3.6% in FY2022 to 3.5% in",
+      "our_answer": "Yes, growth in JnJ's adjusted EPS is expected to accelerate in FY2023. The Adjusted EPS (diluted) gr",
+      "reason": ""
+    },
+    {
+      "id": "financebench_id_01911",
+      "question": "What was MGM's interest coverage ratio using FY2022 Adjusted EBIT as the numerator and annual Intere",
+      "gt_answer": "As adjusted EBIT is negative, coverage ratio is zero",
+      "our_answer": "MGM's interest coverage ratio using FY2022 Adjusted EBIT as the numerator and annual Interest Expens",
+      "reason": ""
+    },
+    {
+      "id": "financebench_id_03531",
+      "question": "According to the details clearly outlined within the balance sheet, how much total current assets di",
+      "gt_answer": "$16525.00",
+      "our_answer": "According to the Consolidated Balance Sheets, Nike had total current assets of $15,134 million at th",
+      "reason": "The generated answer states total current assets of $15,134 million, which is materially different from the ground truth answer of $16,525.00 million for FY2019."
+    },
+    {
+      "id": "financebench_id_04980",
+      "question": "What is the FY2021 capital expenditure amount (in USD billions) for PepsiCo? Respond to the question",
+      "gt_answer": "$4.60",
+      "our_answer": "For FY2021, PepsiCo's capital expenditure amount, as reported under \"Capital spending\" in the Invest",
+      "reason": ""
+    },
+    {
+      "id": "financebench_id_00302",
+      "question": "Did Pfizer grow its PPNE between FY20 and FY21?",
+      "gt_answer": "Yes, change in PPNE was positive year over year",
+      "our_answer": "No, Pfizer did not grow its PPNE between FY20 and FY21. As of December 31, 2020, Property, plant and",
+      "reason": ""
+    },
+    {
+      "id": "financebench_id_02416",
+      "question": "What are three main companies acquired by Pfizer mentioned in this 10K report?",
+      "gt_answer": "Trillium, Array, and Therachon",
+      "our_answer": "Based on the document context provided, two main companies acquired by Pfizer are:\n\n1.  **Trillium**",
+      "reason": "The generated answer only identifies two companies (Trillium and Array) and explicitly states it cannot find a third, whereas the ground truth lists three companies (Trillium, Array, and Therachon). This constitutes missing key information and an incorrect statement about the availability of information."
+    },
+    {
+      "id": "financebench_id_00215",
+      "question": "Is Verizon a capital intensive business based on FY 2022 data?",
+      "gt_answer": "Yes. Verizon's capital intensity ratio was approximately 2.774729. This means that it took approxima",
+      "our_answer": "Yes, Verizon is a capital intensive business based on FY 2022 data. The company explicitly states th",
+      "reason": ""
+    },
+    {
+      "id": "financebench_id_06247",
+      "question": "What is FY2018 days payable outstanding (DPO) for Walmart? DPO is defined as: 365 * (average account",
+      "gt_answer": "42.69",
+      "our_answer": "To calculate the FY2018 Days Payable Outstanding (DPO) for Walmart, we will use the provided formula",
+      "reason": ""
+    }
+  ]
+}

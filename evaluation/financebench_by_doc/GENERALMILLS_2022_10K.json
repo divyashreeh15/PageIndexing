@@ -1,0 +1,78 @@
+{
+  "doc_name": "GENERALMILLS_2022_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_10136",
+      "company": "General Mills",
+      "doc_name": "GENERALMILLS_2022_10K",
+      "question": "We want to calculate a financial metric. Please help us compute it by basing your answers off of the cash flow statement and the income statement. Here's the question: what is the FY2022 retention ratio (using total cash dividends paid and net income attributable to shareholders) for General Mills? Round answer to two decimal places.",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning",
+      "ground_truth_answer": "0.54",
+      "ground_truth_pages": [
+        45,
+        49
+      ],
+      "retrieved_pages_top5": [
+        27,
+        49,
+        50,
+        18,
+        46
+      ],
+      "all_retrieved_pages": [
+        27,
+        49,
+        50,
+        18,
+        46
+      ],
+      "generated_answer": "The FY2022 retention ratio for General Mills is calculated as follows:\n\n1. **Net Income Attributable to Shareholders (FY2022):** $2,707.3 million (page 45)\n2. **Total Cash Dividends Paid (FY2022):** $1,244.5 million (page 27, page 49)\n\nUsing the formula (Net Income Attributable to Shareholders - Total Cash Dividends Paid) / Net Income Attributable to Shareholders:\n\n($2,707.3 million - $1,244.5 million) / $2,707.3 million = $1,462.8 million / $2,707.3 million = 0.5403538573560377\n\nRounded to two decimal places, the FY2022 retention ratio is **0.54**.",
+      "confidence": "high",
+      "bm25_pages": [
+        27,
+        45,
+        49,
+        69,
+        18
+      ],
+      "table_pages": [
+        36,
+        75,
+        46,
+        47,
+        49
+      ],
+      "structure_pages": [
+        15,
+        91,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "protected_pages": [
+        27,
+        49,
+        50,
+        18,
+        46
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.5,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 14.15,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 0.0,
+    "recall@5": 0.5,
+    "mrr@5": 0.5,
+    "hit@5": 1.0
+  }
+}

@@ -1,0 +1,14 @@
+% ================================================================
+\section{Related Work}
+\label{sec:related}
+
+\textbf{Dense retrieval for finance.}
+Mehta et al.~\cite{mehta2025finalyze} and Darji et al.~\cite{darji2024risk} built FAISS-based financial QA systems that reduce hallucinations~\cite{ji2023hallucination} but rely on cosine similarity---problematic for numeric lookups. Anderson et al.~\cite{anderson2024bam} fine-tuned embeddings on 14.3M financial text pairs yet still underperformed on table-heavy documents, consistent with findings on numeric encoding limitations~\cite{wallace2019numeracy,thawani2021numbers}. The FINDER benchmark~\cite{choi2025finder} measured vanilla BM25 recall on financial questions at under 7\%, motivating domain-adapted keyword search.
+
+\textbf{Structure-aware methods.}
+Xu et al.~\cite{xu2025rdr2} incorporated structural annotations into RAG. Jia et al.~\cite{jia2025structrag} used section-based knowledge graphs. Lumer et al.~\cite{lumer2025rethinking} compared agentic RAG against hierarchical node-based retrieval on 1,200 SEC filings, achieving 0.750 MRR@5 with cross-encoder reranking---but requiring \$30+ per filing in GPT-4o calls for tree construction. Their conclusion that structural reasoning combined with keyword precision is most promising motivates our approach.
+
+\textbf{Table processing.}
+MultiFinRAG~\cite{gondhalekar2025multifinrag} encodes tables as images and text using vision-language models. FinQA~\cite{chen2021finqa} and TAT-QA~\cite{zhu2021tatqa} benchmark numerical reasoning over mixed content. Several systems augment retrieval with reranking~\cite{yang2025dense}, layout features~\cite{sourati2025ladrag}, or metadata~\cite{dadopoulos2025metadata}, but none eliminate the vector backbone entirely.
+
+\textbf{Gap.} No existing system combines keyword search, rule-based structural parsing, table indexing, and page-level content summaries without stored embeddings or GPU compute. PageIndexing fills this gap.

@@ -1,0 +1,142 @@
+{
+  "doc_name": "PEPSICO_2023_8K_dated-2023-05-30",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_00705",
+      "company": "PepsiCo",
+      "doc_name": "PEPSICO_2023_8K_dated-2023-05-30",
+      "question": "By how much did Pepsico increase its unsecured five year revolving credit agreement on May 26, 2023?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "$400,000,000 increase.",
+      "ground_truth_pages": [
+        2
+      ],
+      "retrieved_pages_top5": [
+        2,
+        129,
+        130,
+        85,
+        172
+      ],
+      "all_retrieved_pages": [
+        2,
+        129,
+        130,
+        85,
+        172
+      ],
+      "generated_answer": "$400,000,000 increase",
+      "confidence": "unknown",
+      "bm25_pages": [
+        2,
+        85,
+        9,
+        165,
+        160
+      ],
+      "table_pages": [
+        2,
+        100,
+        112,
+        113,
+        114
+      ],
+      "structure_pages": [
+        84,
+        158,
+        172,
+        85,
+        86,
+        87,
+        88,
+        89
+      ],
+      "protected_pages": [
+        2,
+        129,
+        130,
+        85,
+        172
+      ],
+      "page_accuracy": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "hit@5": 1.0,
+      "latency_sec": 9.04,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_00882",
+      "company": "PepsiCo",
+      "doc_name": "PEPSICO_2023_8K_dated-2023-05-30",
+      "question": "As of May 26, 2023, what is the total amount Pepsico may borrow under its unsecured revolving credit agreements?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "Total amount Pepsico may borrow under unsecured revolving credit agreements = $8,400,000,000.",
+      "ground_truth_pages": [
+        2
+      ],
+      "retrieved_pages_top5": [
+        2,
+        129,
+        130,
+        85,
+        87
+      ],
+      "all_retrieved_pages": [
+        2,
+        129,
+        130,
+        85,
+        87
+      ],
+      "generated_answer": "As of May 26, 2023, PepsiCo may borrow a total of $8,400,000,000 under its unsecured revolving credit agreements. This is the sum of $4,200,000,000 from the 2023 364 Day unsecured revolving credit agreement and $4,200,000,000 from the 2023 Five Year unsecured revolving credit agreement, both entered into on May 26, 2023 (page 2).",
+      "confidence": "high",
+      "bm25_pages": [
+        2,
+        85,
+        9,
+        115,
+        106
+      ],
+      "table_pages": [
+        2,
+        100,
+        108,
+        113,
+        114
+      ],
+      "structure_pages": [
+        84,
+        158,
+        172,
+        85,
+        86,
+        87,
+        88,
+        89
+      ],
+      "protected_pages": [
+        2,
+        129,
+        130,
+        85,
+        87
+      ],
+      "page_accuracy": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "hit@5": 1.0,
+      "latency_sec": 11.92,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 2,
+    "page_accuracy": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "hit@5": 1.0
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "doc_name": "BESTBUY_2024Q2_10Q",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_00288",
+      "company": "Best Buy",
+      "doc_name": "BESTBUY_2024Q2_10Q",
+      "question": "Was there any drop in Cash & Cash equivalents between FY 2023 and Q2 of FY2024?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "Yes, there was a decline of ~42% between FY2023 and Q2 of FY 2024.",
+      "ground_truth_pages": [
+        20
+      ],
+      "retrieved_pages_top5": [
+        6,
+        3,
+        21,
+        24,
+        22
+      ],
+      "all_retrieved_pages": [
+        6,
+        3,
+        21,
+        24,
+        22
+      ],
+      "generated_answer": "Yes, there was a drop in Cash & Cash equivalents between FY 2023 and Q2 of FY2024. Cash and cash equivalents decreased from $1,874,000,000 at January 28, 2023 (FY 2023) to $1,093,000,000 at July 29, 2023 (Q2 of FY2024), representing a drop of $781,000,000 (page 3).",
+      "confidence": "high",
+      "bm25_pages": [
+        6,
+        8,
+        21,
+        10,
+        20
+      ],
+      "table_pages": [
+        3,
+        6,
+        7,
+        16,
+        21
+      ],
+      "structure_pages": [
+        3,
+        25,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "protected_pages": [
+        6,
+        3,
+        21
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "hit@5": 0.0,
+      "latency_sec": 12.16,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_00460",
+      "company": "Best Buy",
+      "doc_name": "BESTBUY_2024Q2_10Q",
+      "question": "Was there any change in the number of Best Buy stores between Q2 of FY2024 and FY2023?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "Yes, there is decline in number stores by 1.32% from 982 stores in Q2 FY 2023 to 969 by the end of Q2 FY2024.",
+      "ground_truth_pages": [
+        17
+      ],
+      "retrieved_pages_top5": [
+        17,
+        16,
+        2,
+        1,
+        25
+      ],
+      "all_retrieved_pages": [
+        17,
+        16,
+        2,
+        1,
+        25
+      ],
+      "generated_answer": "Yes, there was a change in the number of Best Buy stores between Q2 of FY2024 and FY2023. The number of Best Buy stores at the end of the second quarter of fiscal 2024 was 907, compared to 930 stores at the end of the second quarter of fiscal 2023, representing a decrease of 23 stores (page 17).",
+      "confidence": "high",
+      "bm25_pages": [
+        17,
+        15,
+        13,
+        19,
+        14
+      ],
+      "table_pages": [
+        2,
+        3,
+        6,
+        16,
+        22
+      ],
+      "structure_pages": [
+        25,
+        30
+      ],
+      "protected_pages": [
+        17,
+        16,
+        2
+      ],
+      "page_accuracy": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "hit@5": 1.0,
+      "latency_sec": 9.59,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_01902",
+      "company": "Best Buy",
+      "doc_name": "BESTBUY_2024Q2_10Q",
+      "question": "Which Best Buy product category performed the best (by top line) in the domestic (USA) Market during Q2 of FY2024?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "The entertainment segment experienced the highest growth of 9% during Q2 FY2024, primarily from gaming division.",
+      "ground_truth_pages": [
+        18
+      ],
+      "retrieved_pages_top5": [
+        13,
+        2,
+        3,
+        17,
+        14
+      ],
+      "all_retrieved_pages": [
+        13,
+        2,
+        3,
+        17,
+        14
+      ],
+      "generated_answer": "The Best Buy product category that performed the best by top line in the domestic market during Q2 of FY2024 (Three Months Ended July 29, 2023) was Computing and Mobile Phones, with revenue of $3,674,000,000.\n\n**Key Figures:**\n*   Computing and Mobile Phones: $3,674,000,000 (page 13)\n*   Consumer Electronics: $2,658,000,000 (page 13)\n*   Appliances: $1,384,000,000 (page 13)\n*   Entertainment: $544,000,000 (page 13)\n*   Services: $550,000,000 (page 13)\n*   Other: $80,000,000 (page 13)",
+      "confidence": "medium",
+      "bm25_pages": [
+        13,
+        17,
+        19,
+        2,
+        14
+      ],
+      "table_pages": [
+        2,
+        3,
+        6,
+        7,
+        22
+      ],
+      "structure_pages": [],
+      "protected_pages": [
+        13,
+        2,
+        3
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "hit@5": 0.0,
+      "latency_sec": 10.14,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 3,
+    "page_accuracy": 0.3333,
+    "recall@5": 0.3333,
+    "mrr@5": 0.3333,
+    "hit@5": 0.3333
+  }
+}

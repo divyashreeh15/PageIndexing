@@ -3,60 +3,154 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PageIndexing — Financial Document RAG</title>
+  <title>PageIndexing — Financial Document Intelligence</title>
+  <script>
+    // Apply theme before paint to avoid flash
+    (function() {
+      const saved = localStorage.getItem('theme') || 'dark';
+      if (saved === 'light') document.documentElement.setAttribute('data-theme', 'light');
+    })();
+    function toggleTheme() {
+      const html = document.documentElement;
+      const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      if (next === 'light') html.setAttribute('data-theme', 'light');
+      else html.removeAttribute('data-theme');
+      localStorage.setItem('theme', next);
+    }
+  </script>
   <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◈</text></svg>">
 </head>
 <body>
 
 <nav class="nav">
   <div class="nav-in">
     <a href="/" class="brand">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-      PageIndexing
+      <span class="brand-icon">◈</span>
+      <span class="brand-text">PageIndexing</span>
+      <span class="brand-badge">RAG</span>
     </a>
-    <a href="/" class="nav-a on">Query</a>
-    <a href="/trace" class="nav-a">Trace</a>
-    <span class="nav-r">{{ model }}</span>
+    <div class="nav-links">
+      <a href="/" class="nav-a on">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Query
+      </a>
+      <a href="/chat" class="nav-a">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Chat
+      </a>
+      <a href="/trace" class="nav-a">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Trace
+      </a>
+    </div>
+    <div class="nav-status">
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle light / dark mode" aria-label="Toggle theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <span class="status-dot"></span>
+      <span class="nav-model">{{ model }}</span>
+    </div>
   </div>
 </nav>
 
 <div class="page">
 
+  <!-- Hero -->
   <div class="hero">
-    <h1>Ask your document</h1>
-    <p>Get answers with highlighted source proof from the original PDF.</p>
+    <div class="hero-content">
+      <div class="hero-badge">VECTORLESS RAG ENGINE</div>
+      <h1>Financial Document<br><span class="hero-accent">Intelligence</span></h1>
+      <p>BM25 + Structure Tree + Table Extraction — zero embeddings, full traceability.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-val">{{ documents|length }}</span>
+        <span class="hero-stat-label">Documents</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-val">3</span>
+        <span class="hero-stat-label">Channels</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-val">0</span>
+        <span class="hero-stat-label">Vectors</span>
+      </div>
+    </div>
   </div>
 
-  <!-- Upload Zone -->
+  <!-- Upload -->
   <div class="upload-zone" id="uploadZone" onclick="$('fileInput').click();"
        ondragover="event.preventDefault();this.classList.add('drag-over');"
        ondragleave="this.classList.remove('drag-over');"
        ondrop="event.preventDefault();this.classList.remove('drag-over');App.handleDrop(event);">
     <input type="file" id="fileInput" accept=".pdf" style="display:none;" onchange="App.uploadFile(this.files[0]);">
     <div class="upload-icon">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
     </div>
     <div class="upload-text">
-      <strong>Upload a new PDF</strong>
-      <span>Drop here or click to browse. Parsed instantly with tree + tables.</span>
+      <strong>Upload PDF</strong>
+      <span>Drop or click — parsed with table extraction + hierarchical tree</span>
     </div>
   </div>
   <div id="uploadProgress" class="upload-progress" style="display:none;">
     <div class="upload-progress-bar" id="uploadBar"></div>
-    <span id="uploadStatus">Uploading...</span>
+    <span id="uploadStatus">Indexing document…</span>
   </div>
 
-  <div class="search">
-    <select id="doc">
-      {% for d in documents %}
-      <option value="{{ d.name }}">{{ d.name.replace('_', ' ') }}  ({{ d.pages }}p)</option>
-      {% endfor %}
-    </select>
-    <input id="q" type="text" placeholder="e.g. What was total revenue in 2015?" autocomplete="off">
-    <button id="btn" onclick="App.query()">Search</button>
+  <!-- Search -->
+  <div class="search-container">
+    <div class="mode-toggle">
+      <button class="mode-btn active" id="modeSingle" onclick="App.setMode('single')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Single
+      </button>
+      <button class="mode-btn" id="modeMulti" onclick="App.setMode('multi')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="6" height="14" rx="1"/><rect x="9" y="3" width="6" height="18" rx="1"/><rect x="16" y="9" width="6" height="12" rx="1"/></svg>
+        Multi-Doc
+      </button>
+    </div>
+
+    <div class="search">
+      <div id="singleDocSelect" class="search-select">
+        <select id="doc">
+          {% for d in documents %}
+          <option value="{{ d.name }}">{{ d.name.replace('_', ' ') }}  ({{ d.pages }}p · {{ d.tables }}t)</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div id="multiDocSelect" class="search-select" style="display:none;">
+        <div class="multi-select-wrap">
+          <div class="multi-label">Select documents (or leave empty for auto):</div>
+          <div class="multi-checks" id="docChecks">
+            {% for d in documents %}
+            <label class="doc-check">
+              <input type="checkbox" value="{{ d.name }}">
+              <span class="doc-check-name">{{ d.name.replace('_', ' ') }}</span>
+              <span class="doc-check-meta">{{ d.pages }}p · {{ d.tables }}t</span>
+            </label>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <div class="search-input-row">
+        <div class="search-input-wrap">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="q" type="text" placeholder="Ask a financial question…" autocomplete="off">
+        </div>
+        <button id="btn" onclick="App.query()">
+          <span class="btn-text">Search</span>
+          <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </div>
   </div>
 
-  <div class="pills">
+  <!-- Quick queries -->
+  <div class="pills" id="singlePills">
     <span class="pill" onclick="App.setQ('What was total revenue?')">Total revenue</span>
     <span class="pill" onclick="App.setQ('What was net income?')">Net income</span>
     <span class="pill" onclick="App.setQ('How much long-term debt?')">Long-term debt</span>
@@ -64,18 +158,35 @@
     <span class="pill" onclick="App.setQ('What was diluted EPS?')">Diluted EPS</span>
     <span class="pill" onclick="App.setQ('How many employees?')">Employees</span>
   </div>
+  <div class="pills" id="multiPills" style="display:none;">
+    <span class="pill" onclick="App.setQ('Compare total revenue across companies')">Compare revenue</span>
+    <span class="pill" onclick="App.setQ('Which company had the highest net income?')">Highest net income</span>
+    <span class="pill" onclick="App.setQ('Compare R&D spending')">R&D comparison</span>
+    <span class="pill" onclick="App.setQ('What were the total assets for each company?')">Total assets</span>
+  </div>
 
+  <!-- Loading -->
   <div id="load" class="loading">
-    <div class="dot-pulse"><span></span><span></span><span></span></div>
-    <span>Searching document…</span>
+    <div class="loading-ring"><div></div><div></div><div></div></div>
+    <span class="loading-text">Searching across 3 retrieval channels…</span>
+    <div class="loading-channels">
+      <span class="channel-tag ch-bm25">BM25</span>
+      <span class="channel-tag ch-tree">Tree</span>
+      <span class="channel-tag ch-table">Tables</span>
+    </div>
   </div>
 
+  <!-- Empty -->
   <div id="empty" class="empty">
-    <div class="empty-icon">📊</div>
+    <div class="empty-graphic">
+      <div class="empty-ring"></div>
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+    </div>
     <h3>Ready to search</h3>
-    <p>Select a document and ask a question about its financial data.</p>
+    <p>Select a document and ask about its financial data</p>
   </div>
 
+  <!-- Results -->
   <div id="result" style="display:none;"></div>
 
 </div>

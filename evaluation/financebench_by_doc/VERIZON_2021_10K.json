@@ -1,0 +1,139 @@
+{
+  "doc_name": "VERIZON_2021_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_00859",
+      "company": "Verizon",
+      "doc_name": "VERIZON_2021_10K",
+      "question": "Among all of the derivative instruments that Verizon used to manage the exposure to fluctuations of foreign currencies exchange rates or interest rates, which one had the highest notional value in FY 2021?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "Cross currency swaps. Its notional value was $32,502 million.",
+      "ground_truth_pages": [
+        85
+      ],
+      "retrieved_pages_top5": [
+        85,
+        86,
+        46,
+        87,
+        47
+      ],
+      "all_retrieved_pages": [
+        85,
+        86,
+        46,
+        87,
+        47
+      ],
+      "generated_answer": "Among all of the derivative instruments that Verizon used to manage the exposure to fluctuations of foreign currencies exchange rates or interest rates, \"Cross currency swaps\" had the highest notional value in FY 2021, with an outstanding notional amount of $32,502,000,000 at December 31, 2021.",
+      "confidence": "high",
+      "bm25_pages": [
+        85,
+        63,
+        46,
+        87,
+        86
+      ],
+      "table_pages": [
+        50,
+        53,
+        86,
+        55,
+        24
+      ],
+      "structure_pages": [
+        19,
+        45,
+        46,
+        47,
+        84,
+        86,
+        20,
+        21
+      ],
+      "protected_pages": [
+        85,
+        86,
+        46
+      ],
+      "page_accuracy": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "hit@5": 1.0,
+      "latency_sec": 12.61,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_02024",
+      "company": "Verizon",
+      "doc_name": "VERIZON_2021_10K",
+      "question": "As of FY 2021, how much did Verizon expect to pay for its retirees in 2024?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "The estimated pension benefits were $1097 million, and the estimated health care and life insurance benefits were $862 million.",
+      "ground_truth_pages": [
+        63,
+        94
+      ],
+      "retrieved_pages_top5": [
+        94,
+        89,
+        54,
+        55,
+        53
+      ],
+      "all_retrieved_pages": [
+        94,
+        89,
+        54,
+        55,
+        53
+      ],
+      "generated_answer": "As of FY 2021, Verizon expected to pay a total of $1,959,000,000 for its retirees in 2024. This amount is comprised of $1,097,000,000 for Pension Benefits and $862,000,000 for Health Care and Life benefits (page 94).",
+      "confidence": "high",
+      "bm25_pages": [
+        94,
+        89,
+        17,
+        39,
+        78
+      ],
+      "table_pages": [
+        51,
+        53,
+        54,
+        55,
+        24
+      ],
+      "structure_pages": [
+        19,
+        45,
+        48,
+        107,
+        89,
+        94,
+        20,
+        21
+      ],
+      "protected_pages": [
+        94,
+        89,
+        54
+      ],
+      "page_accuracy": 1.0,
+      "recall@5": 0.5,
+      "mrr@5": 1.0,
+      "hit@5": 1.0,
+      "latency_sec": 11.47,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 2,
+    "page_accuracy": 1.0,
+    "recall@5": 0.75,
+    "mrr@5": 1.0,
+    "hit@5": 1.0
+  }
+}

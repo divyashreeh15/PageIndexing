@@ -1,0 +1,73 @@
+{
+  "doc_name": "CVSHEALTH_2018_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_05915",
+      "company": "CVS Health",
+      "doc_name": "CVSHEALTH_2018_10K",
+      "question": "What is the FY2018 fixed asset turnover ratio for CVS Health? Fixed asset turnover ratio is defined as: FY2018 revenue / (average PP&E between FY2017 and FY2018). Round your answer to two decimal places. Calculate what was asked by utilizing the line items clearly shown in the P&L statement and the balance sheet.",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning",
+      "ground_truth_answer": "17.98",
+      "ground_truth_pages": [
+        302,
+        304
+      ],
+      "retrieved_pages_top5": [
+        271,
+        304,
+        305,
+        327,
+        302
+      ],
+      "all_retrieved_pages": [
+        271,
+        304,
+        305,
+        327,
+        302
+      ],
+      "generated_answer": "The FY2018 fixed asset turnover ratio for CVS Health is 17.98.\n\nHere's the calculation:\n1. **FY2018 Revenue:** $194,579 million (page 302)\n2. **FY2018 Property and equipment, net:** $11,349 million (page 304)\n3. **FY2017 Property and equipment, net:** $10,292 million (page 304)\n\n**Average PP&E:** ($11,349 million + $10,292 million) / 2 = $10,820.5 million\n\n**Fixed Asset Turnover Ratio:** $194,579 million / $10,820.5 million = 17.98248...\n\nRounded to two decimal places, the ratio is **17.98**.",
+      "confidence": "high",
+      "bm25_pages": [
+        271,
+        319,
+        289,
+        317,
+        327
+      ],
+      "table_pages": [
+        302,
+        303,
+        304,
+        305,
+        339
+      ],
+      "structure_pages": [
+        302,
+        304,
+        327
+      ],
+      "protected_pages": [
+        271,
+        304,
+        305,
+        327,
+        302
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 14.97,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 0.0,
+    "recall@5": 1.0,
+    "mrr@5": 0.5,
+    "hit@5": 1.0
+  }
+}

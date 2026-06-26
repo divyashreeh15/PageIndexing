@@ -1,0 +1,75 @@
+{
+  "doc_name": "CORNING_2020_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_10130",
+      "company": "Corning",
+      "doc_name": "CORNING_2020_10K",
+      "question": "Based on the information provided primarily in the balance sheet and the statement of income, what is FY2020 days payable outstanding (DPO) for Corning? DPO is defined as: 365 * (average accounts payable between FY2019 and FY2020) / (FY2020 COGS + change in inventory between FY2019 and FY2020). Round your answer to two decimal places.",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning",
+      "ground_truth_answer": "63.86",
+      "ground_truth_pages": [
+        70,
+        72
+      ],
+      "retrieved_pages_top5": [
+        43,
+        72,
+        73,
+        56,
+        122
+      ],
+      "all_retrieved_pages": [
+        43,
+        72,
+        73,
+        56,
+        122
+      ],
+      "generated_answer": "Based on the information provided, the Cost of Goods Sold (COGS) for FY2020, which is a necessary component for calculating Days Payable Outstanding (DPO) using the given formula, is not available in the provided document context. The \"Consolidated Statements of Income\" (page 70) is listed but its content is not provided. Therefore, the exact answer cannot be found.",
+      "confidence": "medium",
+      "bm25_pages": [
+        43,
+        72,
+        86,
+        91,
+        73
+      ],
+      "table_pages": [
+        66,
+        111,
+        115,
+        56,
+        122
+      ],
+      "structure_pages": [
+        70,
+        72,
+        75,
+        76,
+        77
+      ],
+      "protected_pages": [
+        43,
+        72,
+        73,
+        56,
+        122
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.5,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 13.3,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 0.0,
+    "recall@5": 0.5,
+    "mrr@5": 0.5,
+    "hit@5": 1.0
+  }
+}

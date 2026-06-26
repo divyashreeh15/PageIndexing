@@ -1,0 +1,709 @@
+{
+  "improved": 11,
+  "still_missed": 18,
+  "details": [
+    {
+      "id": "financebench_id_04672",
+      "doc": "3M_2018_10K",
+      "gt": [
+        58
+      ],
+      "old_top5": [
+        106,
+        64,
+        99,
+        94,
+        44
+      ],
+      "new_top5": [
+        81,
+        62,
+        65,
+        58,
+        49
+      ],
+      "old_hit": 0,
+      "new_hit": 1,
+      "status": "FIXED"
+    },
+    {
+      "id": "financebench_id_00499",
+      "doc": "3M_2022_10K",
+      "gt": [
+        48,
+        50,
+        52
+      ],
+      "old_top5": [
+        51,
+        37,
+        6,
+        61,
+        244
+      ],
+      "new_top5": [
+        61,
+        51,
+        52,
+        123,
+        62
+      ],
+      "old_hit": 0,
+      "new_hit": 1,
+      "status": "FIXED"
+    },
+    {
+      "id": "financebench_id_01226",
+      "doc": "3M_2022_10K",
+      "gt": [
+        27
+      ],
+      "old_top5": [
+        21,
+        20,
+        24,
+        41,
+        52
+      ],
+      "new_top5": [
+        21,
+        20,
+        22,
+        27,
+        30
+      ],
+      "old_hit": 0,
+      "new_hit": 1,
+      "status": "FIXED"
+    },
+    {
+      "id": "financebench_id_01865",
+      "doc": "3M_2022_10K",
+      "gt": [
+        25
+      ],
+      "old_top5": [
+        19,
+        32,
+        33,
+        31,
+        5
+      ],
+      "new_top5": [
+        22,
+        19,
+        121,
+        25,
+        33
+      ],
+      "old_hit": 0,
+      "new_hit": 1,
+      "status": "FIXED"
+    },
+    {
+      "id": "financebench_id_00438",
+      "doc": "ADOBE_2022_10K",
+      "gt": [
+        54
+      ],
+      "old_top5": [
+        37,
+        57,
+        62,
+        90,
+        53
+      ],
+      "new_top5": [
+        45,
+        37,
+        57,
+        54,
+        43
+      ],
+      "old_hit": 0,
+      "new_hit": 1,
+      "status": "FIXED"
+    },
+    {
+      "id": "financebench_id_00757",
+      "doc": "AMD_2022_10K",
+      "gt": [
+        12
+      ],
+      "old_top5": [
+        71,
+        80,
+        60,
+        11,
+        7
+      ],
+      "new_top5": [
+        80,
+        71,
+        72,
+        69,
+        61
+      ],
+      "old_hit": 0,
+      "new_hit": 0,
+      "status": "STILL MISS"
+    },
+    {
+      "id": "financebench_id_01028",
+      "doc": "AMERICANEXPRESS_2022_10K",
+      "gt": [
+        155
+      ],
+      "old_top5": [
+        153,
+        157,
+        43,
+        252,
+        6
+      ],
+      "new_top5": [
+        153,
+        157,
+        99,
+        252,
+        254
+      ],
+      "old_hit": 0,
+      "new_hit": 0,
+      "status": "STILL MISS"
+    },
+    {
+      "id": "financebench_id_00723",
+      "doc": "AMERICANEXPRESS_2022_10K",
+      "gt": [
+        96
+      ],
+      "old_top5": [
+        99,
+        46,
+        64,
+        72,
+        121
+      ],
+      "new_top5": [
+        99,
+        47,
+        43,
+        95,
+        46
+      ],
+      "old_hit": 0,
+      "new_hit": 0,
+      "status": "STILL MISS"
+    },
+    {
+      "id": "financebench_id_00720",
+      "doc": "AMERICANEXPRESS_2022_10K",
+      "gt": [
+        96
+      ],
+      "old_top5": [
+        4,
+        65,
+        252,
+        162,
+        253
+      ],
+      "new_top5": [
+        135,
+        98,
+        64,
+        119,
+        118
+      ],
+      "old_hit": 0,
+      "new_hit": 0,
+      "status": "STILL MISS"
+    },
+    {
+      "id": "financebench_id_01981",
+      "doc": "AMERICANEXPRESS_2022_10K",
+      "gt": [
+        45
+      ],
+      "old_top5": [
+        4,
+        5,
+        85,
+        69,
+        252
+      ],
+      "new_top5": [
+        29,
+        4,
+        5,
+        85,
+        43
+      ],
+      "old_hit": 0,
+      "new_hit": 0,
+      "status": "STILL MISS"
+    },
+    {
+      "id": "financebench_id_00685",
+      "doc": "BESTBUY_2023_10K",
+      "gt": [
+        40
+      ],
+      "old_top5": [
+        23,
+        24,
+        26,
+        50,
+        32
+      ],
+      "new_top5": [
+        27,
+        26,
+        25,
+        40,
+        49
+      ],
+      "old_hit": 0,
+      "new_hit": 1,
+      "status": "FIXED"
+    },
+    {
+      "id": "financebench_id_00288",
+      "doc": "BESTBUY_2024Q2_10Q",
+      "gt": [
+        20
+      ],
+      "old_top5": [
+        6,
+        3,
+        22,
+        21,
+        24
+      ],
+      "new_top5": [
+        6,
+        3,
+        21,
+        2,
+        8
+      ],
+      "old_hit": 0,
+      "new_hit": 0,
+      "status": "STILL MISS"
+    },
+    {
+      "id": "financebench_id_01902",
+      "doc": "BESTBUY_2024Q2_10Q",
+      "gt": [
+        18
+      ],
+      "old_top5": [
+        2,
+        3,
+        17,
+        14,
+        8
+      ],
+      "new_top5": [
+        13,
+        2,
+        3,
+        17,
+        16
+      ],
+      "old_hit": 0,
+      "new_hit": 0,
+      "status": "STILL MISS"
+    },
+    {
+      "id": "financebench_id_01091",
+      "doc": "BOEING_2022_10K",
+      "gt": [
+        113
+      ],
+      "old_top5": [
+        188,
+        187,
+        19,
+        55,
+        4
+      ],
+      "new_top5": [
+        4,
+        24,
+        90,
+        19,
+        17
+      ],
+      "old_hit": 0,
+      "new_hit": 0,
+      "status": "STILL MISS"
+    },
+    {
+      "id": "financebench_id_00678",
+      "doc": "BOEING_2022_10K",
+      "gt": [
+        55
+      ],
+      "old_top5": [
+        96,
+        113,
+        35,
+        41,
+        57
+      ],
+      "new_top5": [
+        51,
+        96,
+        113,
+        35,
+        50
+      ],
+      "old_hit": 0,
+      "new_hit": 0,
+      "status": "STILL MISS"
+    },
+    {
+      "id": "financebench_id_01290",
+      "doc": "BOEING_2022_10K",
+      "gt": [
+        8,
+        10,
+        14
+      ],
+      "old_top5": [
+        81,
+        57,
+        59,
+        41,
+        19
+      ],
+      "new_top5": [
+        118,
+        81,
+        114,
+        113,
+        116
+      ],
+      "old_hit": 0,
+      "new_hit": 0,
+      "status": "STILL MISS"
+    },
+    {
+      "id": "financebench_id_01107",
+      "doc": "CVSHEALTH_2022_10K",
+      "gt": [
+        173,
+        174
+      ],
+      "old_top5": [
+        36,
+        48,
+        113,
+        3,
+        77
+      ],
+      "new_top5": [
+        77,
+        36,
+        175,
+        3,
+        48
+      ],
+      "old_hit": 0,
+      "new_hit": 0,
+      "status": "STILL MISS"
+    },
+    {
+      "id": "financebench_id_00669",
+      "doc": "JOHNSON_JOHNSON_2022_10K",
+      "gt": [
+        34
+      ],
+      "old_top5": [
+        59,
+        44,
+        64,
+        47,
+        53
+      ],
+      "new_top5": [
+        47,
+        44,
+        34,
+        53,
+        59
+      ],
+      "old_hit": 0,
+      "new_hit": 1,
+      "status": "FIXED"
+    },
+    {
+      "id": "financebench_id_01484",
+      "doc": "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+      "gt": [
+        2
+      ],
+      "old_top5": [
+        14,
+        5,
+        13,
+        1,
+        4
+      ],
+      "new_top5": [
+        14,
+        5,
+        13,
+        9,
+        8
+      ],
+      "old_hit": 0,
+      "new_hit": 0,
+      "status": "STILL MISS"
+    },
+    {
+      "id": "financebench_id_00299",
+      "doc": "JPMORGAN_2021Q1_10Q",
+      "gt": [
+        19
+      ],
+      "old_top5": [
+        9,
+        20,
+        6,
+        160,
+        28
+      ],
+      "new_top5": [
+        160,
+        19,
+        28,
+        18,
+        9
+      ],
+      "old_hit": 0,
+      "new_hit": 1,
+      "status": "FIXED"
+    },
+    {
+      "id": "financebench_id_04302",
+      "doc": "NIKE_2018_10K",
+      "gt": [
+        46
+      ],
+      "old_top5": [
+        39,
+        25,
+        57,
+        49,
+        36
+      ],
+      "new_top5": [
+        22,
+        74,
+        62,
+        25,
+        57
+      ],
+      "old_hit": 0,
+      "new_hit": 0,
+      "status": "STILL MISS"
+    },
+    {
+      "id": "financebench_id_01009",
+      "doc": "PEPSICO_2022_10K",
+      "gt": [
+        4,
+        5
+      ],
+      "old_top5": [
+        66,
+        67,
+        49,
+        107,
+        62
+      ],
+      "new_top5": [
+        103,
+        66,
+        67,
+        71,
+        62
+      ],
+      "old_hit": 0,
+      "new_hit": 0,
+      "status": "STILL MISS"
+    },
+    {
+      "id": "financebench_id_00735",
+      "doc": "PEPSICO_2022_10K",
+      "gt": [
+        26
+      ],
+      "old_top5": [
+        103,
+        66,
+        49,
+        99,
+        62
+      ],
+      "new_top5": [
+        103,
+        66,
+        49,
+        68,
+        62
+      ],
+      "old_hit": 0,
+      "new_hit": 0,
+      "status": "STILL MISS"
+    },
+    {
+      "id": "financebench_id_01328",
+      "doc": "PEPSICO_2022_10K",
+      "gt": [
+        78
+      ],
+      "old_top5": [
+        49,
+        31,
+        64,
+        56,
+        103
+      ],
+      "new_top5": [
+        49,
+        31,
+        64,
+        62,
+        79
+      ],
+      "old_hit": 0,
+      "new_hit": 0,
+      "status": "STILL MISS"
+    },
+    {
+      "id": "financebench_id_00302",
+      "doc": "PFIZER_2021_10K",
+      "gt": [
+        59
+      ],
+      "old_top5": [
+        4,
+        119,
+        21,
+        19,
+        64
+      ],
+      "new_top5": [
+        88,
+        68,
+        66,
+        59,
+        72
+      ],
+      "old_hit": 0,
+      "new_hit": 1,
+      "status": "FIXED"
+    },
+    {
+      "id": "financebench_id_00702",
+      "doc": "PFIZER_2021_10K",
+      "gt": [
+        57
+      ],
+      "old_top5": [
+        34,
+        64,
+        82,
+        81,
+        86
+      ],
+      "new_top5": [
+        81,
+        34,
+        64,
+        57,
+        82
+      ],
+      "old_hit": 0,
+      "new_hit": 1,
+      "status": "FIXED"
+    },
+    {
+      "id": "financebench_id_02416",
+      "doc": "PFIZER_2021_10K",
+      "gt": [
+        70,
+        71
+      ],
+      "old_top5": [
+        35,
+        3,
+        89,
+        6,
+        10
+      ],
+      "new_top5": [
+        35,
+        70,
+        36,
+        77,
+        71
+      ],
+      "old_hit": 0,
+      "new_hit": 1,
+      "status": "FIXED"
+    },
+    {
+      "id": "financebench_id_00283",
+      "doc": "Pfizer_2023Q2_10Q",
+      "gt": [
+        41
+      ],
+      "old_top5": [
+        59,
+        10,
+        8,
+        12,
+        38
+      ],
+      "new_top5": [
+        34,
+        59,
+        64,
+        37,
+        35
+      ],
+      "old_hit": 0,
+      "new_hit": 0,
+      "status": "STILL MISS"
+    },
+    {
+      "id": "financebench_id_02419",
+      "doc": "Pfizer_2023Q2_10Q",
+      "gt": [
+        41
+      ],
+      "old_top5": [
+        6,
+        4,
+        38,
+        13,
+        68
+      ],
+      "new_top5": [
+        37,
+        6,
+        4,
+        15,
+        38
+      ],
+      "old_hit": 0,
+      "new_hit": 0,
+      "status": "STILL MISS"
+    }
+  ]
+}

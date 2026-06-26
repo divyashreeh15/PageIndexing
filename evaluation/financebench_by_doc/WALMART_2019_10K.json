@@ -1,0 +1,75 @@
+{
+  "doc_name": "WALMART_2019_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_04784",
+      "company": "Walmart",
+      "doc_name": "WALMART_2019_10K",
+      "question": "Based on the information provided primarily in the statement of income, what is the FY2018 - FY2019 change in unadjusted operating income % margin for Walmart? Answer in units of percents and round to one decimal place.",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning",
+      "ground_truth_answer": "0.2%",
+      "ground_truth_pages": [
+        48
+      ],
+      "retrieved_pages_top5": [
+        77,
+        48,
+        49,
+        52,
+        37
+      ],
+      "all_retrieved_pages": [
+        77,
+        48,
+        49,
+        52,
+        37
+      ],
+      "generated_answer": "The FY2018 - FY2019 change in unadjusted operating income % margin for Walmart is 0.2%.\n\nHere's the calculation:\n1.  **FY2019 Operating Income Margin:**\n    *   Operating income for FY2019: $21,957 million (page 48)\n    *   Total revenues for FY2019: $514,405 million (page 48)\n    *   Operating income % margin for FY2019 = ($21,957 / $514,405) * 100 = 4.26839%\n\n2.  **FY2018 Operating Income Margin:**\n    *   Operating income for FY2018: $20,437 million (page 48)\n    *   Total revenues for FY2018: $500,343 million (page 48)\n    *   Operating income % margin for FY2018 = ($20,437 / $500,343) * 100 = 4.08459%\n\n3.  **Change in Operating Income % Margin (FY2019 - FY2018):**\n    *   Change = 4.26839% - 4.08459% = 0.1838%\n    *   Rounded to one decimal place: 0.2%",
+      "confidence": "medium",
+      "bm25_pages": [
+        77,
+        34,
+        36,
+        33,
+        30
+      ],
+      "table_pages": [
+        48,
+        49,
+        50,
+        52
+      ],
+      "structure_pages": [
+        49,
+        53,
+        80,
+        60,
+        54,
+        55,
+        56,
+        57
+      ],
+      "protected_pages": [
+        77,
+        48,
+        49,
+        52
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 9.2,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 0.0,
+    "recall@5": 1.0,
+    "mrr@5": 0.5,
+    "hit@5": 1.0
+  }
+}

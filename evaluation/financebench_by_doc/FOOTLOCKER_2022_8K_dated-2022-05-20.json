@@ -1,0 +1,57 @@
+{
+  "doc_name": "FOOTLOCKER_2022_8K_dated-2022-05-20",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_00822",
+      "company": "Foot Locker",
+      "doc_name": "FOOTLOCKER_2022_8K_dated-2022-05-20",
+      "question": "Were there any board member nominees who had substantially more votes against joining than the other nominees?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "Yes, his name is Richard A. Johnson",
+      "ground_truth_pages": [
+        2
+      ],
+      "retrieved_pages_top5": [
+        2,
+        3,
+        1,
+        4
+      ],
+      "all_retrieved_pages": [
+        2,
+        3,
+        1,
+        4
+      ],
+      "generated_answer": "Yes, Richard A. Johnson had substantially more votes against joining the board than the other nominees. Richard A. Johnson received 16,105,005 votes against, which is significantly higher than any other nominee. For comparison, the next highest number of votes against was 6,074,467 for Dona D. Young, and most other nominees received votes against in the range of approximately 4.4 million to 5.8 million (page 2).\n\nKey figures:\n*   Richard A. Johnson: 16,105,005 votes against (page 2)\n*   Dona D. Young: 6,074,467 votes against (page 2)\n*   Guillermo G. Marmol: 5,753,395 votes against (page 2)\n*   Alan D. Feldman: 5,184,437 votes against (page 2)\n*   Ulice Payne, Jr.: 4,950,917 votes against (page 2)\n*   Kimberly Underhill: 4,906,500 votes against (page 2)\n*   Darlene Nicosia: 4,827,808 votes against (page 2)\n*   Steven Oakland: 4,524,393 votes against (page 2)\n*   Tristan Walker: 4,419,340 votes against (page 2)\n*   Virginia C. Drosos: 294,935 votes against (page 2)",
+      "confidence": "medium",
+      "bm25_pages": [
+        2,
+        3,
+        1
+      ],
+      "table_pages": [],
+      "structure_pages": [
+        3
+      ],
+      "protected_pages": [
+        2,
+        3
+      ],
+      "page_accuracy": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "hit@5": 1.0,
+      "latency_sec": 7.9,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "hit@5": 1.0
+  }
+}

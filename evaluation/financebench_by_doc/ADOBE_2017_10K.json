@@ -1,0 +1,78 @@
+{
+  "doc_name": "ADOBE_2017_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_03856",
+      "company": "Adobe",
+      "doc_name": "ADOBE_2017_10K",
+      "question": "What is the FY2017 operating cash flow ratio for Adobe? Operating cash flow ratio is defined as: cash from operations / total current liabilities. Round your answer to two decimal places. Please utilize information provided primarily within the balance sheet and the cash flow statement.",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning",
+      "ground_truth_answer": "0.83",
+      "ground_truth_pages": [
+        57,
+        61
+      ],
+      "retrieved_pages_top5": [
+        49,
+        61,
+        62,
+        57,
+        47
+      ],
+      "all_retrieved_pages": [
+        49,
+        61,
+        62,
+        57,
+        47
+      ],
+      "generated_answer": "To calculate the FY2017 operating cash flow ratio for Adobe, we use the formula: cash from operations / total current liabilities.\n\n1. **Cash from operations (Net cash provided by operating activities) for FY2017**: $2,912,853 (in thousands) (Page 61)\n2. **Total current liabilities for FY2017**: $3,527,457 (in thousands) (Page 57)\n\nOperating cash flow ratio = $2,912,853 / $3,527,457 = 0.82579\n\nRounding to two decimal places, the FY2017 operating cash flow ratio for Adobe is **0.83**.",
+      "confidence": "high",
+      "bm25_pages": [
+        49,
+        54,
+        75,
+        68,
+        50
+      ],
+      "table_pages": [
+        47,
+        57,
+        58,
+        59,
+        61
+      ],
+      "structure_pages": [
+        56,
+        57,
+        61,
+        72,
+        62,
+        63,
+        64,
+        65
+      ],
+      "protected_pages": [
+        49,
+        61,
+        62,
+        57,
+        47
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 9.54,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 0.0,
+    "recall@5": 1.0,
+    "mrr@5": 0.5,
+    "hit@5": 1.0
+  }
+}

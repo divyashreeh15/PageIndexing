@@ -23,19 +23,31 @@ def extract_json(content: str):
     """Extract JSON from an LLM response, handling code fences and common issues."""
     if not content:
         return {}
+
+    json_content = content
+
     try:
         start_idx = content.find("```json")
         if start_idx != -1:
             start_idx += 7
-            end_idx = content.rfind("```")
-            json_content = content[start_idx:end_idx].strip()
+            end_idx = content.find("```", start_idx)
+            if end_idx != -1:
+                json_content = content[start_idx:end_idx].strip()
+            else:
+                # No closing fence — take everything after ```json
+                json_content = content[start_idx:].strip()
         else:
             # Try to find raw JSON — prefer objects over arrays
             json_content = content.strip()
-            obj_match = re.search(r'(\{.*\})', json_content, re.DOTALL)
+            # Use non-greedy matching to find the LAST complete JSON object,
+            # which avoids grabbing stray braces from thinking/reasoning text.
+            obj_matches = list(re.finditer(
+                r'\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}', json_content
+            ))
             arr_match = re.search(r'(\[.*\])', json_content, re.DOTALL)
-            if obj_match:
-                json_content = obj_match.group(1)
+            if obj_matches:
+                # Prefer the last match — LLMs put the answer JSON after reasoning
+                json_content = obj_matches[-1].group(0)
             elif arr_match:
                 json_content = arr_match.group(1)
 
@@ -43,14 +55,61 @@ def extract_json(content: str):
         json_content = json_content.replace('\n', ' ').replace('\r', ' ')
         json_content = ' '.join(json_content.split())
 
-        return json.loads(json_content)
+        parsed = json.loads(json_content)
+        # Guard: json.loads can return scalars (null, int, str, bool).
+        # Always coerce to dict or list so callers never get 'Unable to parse'.
+        if isinstance(parsed, dict) or isinstance(parsed, list):
+            return parsed
+        # Scalar — wrap in a dict
+        return {'answer': str(parsed) if parsed else '', 'confidence': 'low',
+                'source_pages': [], 'key_figures': []}
     except json.JSONDecodeError:
+        # ── Fallback 1: trailing comma cleanup ──
         try:
             json_content = json_content.replace(',]', ']').replace(',}', '}')
-            return json.loads(json_content)
+            parsed = json.loads(json_content)
+            if isinstance(parsed, dict) or isinstance(parsed, list):
+                return parsed
+            return {'answer': str(parsed) if parsed else '', 'confidence': 'low',
+                    'source_pages': [], 'key_figures': []}
         except Exception:
-            logger.error(f"Failed to parse JSON from response: {content[:200]}...")
-            return {}
+            pass
+        # ── Fallback 2: greedy object match (handles deeply nested JSON) ──
+        try:
+            greedy = re.search(r'(\{.*\})', content, re.DOTALL)
+            if greedy:
+                candidate = greedy.group(1)
+                candidate = candidate.replace('None', 'null')
+                candidate = candidate.replace('\n', ' ').replace('\r', ' ')
+                candidate = ' '.join(candidate.split())
+                parsed = json.loads(candidate)
+                if isinstance(parsed, dict) or isinstance(parsed, list):
+                    return parsed
+        except Exception:
+            pass
+        # ── Fallback 3: truncated arrays from token limit cutoff ──
+        try:
+            if '[' in json_content and ']' not in json_content:
+                last_comma = json_content.rfind(',')
+                if last_comma > 0:
+                    json_content = json_content[:last_comma] + ']'
+                else:
+                    json_content = json_content.split('[')[0] + '[]'
+                return json.loads(json_content)
+        except Exception:
+            pass
+        # ── Fallback 4: prose with financial data — wrap as structured answer ──
+        if any(kw in content.lower() for kw in ['page', 'revenue', 'income', 'total', 'million', 'billion', 'cannot', 'unable', 'not']):
+            page_nums = [int(m) for m in re.findall(r'page\s+(\d+)', content, re.IGNORECASE)]
+            figures = re.findall(r'\$[\d,]+(?:\.\d+)?(?:\s*(?:million|billion|M|B))?', content)
+            return {
+                'answer': content.strip(),
+                'confidence': 'medium',
+                'source_pages': page_nums[:10],
+                'key_figures': figures[:5],
+            }
+        logger.error(f"Failed to parse JSON from response: {content[:200]}...")
+        return {}
     except Exception as e:
         logger.error(f"Unexpected JSON extraction error: {e}")
         return {}

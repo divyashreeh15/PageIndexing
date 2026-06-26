@@ -1,0 +1,69 @@
+{
+  "doc_name": "AMD_2015_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_03069",
+      "company": "AMD",
+      "doc_name": "AMD_2015_10K",
+      "question": "Answer the following question as if you are an equity research analyst and have lost internet connection so you do not have access to financial metric providers. According to the details clearly outlined within the P&L statement and the statement of cash flows, what is the FY2015 depreciation and amortization (D&A from cash flow statement) % margin for AMD?",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning",
+      "ground_truth_answer": "4.2%",
+      "ground_truth_pages": [
+        56,
+        60
+      ],
+      "retrieved_pages_top5": [
+        60,
+        127,
+        56,
+        63,
+        48
+      ],
+      "all_retrieved_pages": [
+        60,
+        127,
+        56,
+        63,
+        48
+      ],
+      "generated_answer": "The FY2015 depreciation and amortization (D&A from cash flow statement) % margin for AMD is calculated by dividing the Depreciation and amortization from the cash flow statement by the Net revenue from the P&L statement. \n\nFor FY2015:\n- Depreciation and amortization was $167,000,000 (page 60).\n- Net revenue was $3,991,000,000 (page 56).\n\nTherefore, the D&A % margin is ($167,000,000 / $3,991,000,000) * 100% = **4.1844149335993485%**.",
+      "confidence": "high",
+      "bm25_pages": [
+        60,
+        68,
+        63,
+        70,
+        85
+      ],
+      "table_pages": [
+        116,
+        119,
+        112,
+        127
+      ],
+      "structure_pages": [
+        56,
+        60
+      ],
+      "protected_pages": [
+        60,
+        127,
+        56
+      ],
+      "page_accuracy": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "hit@5": 1.0,
+      "latency_sec": 15.96,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "hit@5": 1.0
+  }
+}

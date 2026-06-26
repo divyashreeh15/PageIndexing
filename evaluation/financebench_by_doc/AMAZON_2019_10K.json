@@ -1,0 +1,73 @@
+{
+  "doc_name": "AMAZON_2019_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_08286",
+      "company": "Amazon",
+      "doc_name": "AMAZON_2019_10K",
+      "question": "By drawing conclusions from the information stated only in the income statement, what is Amazon's FY2019 net income attributable to shareholders (in USD millions)?",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Information extraction",
+      "ground_truth_answer": "$11588.00",
+      "ground_truth_pages": [
+        38
+      ],
+      "retrieved_pages_top5": [
+        73,
+        38,
+        39,
+        40,
+        37
+      ],
+      "all_retrieved_pages": [
+        73,
+        38,
+        39,
+        40,
+        37
+      ],
+      "generated_answer": "Amazon's FY2019 net income attributable to shareholders is $11,588,000,000 (USD millions). This figure is explicitly stated as \"Net income\" in the Consolidated Statements of Operations for the year ended December 31, 2019.",
+      "confidence": "high",
+      "bm25_pages": [
+        73,
+        41,
+        40,
+        70,
+        38
+      ],
+      "table_pages": [
+        37,
+        38,
+        39,
+        40,
+        49
+      ],
+      "structure_pages": [
+        35,
+        36,
+        38,
+        74
+      ],
+      "protected_pages": [
+        73,
+        38,
+        39,
+        40,
+        37
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 9.63,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 0.0,
+    "recall@5": 1.0,
+    "mrr@5": 0.5,
+    "hit@5": 1.0
+  }
+}

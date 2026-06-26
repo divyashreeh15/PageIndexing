@@ -1,0 +1,261 @@
+{
+  "doc_name": "AMCOR_2023_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_00799",
+      "company": "Amcor",
+      "doc_name": "AMCOR_2023_10K",
+      "question": "Has AMCOR's quick ratio improved or declined between FY2023 and FY2022? If the quick ratio is not something that a financial analyst would ask about a company like this, then state that and explain why.",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Numerical reasoning OR Logical reasoning",
+      "ground_truth_answer": "The quick ratio has slightly improved from 0.67 times to 0.69 times between FY 2023 and FY 2022.(3.4% jump)",
+      "ground_truth_pages": [
+        52
+      ],
+      "retrieved_pages_top5": [
+        38,
+        52,
+        53,
+        4,
+        66
+      ],
+      "all_retrieved_pages": [
+        38,
+        52,
+        53,
+        4,
+        66
+      ],
+      "generated_answer": "AMCOR's quick ratio improved between FY2023 and FY2022. \n\nFor FY2023, the quick ratio was calculated as ($689,000,000 (Cash and cash equivalents, page 52) + $1,875,000,000 (Trade receivables, net, page 52)) / $4,476,000,000 (Total current liabilities, page 52) = 0.5728328865.\n\nFor FY2022, the quick ratio was calculated as ($775,000,000 (Cash and cash equivalents, page 52) + $1,935,000,000 (Trade receivables, net, page 52)) / $5,103,000,000 (Total current liabilities, page 52) = 0.5310599647.\n\nSince 0.5728328865 (FY2023) is greater than 0.5310599647 (FY2022), the quick ratio improved.\n\nThe quick ratio is a standard financial metric that a financial analyst would ask about a company like AMCOR. It provides a conservative measure of a company's short-term liquidity, excluding inventory, which is a relevant aspect of financial analysis for any company.",
+      "confidence": "high",
+      "bm25_pages": [
+        38,
+        44,
+        58,
+        21,
+        24
+      ],
+      "table_pages": [
+        66,
+        4,
+        52,
+        53,
+        22
+      ],
+      "structure_pages": [
+        75,
+        76,
+        113
+      ],
+      "protected_pages": [
+        38,
+        52,
+        53,
+        4,
+        66
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 17.69,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_01079",
+      "company": "Amcor",
+      "doc_name": "AMCOR_2023_10K",
+      "question": "What are major acquisitions that AMCOR has done in FY2023, FY2022 and FY2021?",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Information extraction",
+      "ground_truth_answer": "Amcor completed these acquisitions during FY2023:\n-100% equity interest of a flexibles manufacturing company in the Czech Republic\n- 100% equity interest in a medical device packaging manufacturing site in\nShanghai, China.\n-acquisition of a New Zealand-based leading manufacturer of state-of-the-art, automated protein\npackaging machines.",
+      "ground_truth_pages": [
+        64
+      ],
+      "retrieved_pages_top5": [
+        15,
+        53,
+        64,
+        6,
+        149
+      ],
+      "all_retrieved_pages": [
+        15,
+        53,
+        64,
+        6,
+        149
+      ],
+      "generated_answer": "AMCOR made the following acquisitions in FY2023:\n* On August 1, 2022, AMCOR acquired 100% equity interest in a Czech Republic company for a purchase consideration of $59,000,000 (page 64).\n* On March 17, 2023, AMCOR acquired 100% equity interest in a medical device packaging manufacturing site in Shanghai, China, for a purchase consideration of $60,000,000, including contingent consideration of $20,000,000 (page 64).\n* On May 31, 2023, AMCOR acquired a New Zealand-based manufacturer of automated protein packaging machines for a purchase consideration of $45,000,000, including contingent consideration of $13,000,000 (page 64).\n\nThe total cash outflow for business acquisitions in FY2023 was $121,000,000 (page 53). The document states that the effect of these acquisitions on the Company's consolidated financial statements was not material (page 64).\n\nFor FY2022, AMCOR did not report any business acquisitions, with the \"Business acquisitions\" line in the Consolidated Statements of Cash Flows showing $0 (page 53) and no details provided in Note 5 (page 64).\n\nFor FY2021, AMCOR also did not report any business acquisitions, with the \"Business acquisitions\" line in the Consolidated Statements of Cash Flows showing $0 (page 53) and no details provided in Note 5 (page 64).",
+      "confidence": "high",
+      "bm25_pages": [
+        15,
+        64,
+        66,
+        72,
+        65
+      ],
+      "table_pages": [
+        98,
+        4,
+        17,
+        53,
+        54
+      ],
+      "structure_pages": [
+        5,
+        13,
+        29,
+        45,
+        64,
+        65,
+        6,
+        7
+      ],
+      "protected_pages": [
+        15,
+        53,
+        64
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.3333333333333333,
+      "hit@5": 1.0,
+      "latency_sec": 19.55,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_01148",
+      "company": "Amcor",
+      "doc_name": "AMCOR_2023_10K",
+      "question": "What industry does AMCOR primarily operate in?",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Information extraction OR Logical reasoning OR",
+      "ground_truth_answer": "Amcor is a global leader in packaging production for various use cases.",
+      "ground_truth_pages": [
+        5
+      ],
+      "retrieved_pages_top5": [
+        14,
+        24,
+        7,
+        5,
+        46
+      ],
+      "all_retrieved_pages": [
+        14,
+        24,
+        7,
+        5,
+        46
+      ],
+      "generated_answer": "AMCOR primarily operates in the packaging industry. The company is described as \"a global leader in developing and producing responsible packaging for food, beverage, pharmaceutical, medical, home and personal-care, and other products\" (page 5). Furthermore, its business strategy includes the aspiration \"to be THE leading global packaging company\" (page 5). The document also refers to \"the general packaging industry\" when discussing competition (page 14) and mentions that \"Amcor has been a leader in the industry in promoting sustainability\" (page 5).\n\n**Key figures:**\n- Not applicable for this question.",
+      "confidence": "medium",
+      "bm25_pages": [
+        14,
+        7,
+        24,
+        22,
+        15
+      ],
+      "table_pages": [
+        152,
+        24,
+        151
+      ],
+      "structure_pages": [
+        5,
+        13,
+        55,
+        100,
+        103,
+        6,
+        7,
+        8
+      ],
+      "protected_pages": [
+        14,
+        24,
+        7
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.25,
+      "hit@5": 1.0,
+      "latency_sec": 9.45,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_00684",
+      "company": "Amcor",
+      "doc_name": "AMCOR_2023_10K",
+      "question": "Does AMCOR have an improving gross margin profile as of FY2023? If gross margin is not a useful metric for a company like this, then state that and explain why.",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Numerical reasoning OR information extraction",
+      "ground_truth_answer": "No. For AMCOR there has been a slight decline in gross margins by 0.8%.",
+      "ground_truth_pages": [
+        50
+      ],
+      "retrieved_pages_top5": [
+        33,
+        50,
+        51,
+        29,
+        24
+      ],
+      "all_retrieved_pages": [
+        33,
+        50,
+        51,
+        29,
+        24
+      ],
+      "generated_answer": "AMCOR does not have an improving gross margin profile as of FY2023.\n\nIn fiscal year 2023, AMCOR's gross profit as a percentage of net sales was 18.5%, which is a decrease from 19.4% in fiscal year 2022 (page 29, table p29_t1; page 33, table p33_t1).\n\nThe document indicates that gross margin is a useful metric for AMCOR, as it is explicitly discussed and analyzed in the \"Management's Discussion and Analysis of Financial Condition and Results of Operations.\" The filing states, \"Gross profit as a percentage of sales decreased to 18.5% in fiscal year 2023, mainly from the impact on the calculation from the pass-through of higher raw material costs during the current fiscal period and the impact of disposed operations\" (page 33). This explanation demonstrates that the company uses this metric to understand and explain its operational performance.\n\nKey figures:\n*   Gross profit as a percentage of net sales FY2023: 18.5% (page 29, page 33)\n*   Gross profit as a percentage of net sales FY2022: 19.4% (page 29, page 33)",
+      "confidence": "medium",
+      "bm25_pages": [
+        33,
+        105,
+        32,
+        50,
+        38
+      ],
+      "table_pages": [
+        4,
+        19,
+        52,
+        53,
+        24
+      ],
+      "structure_pages": [
+        29,
+        45,
+        78,
+        79,
+        100,
+        103,
+        30,
+        31
+      ],
+      "protected_pages": [
+        33,
+        50,
+        51,
+        29,
+        24
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 11.71,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 4,
+    "page_accuracy": 0.0,
+    "recall@5": 1.0,
+    "mrr@5": 0.3958,
+    "hit@5": 1.0
+  }
+}

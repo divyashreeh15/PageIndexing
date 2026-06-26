@@ -23,6 +23,7 @@ from .financial_cleanup import (
     annotate_number_scales,
     normalize_parenthetical_negatives,
 )
+from .pdf_parser import text_to_markdown
 
 logger = logging.getLogger(__name__)
 
@@ -148,6 +149,9 @@ def extract_tables_and_text(pdf_path: str) -> dict:
             # Link footnotes to tables on same page
             if page_footnotes and page_data["tables"]:
                 _link_footnotes_to_tables(page_data["tables"], page_footnotes)
+
+            # Convert narrative text to markdown for better LLM comprehension
+            text = text_to_markdown(text)
 
             page_data["text"] = text.strip()
             result["pages"].append(page_data)
@@ -598,7 +602,8 @@ def get_pages_content(extraction_result: dict, page_nums: list[int]) -> str:
 def search_tables(table_registry: list, query: str) -> list:
     """
     Search tables by keyword matching on headers, row labels, and cell content.
-    Enhanced with financial synonym expansion and weighted scoring.
+    Enhanced with financial synonym expansion, table type classification,
+    temporal matching, and weighted scoring.
     Row labels (first column) get higher weight since financial tables use
     row headers for line items (Revenue, Capital Expenditures, etc.).
     Returns tables sorted by relevance.
@@ -616,6 +621,9 @@ def search_tables(table_registry: list, query: str) -> list:
             expanded_terms.update(syn.split()[0] for syn in synonyms)  # add first word of each synonym
             # Also add full multi-word synonyms for phrase matching
             expanded_terms.update(synonyms)
+
+    # Detect target table type from query
+    target_table_type = _classify_query_table_type(query_lower)
 
     scored_tables = []
 
@@ -660,11 +668,78 @@ def search_tables(table_registry: list, query: str) -> list:
         if table.get("footnotes"):
             score += 1
 
+        # Table type matching bonus — if query targets a specific statement type,
+        # boost tables classified as that type
+        if target_table_type and score > 0:
+            table_type = _classify_table_type(table)
+            if table_type == target_table_type:
+                score += 8  # strong boost for matching statement type
+            elif table_type and table_type != "unknown":
+                score -= 1  # mild penalty for wrong statement type
+
+        # Temporal matching — boost tables whose header columns contain years matching query
+        query_years = re.findall(r'\b20\d{2}\b|\bfy\d{2,4}\b', query_lower)
+        if query_years:
+            for year in query_years:
+                year_clean = year.replace('fy', '20') if year.startswith('fy') and len(year) == 4 else year
+                if year in header_text or year_clean in header_text:
+                    score += 3  # boost for year match in columns
+
         if score > 0:
             scored_tables.append((score, table))
 
     scored_tables.sort(key=lambda x: x[0], reverse=True)
     return [t for _, t in scored_tables]
+
+
+def _classify_query_table_type(query_lower: str) -> str:
+    """Classify what type of financial table a query is looking for."""
+    income_terms = ['revenue', 'sales', 'income', 'earnings', 'profit', 'loss',
+                    'expense', 'margin', 'ebitda', 'eps', 'operating', 'cost of']
+    balance_terms = ['asset', 'liabilit', 'equity', 'debt', 'cash equivalent',
+                     'receivable', 'payable', 'inventory', 'goodwill', 'working capital',
+                     'current ratio', 'quick ratio', 'balance sheet']
+    cashflow_terms = ['cash flow', 'cash provided', 'cash used', 'capex',
+                      'capital expenditure', 'free cash flow', 'fcf', 'investing',
+                      'financing activities', 'operating activities']
+    segment_terms = ['segment', 'geographic', 'region', 'division', 'by product',
+                     'by category', 'domestic', 'international']
+
+    if any(t in query_lower for t in cashflow_terms):
+        return "cashflow"
+    elif any(t in query_lower for t in balance_terms):
+        return "balance"
+    elif any(t in query_lower for t in segment_terms):
+        return "segment"
+    elif any(t in query_lower for t in income_terms):
+        return "income"
+    return ""
+
+
+def _classify_table_type(table: dict) -> str:
+    """Classify a table as income/balance/cashflow/segment based on content."""
+    headers = " ".join(h.lower() for h in table.get("headers", []))
+    row_labels = []
+    for row in table.get("rows", []):
+        if row and row[0]:
+            row_labels.append(str(row[0]).lower())
+    label_text = " ".join(row_labels)
+    all_text = headers + " " + label_text
+
+    if any(t in all_text for t in ['total assets', 'total liabilities', 'stockholders equity',
+                                    'balance sheet', 'current assets', 'current liabilities']):
+        return "balance"
+    elif any(t in all_text for t in ['net cash', 'cash flow', 'operating activities',
+                                      'investing activities', 'financing activities',
+                                      'capital expenditures']):
+        return "cashflow"
+    elif any(t in all_text for t in ['net revenue', 'total revenue', 'cost of',
+                                      'gross profit', 'operating income', 'net income',
+                                      'earnings per share', 'income from operations']):
+        return "income"
+    elif any(t in all_text for t in ['segment', 'geographic', 'americas', 'emea', 'apac']):
+        return "segment"
+    return "unknown"
 
 
 def save_extraction(extraction_result: dict, output_path: str):

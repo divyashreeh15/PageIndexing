@@ -1,0 +1,68 @@
+{
+  "doc_name": "PEPSICO_2021_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_04980",
+      "company": "PepsiCo",
+      "doc_name": "PEPSICO_2021_10K",
+      "question": "What is the FY2021 capital expenditure amount (in USD billions) for PepsiCo? Respond to the question by assuming the perspective of an investment analyst who can only use the details shown within the statement of cash flows.",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Information extraction",
+      "ground_truth_answer": "$4.60",
+      "ground_truth_pages": [
+        63
+      ],
+      "retrieved_pages_top5": [
+        54,
+        65,
+        63,
+        66,
+        101
+      ],
+      "all_retrieved_pages": [
+        54,
+        65,
+        63,
+        66,
+        101
+      ],
+      "generated_answer": "For FY2021, PepsiCo's capital expenditure amount, as reported under \"Capital spending\" in the Investing Activities section of the Consolidated Statement of Cash Flows, is $(4.625) billion USD (or -$4,625,000,000 USD) (page 63).",
+      "confidence": "high",
+      "bm25_pages": [
+        54,
+        65,
+        101,
+        53,
+        31
+      ],
+      "table_pages": [
+        64,
+        65,
+        66,
+        63,
+        31
+      ],
+      "structure_pages": [
+        119
+      ],
+      "protected_pages": [
+        54,
+        65,
+        63
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.3333333333333333,
+      "hit@5": 1.0,
+      "latency_sec": 9.54,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 0.0,
+    "recall@5": 1.0,
+    "mrr@5": 0.3333,
+    "hit@5": 1.0
+  }
+}

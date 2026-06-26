@@ -1,0 +1,201 @@
+{
+  "doc_name": "CVSHEALTH_2022_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_00790",
+      "company": "CVS Health",
+      "doc_name": "CVSHEALTH_2022_10K",
+      "question": "Is CVS Health a capital-intensive business based on FY2022 data?",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Logical reasoning (based on numerical reasoning)",
+      "ground_truth_answer": "Yes, CVS Health requires an extensive asset base to operate, which is evident from its ROA of only 1.82% in 2022 and 3.39% in 2021, though it should be noted that a significant portion of this asset base is goodwill, and CVS's fixed assets/total assets ratio is on the lower side of 5.6%.",
+      "ground_truth_pages": [
+        108,
+        110
+      ],
+      "retrieved_pages_top5": [
+        195,
+        110,
+        3,
+        168,
+        25
+      ],
+      "all_retrieved_pages": [
+        195,
+        110,
+        3,
+        168,
+        25
+      ],
+      "generated_answer": "No, CVS Health does not appear to be a capital-intensive business based on FY2022 data. For the fiscal year ended December 31, 2022, CVS Health reported capital expenditures (Purchases of property and equipment) of $2,727,000,000 (page 111). In the same period, the company generated total revenues of $322,467,000,000 (page 108) and had total assets of $228,275,000,000 (page 110).\n\nWhen comparing capital expenditures to these figures:\n* Capital expenditures represented approximately 0.8457% of total revenues ($2,727,000,000 / $322,467,000,000).\n* Capital expenditures represented approximately 1.1946% of total assets ($2,727,000,000 / $228,275,000,000).\n\nThese relatively low percentages indicate that CVS Health's operations are not highly capital-intensive.",
+      "confidence": "high",
+      "bm25_pages": [
+        195,
+        194,
+        170,
+        27,
+        3
+      ],
+      "table_pages": [
+        75,
+        108,
+        110,
+        111,
+        112
+      ],
+      "structure_pages": [
+        4,
+        35,
+        64,
+        71,
+        103,
+        5,
+        6,
+        7
+      ],
+      "protected_pages": [
+        195,
+        110
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.5,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 17.86,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_01107",
+      "company": "CVS Health",
+      "doc_name": "CVSHEALTH_2022_10K",
+      "question": "Has CVS Health reported any materially important ongoing legal battles from 2022, 2021 and 2020?",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Information extraction",
+      "ground_truth_answer": "Yes, CVS Health has been involved in multiple ongoing legal battles. Some notable legal dispute areas for CVS are: (1) usual and customary pricing litigation: where it's claimed that CVSâs retail pharmacies overcharged for prescription drugs; (2) PBM litigation and investigations: where it's claimed that that rebate agreements between the drug manufacturers and PBMs caused inflated prices for certain drug products; and (3) controlled substances litigation: legal matters around opioids for which CVS has agreed to pay up to $4.3 billion to claimants in remediation and $625 million to attorneys and fees",
+      "ground_truth_pages": [
+        173,
+        174
+      ],
+      "retrieved_pages_top5": [
+        77,
+        36,
+        48,
+        166,
+        210
+      ],
+      "all_retrieved_pages": [
+        77,
+        36,
+        48,
+        166,
+        210
+      ],
+      "generated_answer": "Yes, CVS Health has reported materially important ongoing legal battles.\n\nCVS Health reported \"Opioid litigation charges\" as an operating cost:\n*   In 2022, these charges amounted to $5,803,000,000 (page 108).\n*   In 2021, these charges were $0 (page 108).\n*   In 2020, these charges were $0 (page 108).",
+      "confidence": "medium",
+      "bm25_pages": [
+        77,
+        3,
+        36,
+        48,
+        175
+      ],
+      "table_pages": [
+        170,
+        108,
+        110,
+        111,
+        113
+      ],
+      "structure_pages": [
+        36,
+        63,
+        65,
+        71,
+        103,
+        37,
+        38,
+        39
+      ],
+      "protected_pages": [
+        77,
+        36
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "hit@5": 0.0,
+      "latency_sec": 13.97,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_01244",
+      "company": "CVS Health",
+      "doc_name": "CVSHEALTH_2022_10K",
+      "question": "Has CVS Health paid dividends to common shareholders in Q2 of FY2022?",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Information extraction",
+      "ground_truth_answer": "Yes, CVS paid a $ 0.55 dividend per share every quarter in FY2022",
+      "ground_truth_pages": [
+        68
+      ],
+      "retrieved_pages_top5": [
+        168,
+        68,
+        113,
+        70,
+        69
+      ],
+      "all_retrieved_pages": [
+        168,
+        68,
+        113,
+        70,
+        69
+      ],
+      "generated_answer": "Yes, CVS Health paid dividends to common shareholders in Q2 of FY2022. The company explicitly states that it \"has paid cash dividends every quarter since becoming a public company.\" For the year 2022, the quarterly cash dividend declared was $0.55 per share.",
+      "confidence": "high",
+      "bm25_pages": [
+        168,
+        68,
+        193,
+        70,
+        113
+      ],
+      "table_pages": [
+        108,
+        110,
+        111,
+        112,
+        113
+      ],
+      "structure_pages": [
+        68,
+        69,
+        71,
+        103,
+        72,
+        73,
+        74,
+        75
+      ],
+      "protected_pages": [
+        168,
+        68,
+        113
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 13.95,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 3,
+    "page_accuracy": 0.0,
+    "recall@5": 0.5,
+    "mrr@5": 0.3333,
+    "hit@5": 0.6667
+  }
+}

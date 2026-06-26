@@ -1,0 +1,78 @@
+{
+  "doc_name": "MGMRESORTS_2020_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_03849",
+      "company": "MGM Resorts",
+      "doc_name": "MGMRESORTS_2020_10K",
+      "question": "What is the FY2018 - FY2020 3 year average of capex as a % of revenue for MGM Resorts? Answer in units of percents and round to one decimal place. Please utilize information provided primarily within the statement of cash flows and the statement of income.",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning",
+      "ground_truth_answer": "7.9%",
+      "ground_truth_pages": [
+        65,
+        67
+      ],
+      "retrieved_pages_top5": [
+        51,
+        67,
+        68,
+        101,
+        102
+      ],
+      "all_retrieved_pages": [
+        51,
+        67,
+        68,
+        101,
+        102
+      ],
+      "generated_answer": "The FY2018 - FY2020 3-year average of capex as a % of revenue for MGM Resorts is 7.9%.\n\nHere are the annual calculations:\n- **FY2018:** Capital expenditures were $1,486,843 thousand (page 67) and net revenue was $11,763,096 thousand (page 101). Capex as a % of revenue = ($1,486,843 / $11,763,096) * 100 = 12.6400%.\n- **FY2019:** Capital expenditures were $739,006 thousand (page 67) and net revenue was $12,899,672 thousand (page 101). Capex as a % of revenue = ($739,006 / $12,899,672) * 100 = 5.7280%.\n- **FY2020:** Capital expenditures were $270,579 thousand (page 67) and net revenue was $5,162,082 thousand (page 101). Capex as a % of revenue = ($270,579 / $5,162,082) * 100 = 5.2416%.\n\nThe 3-year average is (12.6400% + 5.7280% + 5.2416%) / 3 = 23.6096% / 3 = 7.869866...%, which rounds to 7.9%.",
+      "confidence": "high",
+      "bm25_pages": [
+        51,
+        41,
+        91,
+        46,
+        74
+      ],
+      "table_pages": [
+        64,
+        67,
+        68,
+        101,
+        95
+      ],
+      "structure_pages": [
+        65,
+        67,
+        69,
+        102,
+        70,
+        71,
+        72,
+        73
+      ],
+      "protected_pages": [
+        51,
+        67,
+        68,
+        101,
+        102
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.5,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 18.43,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 0.0,
+    "recall@5": 0.5,
+    "mrr@5": 0.5,
+    "hit@5": 1.0
+  }
+}

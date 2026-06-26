@@ -1,0 +1,70 @@
+{
+  "doc_name": "BOEING_2018_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_10285",
+      "company": "Boeing",
+      "doc_name": "BOEING_2018_10K",
+      "question": "We need to calculate a financial metric by using information only provided within the balance sheet. Please answer the following question: what is Boeing's year end FY2018 net property, plant, and equipment (in USD millions)?",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Information extraction",
+      "ground_truth_answer": "$12645.00",
+      "ground_truth_pages": [
+        52
+      ],
+      "retrieved_pages_top5": [
+        85,
+        41,
+        42,
+        53,
+        72
+      ],
+      "all_retrieved_pages": [
+        85,
+        41,
+        42,
+        53,
+        72
+      ],
+      "generated_answer": "Boeing's year-end FY2018 net property, plant, and equipment is $12,645 million.",
+      "confidence": "high",
+      "bm25_pages": [
+        85,
+        110,
+        64,
+        53,
+        49
+      ],
+      "table_pages": [
+        72,
+        110,
+        50,
+        51,
+        53
+      ],
+      "structure_pages": [
+        85
+      ],
+      "protected_pages": [
+        85,
+        41,
+        42,
+        53,
+        72
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "hit@5": 0.0,
+      "latency_sec": 13.79,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 0.0,
+    "recall@5": 0.0,
+    "mrr@5": 0.0,
+    "hit@5": 0.0
+  }
+}

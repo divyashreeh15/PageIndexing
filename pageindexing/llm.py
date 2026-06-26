@@ -32,7 +32,11 @@ def _get_delay(model: str = None) -> float:
         return _REQUEST_DELAY
     if model and 'groq/' in model:
         return 8.0
-    return 1.0  # default safety margin
+    if model and 'cerebras/' in model:
+        return 0.0  # Cerebras has generous rate limits
+    if model and 'gemini/' in model:
+        return 4.0  # Gemini free tier: ~15 RPM
+    return 0.5  # reduced default safety margin
 
 
 def _pace_request(model: str = None):
@@ -79,6 +83,12 @@ def llm_completion(
         else [{"role": "user", "content": prompt}]
     )
 
+    # Gemini 2.5 models have extended thinking ON by default — disable it so
+    # each call takes ~1-2s instead of 20-60s.  Budget=0 = no thinking tokens.
+    extra_kwargs: dict = {}
+    if model and "gemini-2.5" in model:
+        extra_kwargs["thinking"] = {"type": "disabled"}
+
     for attempt in range(max_retries):
         _pace_request(model)
         try:
@@ -87,8 +97,13 @@ def llm_completion(
                 messages=messages,
                 temperature=temperature,
                 max_tokens=max_tokens,
+                timeout=120,
+                **extra_kwargs,
             )
             content = response.choices[0].message.content
+            # Gemini thinking models may return None content if max_tokens is too low
+            if content is None:
+                content = ""
             if return_finish_reason:
                 reason = (
                     "max_output_reached"
@@ -110,6 +125,10 @@ def llm_completion(
                 print(f"  [quota-limit] Waiting {wait}s... (attempt {attempt + 1}/{max_retries})")
                 time.sleep(wait)
                 continue
+            if 'timeout' in err_str or 'timed out' in err_str or 'read timed out' in err_str:
+                print(f"  [timeout] Retrying... (attempt {attempt + 1}/{max_retries})")
+                time.sleep(2)
+                continue
             logger.error(f"LLM error (attempt {attempt + 1}): {e}")
             if attempt < max_retries - 1:
                 time.sleep(2)
@@ -130,6 +149,10 @@ async def llm_acompletion(
     """Async LLM completion with retry logic and rate-limit handling."""
     messages = [{"role": "user", "content": prompt}]
 
+    extra_kwargs: dict = {}
+    if model and "gemini-2.5" in model:
+        extra_kwargs["thinking"] = {"type": "disabled"}
+
     for attempt in range(max_retries):
         await _async_pace_request(model)
         try:
@@ -138,8 +161,10 @@ async def llm_acompletion(
                 messages=messages,
                 temperature=temperature,
                 max_tokens=max_tokens,
+                **extra_kwargs,
             )
-            return response.choices[0].message.content
+            content = response.choices[0].message.content
+            return content if content is not None else ""
 
         except litellm.RateLimitError:
             wait = min(3 * (attempt + 1), 90)

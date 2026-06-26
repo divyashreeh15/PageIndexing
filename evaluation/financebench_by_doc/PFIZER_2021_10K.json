@@ -1,0 +1,206 @@
+{
+  "doc_name": "PFIZER_2021_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_00302",
+      "company": "Pfizer",
+      "doc_name": "PFIZER_2021_10K",
+      "question": "Did Pfizer grow its PPNE between FY20 and FY21?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "Yes, change in PPNE was positive year over year",
+      "ground_truth_pages": [
+        59
+      ],
+      "retrieved_pages_top5": [
+        88,
+        59,
+        60,
+        53,
+        34
+      ],
+      "all_retrieved_pages": [
+        88,
+        59,
+        60,
+        53,
+        34
+      ],
+      "generated_answer": "No, Pfizer did not grow its PPNE between FY20 and FY21. As of December 31, 2020, Property, plant and equipment (PP&E) was $14,882,000,000. As of December 31, 2021, Property, plant and equipment (PP&E) was $13,745,000,000. This indicates a decrease in PP&E from FY20 to FY21.",
+      "confidence": "high",
+      "bm25_pages": [
+        88,
+        68,
+        72,
+        53,
+        80
+      ],
+      "table_pages": [
+        96,
+        97,
+        45,
+        46,
+        19
+      ],
+      "structure_pages": [
+        32,
+        53,
+        64,
+        69,
+        88,
+        33,
+        34,
+        35
+      ],
+      "protected_pages": [
+        88,
+        59,
+        60,
+        53,
+        34
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 13.42,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_00702",
+      "company": "Pfizer",
+      "doc_name": "PFIZER_2021_10K",
+      "question": "Were there any potential events that are not in Pfizer's standard business operations that substantially increased net income in 2019?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "Yes, the gain on completion of Consumer Healthcare JV Transaction",
+      "ground_truth_pages": [
+        57
+      ],
+      "retrieved_pages_top5": [
+        81,
+        39,
+        40,
+        34,
+        70
+      ],
+      "all_retrieved_pages": [
+        81,
+        39,
+        40,
+        34,
+        70
+      ],
+      "generated_answer": "Yes, in 2019, Pfizer recorded a net decrease in interest of $564 million, primarily resulting from a settlement with the IRS. This event is not part of standard business operations and would have substantially increased net income by reducing tax expense.",
+      "confidence": "high",
+      "bm25_pages": [
+        81,
+        82,
+        47,
+        113,
+        112
+      ],
+      "table_pages": [
+        98,
+        3,
+        6,
+        10,
+        45
+      ],
+      "structure_pages": [
+        32,
+        53,
+        55,
+        59,
+        70,
+        75,
+        33,
+        34
+      ],
+      "protected_pages": [
+        81,
+        39,
+        40,
+        34,
+        70
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "hit@5": 0.0,
+      "latency_sec": 15.74,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_02416",
+      "company": "Pfizer",
+      "doc_name": "PFIZER_2021_10K",
+      "question": "What are three main companies acquired by Pfizer mentioned in this 10K report?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "Trillium, Array, and Therachon",
+      "ground_truth_pages": [
+        70,
+        71
+      ],
+      "retrieved_pages_top5": [
+        35,
+        70,
+        36,
+        71,
+        6
+      ],
+      "all_retrieved_pages": [
+        35,
+        70,
+        36,
+        71,
+        6
+      ],
+      "generated_answer": "Based on the document context provided, two main companies acquired by Pfizer are:\n\n1.  **Trillium**: Acquired on November 17, 2021 (page 70).\n2.  **Array**: Acquired on July 30, 2019 (page 70).\n\nThe document context does not explicitly mention a third main company acquired by Pfizer.",
+      "confidence": "medium",
+      "bm25_pages": [
+        35,
+        104,
+        6,
+        89,
+        92
+      ],
+      "table_pages": [
+        3,
+        10,
+        45,
+        46,
+        19
+      ],
+      "structure_pages": [
+        32,
+        53,
+        70,
+        75,
+        33,
+        34,
+        35,
+        36
+      ],
+      "protected_pages": [
+        35,
+        70,
+        36
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 10.32,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 3,
+    "page_accuracy": 0.0,
+    "recall@5": 0.6667,
+    "mrr@5": 0.3333,
+    "hit@5": 0.6667
+  }
+}

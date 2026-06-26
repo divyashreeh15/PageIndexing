@@ -1,0 +1,71 @@
+{
+  "n_questions": 150,
+  "n_bootstrap": 10000,
+  "confidence_level": 0.95,
+  "overall": {
+    "Answer Accuracy": {
+      "mean": 0.7067,
+      "ci_lo": 0.6333,
+      "ci_hi": 0.78
+    },
+    "Hit@5": {
+      "mean": 0.7467,
+      "ci_lo": 0.68,
+      "ci_hi": 0.8133
+    },
+    "Recall@5": {
+      "mean": 0.6956,
+      "ci_lo": 0.6267,
+      "ci_hi": 0.7633
+    },
+    "MRR@5": {
+      "mean": 0.4771,
+      "ci_lo": 0.4188,
+      "ci_hi": 0.5349
+    }
+  },
+  "by_type": {
+    "domain-relevant": {
+      "Accuracy": {
+        "mean": 0.64,
+        "ci_lo": 0.5,
+        "ci_hi": 0.76,
+        "n": 50
+      },
+      "Hit@5": {
+        "mean": 0.68,
+        "ci_lo": 0.56,
+        "ci_hi": 0.8,
+        "n": 50
+      }
+    },
+    "metrics-generated": {
+      "Accuracy": {
+        "mean": 0.78,
+        "ci_lo": 0.66,
+        "ci_hi": 0.88,
+        "n": 50
+      },
+      "Hit@5": {
+        "mean": 0.92,
+        "ci_lo": 0.84,
+        "ci_hi": 0.98,
+        "n": 50
+      }
+    },
+    "novel-generated": {
+      "Accuracy": {
+        "mean": 0.7,
+        "ci_lo": 0.58,
+        "ci_hi": 0.82,
+        "n": 50
+      },
+      "Hit@5": {
+        "mean": 0.64,
+        "ci_lo": 0.5,
+        "ci_hi": 0.76,
+        "n": 50
+      }
+    }
+  }
+}

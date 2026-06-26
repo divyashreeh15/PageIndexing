@@ -1,0 +1,134 @@
+{
+  "doc_name": "CORNING_2022_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_01346",
+      "company": "Corning",
+      "doc_name": "CORNING_2022_10K",
+      "question": "How much has the effective tax rate of Corning changed between FY2021 and FY2022?",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Numerical reasoning",
+      "ground_truth_answer": "The effective tax rate of Corning has changed from 20% in FY2021 to 23% in FY 2022.",
+      "ground_truth_pages": [
+        24
+      ],
+      "retrieved_pages_top5": [
+        26,
+        24,
+        58,
+        77,
+        32
+      ],
+      "all_retrieved_pages": [
+        26,
+        24,
+        58,
+        77,
+        32
+      ],
+      "generated_answer": "The effective tax rate of Corning changed by 2.7 percentage points between FY2021 and FY2022. The effective tax rate was 20.2% in FY2021 and 22.9% in FY2022 (page 77).",
+      "confidence": "high",
+      "bm25_pages": [
+        26,
+        77,
+        79,
+        24,
+        32
+      ],
+      "table_pages": [
+        24,
+        58,
+        60,
+        61,
+        62
+      ],
+      "structure_pages": [
+        23,
+        43,
+        58,
+        63,
+        64,
+        24,
+        25,
+        26
+      ],
+      "protected_pages": [
+        26,
+        24,
+        58
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 10.45,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_00005",
+      "company": "Corning",
+      "doc_name": "CORNING_2022_10K",
+      "question": "Does Corning have positive working capital based on FY2022 data? If working capital is not a useful or relevant metric for this company, then please state that and explain why.",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Numerical reasoning OR Logical reasoning",
+      "ground_truth_answer": "Yes. Corning had a positive working capital amount of $831 million by FY 2022 close. This answer considers only operating current assets and current liabilities that were clearly shown in the balance sheet.",
+      "ground_truth_pages": [
+        60
+      ],
+      "retrieved_pages_top5": [
+        34,
+        60,
+        61,
+        102,
+        43
+      ],
+      "all_retrieved_pages": [
+        34,
+        60,
+        61,
+        102,
+        43
+      ],
+      "generated_answer": "Corning has positive working capital based on FY2022 data.\n\nFor the fiscal year ended December 31, 2022, Corning's working capital was $2,278 million (page 34). This can also be calculated from the Consolidated Balance Sheets as total current assets of $7,453 million minus total current liabilities of $5,175 million, both as of December 31, 2022 (page 60).\n\nWorking capital is a useful and relevant metric for Corning. The company explicitly states, \"We fund our working capital with cash from operations and short-term borrowings, including commercial paper, when necessary\" (page 34). Furthermore, working capital is presented as a key balance sheet measure in the \"LIQUIDITY AND CAPITAL RESOURCES\" section of the filing (page 34).\n\n**Key Figures:**\n*   Working capital: $2,278 million\n*   Total current assets: $7,453 million\n*   Total current liabilities: $5,175 million\n\n**Confidence:** High",
+      "confidence": "medium",
+      "bm25_pages": [
+        34,
+        60,
+        68,
+        61,
+        66
+      ],
+      "table_pages": [
+        102,
+        58,
+        60,
+        61,
+        62
+      ],
+      "structure_pages": [
+        60,
+        63,
+        64
+      ],
+      "protected_pages": [
+        34,
+        60,
+        61,
+        102
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 9.94,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 2,
+    "page_accuracy": 0.0,
+    "recall@5": 1.0,
+    "mrr@5": 0.5,
+    "hit@5": 1.0
+  }
+}

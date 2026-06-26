@@ -1,0 +1,74 @@
+{
+  "doc_name": "JPMORGAN_2022_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_00206",
+      "company": "JPMorgan",
+      "doc_name": "JPMORGAN_2022_10K",
+      "question": "Are JPM's gross margins historically consistent (not fluctuating more than roughly 2% each year)? If gross margins are not a relevant metric for a company like this, then please state that and explain why.",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Logical reasoning (based on numerical reasoning) OR Logical reasoning",
+      "ground_truth_answer": "Since JPM is a financial institution, gross margin is not a relevant metric.",
+      "ground_truth_pages": [
+        3
+      ],
+      "retrieved_pages_top5": [
+        50,
+        161,
+        162,
+        184,
+        135
+      ],
+      "all_retrieved_pages": [
+        50,
+        161,
+        162,
+        184,
+        135
+      ],
+      "generated_answer": "Gross margins are not a relevant metric for JPMorgan Chase & Co. (JPM).\n\n**Explanation:**\nFinancial institutions like JPM do not typically report \"gross margin\" in the same way that manufacturing or retail companies do. Gross margin is traditionally calculated as (Revenue - Cost of Goods Sold) / Revenue. For a financial services company, the concept of \"Cost of Goods Sold\" (COGS) does not apply to their operations. Their revenue streams primarily consist of interest income and various noninterest revenues (such as investment banking fees, principal transactions, lending- and deposit-related fees, asset management fees, and card income), as shown in the \"Consolidated statements of income\" on page 161. Their expenses include interest expense and a range of noninterest expenses (like compensation, occupancy, technology, and professional services), also detailed on page 161.\n\nBecause there is no \"Cost of Goods Sold\" line item in JPM's financial statements, a gross margin cannot be calculated, and therefore, it is not a relevant metric for assessing the company's historical consistency or performance. Instead, profitability for financial institutions is typically analyzed using metrics such as net interest margin, efficiency ratios, return on assets, and return on equity.",
+      "confidence": "medium",
+      "bm25_pages": [
+        50,
+        126,
+        184,
+        221,
+        220
+      ],
+      "table_pages": [
+        320,
+        324,
+        317,
+        79
+      ],
+      "structure_pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "protected_pages": [
+        50,
+        161,
+        162
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "hit@5": 0.0,
+      "latency_sec": 11.97,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 0.0,
+    "recall@5": 0.0,
+    "mrr@5": 0.0,
+    "hit@5": 0.0
+  }
+}

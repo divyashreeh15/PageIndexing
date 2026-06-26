@@ -1,0 +1,205 @@
+{
+  "doc_name": "3M_2022_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_00499",
+      "company": "3M",
+      "doc_name": "3M_2022_10K",
+      "question": "Is 3M a capital-intensive business based on FY2022 data?",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Logical reasoning (based on numerical reasoning)",
+      "ground_truth_answer": "No, the company is managing its CAPEX and Fixed Assets pretty efficiently, which is evident from below key metrics:\nCAPEX/Revenue Ratio: 5.1%\nFixed assets/Total Assets: 20%\nReturn on Assets= 12.4%",
+      "ground_truth_pages": [
+        48,
+        50,
+        52
+      ],
+      "retrieved_pages_top5": [
+        61,
+        51,
+        52,
+        37,
+        6
+      ],
+      "all_retrieved_pages": [
+        61,
+        51,
+        52,
+        37,
+        6
+      ],
+      "generated_answer": "Based on the FY2022 data provided in the document, 3M's capital expenditures (Purchases of property, plant and equipment (PP&E)) were $1,749 million (page 52). For the same period, 3M reported Net sales of $34,229 million (page 48) and Total assets of $46,455 million (page 50).\n\nThe document does not provide a definition or benchmark for what constitutes a \"capital-intensive business.\" Therefore, based solely on the document context, it is not possible to definitively answer whether 3M is a capital-intensive business. However, the relevant figures for assessment are:\n* **Purchases of property, plant and equipment (PP&E) (Capital Expenditures) for FY2022:** $1,749 million (page 52)\n* **Net sales for FY2022:** $34,229 million (page 48)\n* **Total assets for FY2022:** $46,455 million (page 50)",
+      "confidence": "high",
+      "bm25_pages": [
+        61,
+        62,
+        37,
+        123,
+        51
+      ],
+      "table_pages": [
+        75,
+        51,
+        244,
+        245,
+        52
+      ],
+      "structure_pages": [
+        19,
+        41,
+        45,
+        47,
+        48,
+        20,
+        21,
+        22
+      ],
+      "protected_pages": [
+        61,
+        51,
+        52
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.3333333333333333,
+      "mrr@5": 0.3333333333333333,
+      "hit@5": 1.0,
+      "latency_sec": 15.91,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_01226",
+      "company": "3M",
+      "doc_name": "3M_2022_10K",
+      "question": "What drove operating margin change as of FY2022 for 3M? If operating margin is not a useful metric for a company like this, then please state that and explain why.",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Logical reasoning (based on numerical reasoning) OR Numerical reasoning OR Logical reasoning",
+      "ground_truth_answer": "Operating Margin for 3M in FY2022 has decreased by 1.7% primarily due to: \n-Decrease in gross Margin\n-mostly one-off charges including Combat Arms Earplugs litigation, impairment related to exiting PFAS manufacturing, costs related to exiting Russia and divestiture-related restructuring\ncharges",
+      "ground_truth_pages": [
+        27
+      ],
+      "retrieved_pages_top5": [
+        21,
+        20,
+        22,
+        24,
+        41
+      ],
+      "all_retrieved_pages": [
+        21,
+        20,
+        22,
+        24,
+        41
+      ],
+      "generated_answer": "The GAAP operating margin for 3M decreased from 20.8% in FY2021 to 19.1% in FY2022, representing a decrease of 1.7 percentage points (page 20).\n\nThe change in operating margin was driven by the following factors:\n\n1. **Change in Adjusted Operating Margin (from 22.3% in FY2021 to 20.8% in FY2022, a decrease of 1.5 percentage points):**\n * **Raw material impact:** Decreased operating margin by 2.4 percentage points (page 20). This was due to continued inflationary pressures with year-on-year increases in raw material and logistics costs (page 21).\n * **Total organic growth/productivity and other:** Increased operating margin by 1.0 percentage point (page 20). This was a net benefit from strong pricing, spending discipline, and 2021 restructuring actions, offset by manufacturing headwinds from global supply chain challenges, geopolitical impacts due to the Russia/Ukraine conflict, ongoing COVID-related challenges in China, and increased investments in growth, productivity, and sustainability (page 21). Specifically, declines in disposable respirator demand negatively impacted operating margins by 0.3%, while remaining organic growth/productivity and other impacts provided a net benefit of 1.3% (page 21).\n * **Divestitures:** Had no impact (—) on operating margin percentage (page 20).\n * **Foreign exchange impacts:** Had no impact (—) on operating margin percentage (page 20).\n\n2. **Impact of Special Items in FY2022:** The GAAP operating margin for FY2022 was further impacted by a total of (1.7)% from special items (page 20). These special items include:\n * **Net costs for significant litigation:** Decreased operating margin by 6.7 percentage points (page 20). These relate to 3M's respirator mask/asbestos, PFAS-related other environmental, and Combat Arms Earplugs matters (page 22).\n * **Gain on business divestitures:** Increased operating margin by 8.0 percentage points (page 20).\n * **PFAS manufacturing exit costs:** Decreased operating margin by 2.4 percentage points (page 20).\n * **Russia exit charges:** Decreased operating margin by 0.3 percentage points (page 20), due to the suspension of operations in Russia in March 2022 and a plan to exit (page 20).\n * **Divestiture costs:** Decreased operating margin by 0.2 percentage points (page 20).\n * **Divestiture-related restructuring actions:** Decreased operating margin by 0.1 percentage points (page 20).\n\nOperating margin is a useful metric for 3M. The company explicitly provides and discusses \"Operating income margin\" in its Management's Discussion and Analysis of Financial Condition and Results of Operations (page 20). Furthermore, 3M provides \"adjusted\" operating income margins, stating that these non-GAAP measures are considered by the company in \"evaluating and managing its operations\" and are \"useful to investors in understanding underlying business performance, while also providing additional transparency to the special items\" (page 22). This indicates that operating margin is a key performance indicator for 3M and its stakeholders.",
+      "confidence": "high",
+      "bm25_pages": [
+        21,
+        30,
+        33,
+        31,
+        20
+      ],
+      "table_pages": [
+        68,
+        50,
+        51,
+        52,
+        244
+      ],
+      "structure_pages": [
+        19,
+        41,
+        45,
+        47,
+        20,
+        21,
+        22,
+        23
+      ],
+      "protected_pages": [
+        21,
+        20,
+        22
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "hit@5": 0.0,
+      "latency_sec": 35.95,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_01865",
+      "company": "3M",
+      "doc_name": "3M_2022_10K",
+      "question": "If we exclude the impact of M&A, which segment has dragged down 3M's overall growth in 2022?",
+      "question_type": "novel-generated",
+      "question_reasoning": null,
+      "ground_truth_answer": "The consumer segment shrunk by 0.9% organically.",
+      "ground_truth_pages": [
+        25
+      ],
+      "retrieved_pages_top5": [
+        22,
+        123,
+        124,
+        19,
+        121
+      ],
+      "all_retrieved_pages": [
+        22,
+        123,
+        124,
+        19,
+        121
+      ],
+      "generated_answer": "Based on the document context provided, I cannot find the exact answer to which segment dragged down 3M's overall growth in 2022 *excluding the impact of M&A*.\n\nThe document defines \"organic sales change\" as the change in net sales, \"absent the separate impacts on sales from foreign currency translation and acquisitions, net of divestitures\" (page 19). This is the metric required to exclude the impact of M&A.\n\nHowever, the \"Business Segment Information\" table on page 123 only provides \"Net Sales\" for each segment, which are total sales and include the impacts of M&A. The document does not provide a breakdown of these net sales into organic sales change, foreign currency impacts, or acquisition/divestiture impacts at the segment level.\n\nTherefore, without the specific \"organic sales change\" figures for each segment, it is not possible to answer the question as requested.",
+      "confidence": "medium",
+      "bm25_pages": [
+        22,
+        30,
+        33,
+        31,
+        19
+      ],
+      "table_pages": [
+        68,
+        5,
+        8,
+        51,
+        52
+      ],
+      "structure_pages": [
+        19,
+        41,
+        61,
+        62,
+        121,
+        20,
+        21,
+        22
+      ],
+      "protected_pages": [
+        22,
+        123,
+        124,
+        19,
+        121
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "hit@5": 0.0,
+      "latency_sec": 16.65,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 3,
+    "page_accuracy": 0.0,
+    "recall@5": 0.1111,
+    "mrr@5": 0.1111,
+    "hit@5": 0.3333
+  }
+}

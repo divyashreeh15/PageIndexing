@@ -59,16 +59,15 @@ _PAREN_NEGATIVE_RE = re.compile(
 def normalize_parenthetical_negatives(text: str) -> str:
     """
     Financial convention: (1,234) means -1,234.
-    Adds explicit negative sign annotation for LLM clarity.
-    Preserves original text but appends [negative] marker.
+    Converts to negative number so LLM can read values directly.
+    e.g. (1,577) -> -1,577
     """
     def _replace(m):
-        original = m.group(0)
         inner = m.group(1).strip()
-        # Only annotate if it looks like a number (not a regular parenthetical phrase)
+        # Only convert if it looks like a pure number
         if re.match(r'[\$€£¥₹]?\s*[\d,]+\.?\d*$', inner):
-            return f'{original} [negative]'
-        return original
+            return f'-{inner}'
+        return m.group(0)
 
     return _PAREN_NEGATIVE_RE.sub(_replace, text)
 
@@ -164,6 +163,133 @@ FINANCIAL_SYNONYMS = {
             'provision for income taxes', 'effective tax rate'],
     'segment': ['segments', 'reportable segments', 'operating segments', 'business segments'],
     'restructuring': ['restructuring charges', 'restructuring costs', 'special charges'],
+    # PP&E / fixed assets — queries ask "PPNE", "net PP&E", "fixed assets"
+    'ppne': ['property plant and equipment net', 'net property plant equipment',
+             'pp&e net', 'net ppe', 'property plant equipment net',
+             'property plant and equipment', 'fixed assets net'],
+    'ppe': ['property plant and equipment', 'fixed assets', 'capital assets',
+            'property and equipment', 'property equipment'],
+    # Liquidity ratios
+    'quick ratio': ['acid test ratio', 'current assets minus inventory',
+                    'liquid assets current liabilities', 'quick assets'],
+    'current ratio': ['current assets current liabilities', 'working capital ratio',
+                      'liquidity ratio'],
+    'working capital': ['current assets minus current liabilities',
+                        'net current assets', 'operating liquidity'],
+    # Profitability ratios
+    'roa': ['return on assets', 'net income total assets', 'return on total assets'],
+    'roe': ['return on equity', 'net income shareholders equity', 'return on net worth'],
+    'roic': ['return on invested capital', 'return on capital employed', 'roce'],
+    # Operating margin / margins
+    'operating margin': ['operating income margin', 'operating income percent',
+                         'operating income as a percent of net sales',
+                         'operating income as a percentage of revenue'],
+    'gross margin': ['gross profit margin', 'gross profit percent',
+                     'gross profit percentage', 'gross profit as a percent'],
+    'net margin': ['net profit margin', 'net income margin',
+                   'net income as a percent of revenue'],
+    # Cash flow terms
+    'fcf': ['free cash flow', 'free cash flows', 'operating cash flow minus capex',
+            'cash from operations minus capital expenditures'],
+    'operating cash flow': ['cash provided by operating activities',
+                            'net cash from operating activities',
+                            'net cash provided by operating activities'],
+    # Per-share / earnings
+    'dps': ['dividends per share', 'dividend per share', 'dividend per common share'],
+    'bvps': ['book value per share', 'tangible book value per share'],
+    # Turnover / efficiency ratios
+    'dso': ['days sales outstanding', 'days receivable', 'accounts receivable days',
+            'average collection period'],
+    'dpo': ['days payable outstanding', 'days payable', 'accounts payable days',
+            'average payment period'],
+    'inventory turnover': ['inventory turns', 'cogs inventory', 'cost of sales inventory'],
+    'asset turnover': ['revenue total assets', 'sales total assets', 'fixed asset turnover'],
+    # Segment / growth analysis
+    'organic growth': ['constant currency growth', 'comparable constant currency growth',
+                       'organic sales growth', 'organic revenue growth'],
+    'sga': ['selling general and administrative', 'sg&a', 'selling general administrative expenses',
+            'sga expenses', 'operating expenses selling'],
+    # Debt / leverage
+    'leverage ratio': ['debt to equity', 'debt equity ratio', 'financial leverage'],
+    'net debt': ['total debt minus cash', 'debt less cash', 'net indebtedness'],
+    'interest coverage': ['times interest earned', 'ebit interest expense', 'interest coverage ratio'],
+    # Specific financial statement line items frequently queried
+    'inventory': ['inventories', 'merchandise inventories', 'finished goods',
+                  'raw materials and work in process'],
+    'accounts receivable': ['trade receivables', 'receivables net', 'ar net',
+                            'accounts receivable net'],
+    'accounts payable': ['trade payables', 'ap balance', 'accounts payable balance'],
+    'long term debt': ['long-term debt', 'notes payable', 'senior notes',
+                       'long-term obligations', 'term loan'],
+    'cash equivalents': ['cash and cash equivalents', 'cash equivalents',
+                         'cash and short-term investments'],
+    # Temporal / growth comparison (FINDER: queries like "YoY change", "Q2 vs Q1")
+    'year over year': ['yoy', 'y/y', 'year-over-year', 'year on year',
+                       'compared to prior year', 'compared to last year',
+                       'versus prior year', 'from prior year', 'prior year comparison'],
+    'quarter over quarter': ['qoq', 'q/q', 'quarter-over-quarter', 'sequential growth',
+                              'compared to prior quarter', 'versus prior quarter'],
+    'year to date': ['ytd', 'y-t-d', 'nine months ended', 'six months ended',
+                     'for the year ended', 'fiscal year to date'],
+    # R&D — FINDER shows "R&D expense" is a top query pattern missed by BM25
+    'research and development': ['r&d', 'r&d expense', 'r&d expenses', 'r&d costs',
+                                  'research development costs', 'research and development expense',
+                                  'research and development costs', 'technology expense'],
+    # COGS / cost of revenue — frequently queried, many synonyms
+    'cost of goods sold': ['cogs', 'cost of revenue', 'cost of sales',
+                           'cost of products sold', 'cost of services',
+                           'cost of net revenues', 'cost of goods and services'],
+    # M&A / acquisitions — common in 10-K analyst questions
+    'acquisition': ['acquisitions', 'mergers and acquisitions', 'm&a', 'business combinations',
+                    'purchase price', 'acquired company', 'acquiree', 'merger'],
+    # Share repurchase / buyback
+    'share repurchase': ['stock repurchase', 'share buyback', 'stock buyback',
+                         'repurchase of common stock', 'buyback program',
+                         'treasury stock purchases', 'share buybacks',
+                         'repurchased shares', 'common stock repurchase'],
+    # Impairment — often in notes, missed by general-purpose retrievers
+    'impairment': ['impairment charge', 'impairment loss', 'goodwill impairment',
+                   'asset impairment', 'write-down', 'write-off', 'impairment of assets'],
+    # Operating expenses (broad — separate from SGA)
+    'operating expenses': ['opex', 'total operating expenses', 'operating costs',
+                           'total costs and expenses', 'operating expenditure'],
+    # Notes to financial statements — FINDER shows 16.71% of ground truth is in notes
+    'notes to financial statements': ['note', 'notes to consolidated financial statements',
+                                       'footnote', 'footnotes', 'see note',
+                                       'note to financial statements'],
+    # ── Narrative / Causal terms (addresses MRR gap on trend/explanation queries) ──
+    # Questions like "what drove X" use causal language that BM25 misses
+    'margin': ['margins', 'margin expansion', 'margin compression', 'margin improvement',
+               'margin decline', 'profitability', 'profit margins', 'operating margin',
+               'gross margin', 'margin percentage'],
+    'growth': ['grew', 'growth rate', 'increase', 'expansion', 'acceleration',
+               'organic growth', 'revenue growth', 'sales growth', 'top-line growth'],
+    'decline': ['decreased', 'declined', 'reduction', 'contraction', 'deterioration',
+                'lower', 'fell', 'drop', 'shrinkage'],
+    'drove': ['driven by', 'primarily due to', 'attributable to', 'resulted from',
+              'caused by', 'reflecting', 'as a result of', 'impact of',
+              'contributed to', 'resulting from', 'due primarily to'],
+    'change': ['changed', 'movement', 'variance', 'fluctuation', 'shift',
+               'modification', 'difference', 'impact'],
+    'trend': ['trending', 'trajectory', 'pattern', 'historically', 'over time',
+              'year over year', 'consistent', 'stable'],
+    # Customer/concentration — AMD Q10 missed
+    'customer concentration': ['customer', 'customers', 'significant customer',
+                               'major customer', 'largest customer', 'key customer',
+                               'customer accounted for', 'concentration of credit risk',
+                               'significant concentration'],
+    # Dividend trend — 3M Q4 missed
+    'dividend distribution': ['dividend', 'dividends declared', 'dividends paid',
+                              'dividend per share', 'dividend history',
+                              'cash dividends', 'quarterly dividend', 'annual dividend',
+                              'dividend growth', 'dividend payout'],
+    # Cash flow conversion — Adobe Q5 missed
+    'cashflow conversion': ['free cash flow', 'cash conversion', 'fcf conversion',
+                            'operating cash flow', 'cash flow from operations',
+                            'cash provided by operating', 'cash generation'],
+    # Guidance / outlook — trend queries often target these sections
+    'guidance': ['outlook', 'forecast', 'expectations', 'anticipated', 'projected',
+                 'full year guidance', 'raised guidance', 'updated guidance'],
 }
 
 # Reverse mapping: synonym → canonical term

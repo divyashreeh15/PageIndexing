@@ -1,0 +1,135 @@
+{
+  "doc_name": "ACTIVISIONBLIZZARD_2019_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_02987",
+      "company": "Activision Blizzard",
+      "doc_name": "ACTIVISIONBLIZZARD_2019_10K",
+      "question": "What is the FY2019 fixed asset turnover ratio for Activision Blizzard? Fixed asset turnover ratio is defined as: FY2019 revenue / (average PP&E between FY2018 and FY2019). Round your answer to two decimal places. Base your judgments on the information provided primarily in the statement of income and the statement of financial position.",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning",
+      "ground_truth_answer": "24.26",
+      "ground_truth_pages": [
+        69,
+        70
+      ],
+      "retrieved_pages_top5": [
+        85,
+        62,
+        63,
+        70,
+        80
+      ],
+      "all_retrieved_pages": [
+        85,
+        62,
+        63,
+        70,
+        80
+      ],
+      "generated_answer": "I cannot calculate the FY2019 fixed asset turnover ratio for Activision Blizzard because the exact figure for \"Property and equipment\" for FY2019 is not clearly provided in the document context. The table on page 69 lists \"Property and equipment\" for 2019 as \", 253\", which is an invalid or malformed figure.\n\nHere's what I found:\n*   **FY2019 Revenue:** $6,489 million (Page 70)\n*   **FY2018 Property and equipment:** $253 million (Page 69)\n*   **FY2019 Property and equipment:** Not clearly available (Page 69)",
+      "confidence": "medium",
+      "bm25_pages": [
+        85,
+        56,
+        53,
+        81,
+        40
+      ],
+      "table_pages": [
+        37,
+        70,
+        72,
+        73,
+        62
+      ],
+      "structure_pages": [
+        62,
+        69
+      ],
+      "protected_pages": [
+        85,
+        62,
+        63,
+        70
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.5,
+      "mrr@5": 0.25,
+      "hit@5": 1.0,
+      "latency_sec": 12.62,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_07966",
+      "company": "Activision Blizzard",
+      "doc_name": "ACTIVISIONBLIZZARD_2019_10K",
+      "question": "What is the FY2017 - FY2019 3 year average of capex as a % of revenue for Activision Blizzard? Answer in units of percents and round to one decimal place. Calculate (or extract) the answer from the statement of income and the cash flow statement.",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning",
+      "ground_truth_answer": "1.9%",
+      "ground_truth_pages": [
+        70,
+        73
+      ],
+      "retrieved_pages_top5": [
+        73,
+        70,
+        69,
+        77,
+        95
+      ],
+      "all_retrieved_pages": [
+        73,
+        70,
+        69,
+        77,
+        95
+      ],
+      "generated_answer": "The FY2017 - FY2019 3-year average of capex as a % of revenue for Activision Blizzard is 1.9%. \n\nHere are the calculations:\n* **FY2019:** Capital expenditures were $116 million (page 73) and Total net revenues were $6,489 million (page 70). Capex as a % of revenue = ($116 million / $6,489 million) * 100 = 1.7876%.\n* **FY2018:** Capital expenditures were $131 million (page 73) and Total net revenues were $7,500 million (page 70). Capex as a % of revenue = ($131 million / $7,500 million) * 100 = 1.7467%.\n* **FY2017:** Capital expenditures were $155 million (page 73) and Total net revenues were $7,017 million (page 70). Capex as a % of revenue = ($155 million / $7,017 million) * 100 = 2.2089%.\n\n**3-year average:** (1.7876% + 1.7467% + 2.2089%) / 3 = 5.7432% / 3 = 1.9144%, which rounds to 1.9%.",
+      "confidence": "high",
+      "bm25_pages": [
+        73,
+        85,
+        32,
+        95,
+        69
+      ],
+      "table_pages": [
+        69,
+        37,
+        70,
+        73,
+        62
+      ],
+      "structure_pages": [
+        70,
+        73,
+        87,
+        74,
+        75,
+        76,
+        77,
+        78
+      ],
+      "protected_pages": [
+        73,
+        70,
+        69
+      ],
+      "page_accuracy": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "hit@5": 1.0,
+      "latency_sec": 15.03,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 2,
+    "page_accuracy": 0.5,
+    "recall@5": 0.75,
+    "mrr@5": 0.625,
+    "hit@5": 1.0
+  }
+}

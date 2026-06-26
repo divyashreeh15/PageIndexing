@@ -1,0 +1,203 @@
+{
+  "doc_name": "JOHNSON_JOHNSON_2022_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_00956",
+      "company": "Johnson & Johnson",
+      "doc_name": "JOHNSON_JOHNSON_2022_10K",
+      "question": "Are JnJ's FY2022 financials that of a high growth company?",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Logical reasoning (based on numerical reasoning)",
+      "ground_truth_answer": "No, JnJ's FY2022 financials are not of a high growth company as sales grew by 1.3% in FY2022.",
+      "ground_truth_pages": [
+        28
+      ],
+      "retrieved_pages_top5": [
+        1,
+        28,
+        27,
+        13,
+        115
+      ],
+      "all_retrieved_pages": [
+        1,
+        28,
+        27,
+        13,
+        115
+      ],
+      "generated_answer": "Based on the provided document context, Johnson & Johnson's FY2022 financials do not indicate that it is a high growth company.\n\nHere are the relevant figures for FY2022 sales growth:\n*   Worldwide sales increased by 1.3% to $94.9 billion in 2022, compared to an increase of 13.6% in 2021 (page 28).\n*   Sales by U.S. companies increased by 3.0% to $48.6 billion in 2022, compared to an increase of 9.3% in 2021 (page 28).\n*   Sales by international companies decreased by 0.6% to $46.4 billion in 2022, compared to an increase of 18.2% in 2021 (page 28).\n*   The Consumer Health segment sales decreased by 0.5% to $14,953 million in 2022 (page 29).\n\nA worldwide sales increase of 1.3% in FY2022, following a significantly higher growth rate of 13.6% in the prior year, does not typically characterize a company as \"high growth.\"\n\n**Confidence:** High\n**Source Pages:** 28, 29\n**Key Figures:** \"$94.9 billion worldwide sales\", \"1.3% worldwide sales increase in 2022\", \"13.6% worldwide sales increase in 2021\"",
+      "confidence": "medium",
+      "bm25_pages": [
+        1,
+        114,
+        28,
+        13,
+        35
+      ],
+      "table_pages": [
+        137,
+        138,
+        139,
+        145,
+        50
+      ],
+      "structure_pages": [
+        27,
+        44,
+        48,
+        50,
+        51,
+        28,
+        29,
+        30
+      ],
+      "protected_pages": [
+        1,
+        28,
+        27
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 18.23,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_00669",
+      "company": "Johnson & Johnson",
+      "doc_name": "JOHNSON_JOHNSON_2022_10K",
+      "question": "What drove gross margin change as of FY2022 for JnJ? If gross margin is not a useful metric for a company like this, then please state that and explain why.",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Logical reasoning (based on numerical reasoning) OR Numerical reasoning OR Logical reasoning",
+      "ground_truth_answer": "For FY22, JnJ had changes in gross margin due to: One-time COVID-19 vaccine manufacturing exit related costs, Currency impacts in the Pharmaceutical segment, Commodity inflation in the MedTech and Consumer Health segments, partially offset by Supply chain benefits in the Consumer Health segment.",
+      "ground_truth_pages": [
+        34
+      ],
+      "retrieved_pages_top5": [
+        47,
+        44,
+        59,
+        35,
+        90
+      ],
+      "all_retrieved_pages": [
+        47,
+        44,
+        59,
+        35,
+        90
+      ],
+      "generated_answer": "For FY2022, Johnson & Johnson's gross margin decreased to 67.26% from 68.16% in FY2021. This change was driven by the Cost of products sold increasing by $1,234 million (from $29,855 million in FY2021 to $31,089 million in FY2022), which was a larger absolute increase than the increase in Sales to customers of $1,168 million (from $93,775 million in FY2021 to $94,943 million in FY2022) (page 47). This indicates that the cost of products sold grew at a faster rate than sales.\n\nThe document generally notes that \"In the face of increasing costs, the Company strives to maintain its profit margins through cost reduction programs, productivity improvements and periodic price increases\" (page 44). While this indicates a general environment of increasing costs, the document does not provide specific detailed drivers for the overall increase in \"Cost of products sold\" that led to the gross margin change for FY2022. It does state that \"The amortization expense of amortizable assets included in Cost of products sold was $4.3 billion\" for FY2022 (ended January 1, 2023) compared to \"$4.7 billion\" for FY2021 (ended January 2, 2022) (page 59). This decrease in amortization expense would have a positive impact on gross margin; therefore, other components within \"Cost of products sold\" must have increased by a greater amount to result in the overall increase in \"Cost of products sold\" and the decrease in gross margin percentage.\n\nThe document does not state that gross margin is not a useful metric for a company like Johnson & Johnson. On the contrary, \"Gross profit\" is a standard line item in the Consolidated Statements of Earnings (page 47), and the company discusses \"profit margins\" in its management's discussion and analysis (page 44), implying its relevance.",
+      "confidence": "high",
+      "bm25_pages": [
+        47,
+        53,
+        59,
+        64,
+        40
+      ],
+      "table_pages": [
+        140,
+        141,
+        46,
+        144,
+        50
+      ],
+      "structure_pages": [
+        27,
+        44,
+        48,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "protected_pages": [
+        47,
+        44
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "hit@5": 0.0,
+      "latency_sec": 28.24,
+      "skipped": false
+    },
+    {
+      "financebench_id": "financebench_id_00711",
+      "company": "Johnson & Johnson",
+      "doc_name": "JOHNSON_JOHNSON_2022_10K",
+      "question": "Roughly how many times has JnJ sold its inventory in FY2022? Calculate inventory turnover ratio for FY2022; if conventional inventory management is not meaningful for the company then state that and explain why.",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Numerical reasoning OR Logical reasoning",
+      "ground_truth_answer": "JnJ sold its inventory 2.7 times in FY2022.",
+      "ground_truth_pages": [
+        46,
+        47
+      ],
+      "retrieved_pages_top5": [
+        58,
+        46,
+        47,
+        44,
+        50
+      ],
+      "all_retrieved_pages": [
+        58,
+        46,
+        47,
+        44,
+        50
+      ],
+      "generated_answer": "For FY2022, JnJ sold its inventory approximately 2.72 times.\n\nTo calculate the inventory turnover ratio for FY2022, we use the formula:\nInventory Turnover Ratio = Cost of Products Sold / Average Inventory\n\n1.  **Cost of Products Sold for FY2022:**\n    From the Consolidated Statements of Earnings, \"Cost of products sold\" for 2022 was $31,089 million (page 47).\n\n2.  **Average Inventory for FY2022:**\n    Average Inventory = (Beginning Inventory + Ending Inventory) / 2\n    From the Consolidated Balance Sheets:\n    *   Ending Inventories for 2022: $12,483 million (page 46)\n    *   Beginning Inventories for 2022 (which is Ending Inventories for 2021): $10,387 million (page 46)\n\n    Average Inventory = ($12,483,000,000 + $10,387,000,000) / 2\n    Average Inventory = $22,870,000,000 / 2\n    Average Inventory = $11,435,000,000\n\n3.  **Inventory Turnover Ratio for FY2022:**\n    Inventory Turnover Ratio = $31,089,000,000 / $11,435,000,000\n    Inventory Turnover Ratio = 2.718845657979886\n\n    Rounding to two decimal places, the inventory turnover ratio for FY2022 is approximately 2.72 times.\n\nConventional inventory management is meaningful for Johnson & Johnson. The document provides detailed breakdowns of inventory (raw materials and supplies, goods in process, finished goods) on page 58, and discusses potential \"inventory reserves\" in the context of economic factors on page 44. Furthermore, the \"RISK FACTORS\" section highlights the importance of manufacturing operations and supply chain management, stating that \"The Company's manufacture of products requires the timely delivery of sufficient amounts of complex, high-quality components and materials\" (page 14). These details indicate that inventory is a significant asset that requires careful management within the company's operations.\n\n**Key Figures:**\n*   Cost of products sold (FY2022): $31,089,000,000 (page 47)\n*   Inventories (FY2022): $12,483,000,000 (page 46)\n*   Inventories (FY2021): $10,387,000,000 (page 46)",
+      "confidence": "medium",
+      "bm25_pages": [
+        58,
+        40,
+        44,
+        36,
+        14
+      ],
+      "table_pages": [
+        137,
+        107,
+        140,
+        144,
+        50
+      ],
+      "structure_pages": [
+        27,
+        44,
+        46,
+        47,
+        28,
+        29,
+        30,
+        31
+      ],
+      "protected_pages": [
+        58,
+        46,
+        47,
+        44,
+        50
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "hit@5": 1.0,
+      "latency_sec": 17.25,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 3,
+    "page_accuracy": 0.0,
+    "recall@5": 0.6667,
+    "mrr@5": 0.3333,
+    "hit@5": 0.6667
+  }
+}

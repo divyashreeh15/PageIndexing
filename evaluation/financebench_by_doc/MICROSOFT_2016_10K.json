@@ -1,0 +1,68 @@
+{
+  "doc_name": "MICROSOFT_2016_10K",
+  "questions": [
+    {
+      "financebench_id": "financebench_id_04700",
+      "company": "Microsoft",
+      "doc_name": "MICROSOFT_2016_10K",
+      "question": "What is the FY2016 COGS for Microsoft? Please state answer in USD millions. Provide a response to the question by primarily using the statement of income.",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Information extraction",
+      "ground_truth_answer": "$32780.00",
+      "ground_truth_pages": [
+        52
+      ],
+      "retrieved_pages_top5": [
+        22,
+        100,
+        44,
+        85,
+        96
+      ],
+      "all_retrieved_pages": [
+        22,
+        100,
+        44,
+        85,
+        96
+      ],
+      "generated_answer": "I cannot find the exact answer to your question within the provided document context. The document indicates that the Income Statements are on page 52 (Page 100), but page 52 is not included in the provided text. Therefore, I cannot locate the FY2016 COGS for Microsoft.",
+      "confidence": "medium",
+      "bm25_pages": [
+        22,
+        76,
+        96,
+        77,
+        63
+      ],
+      "table_pages": [],
+      "structure_pages": [
+        52,
+        100,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58
+      ],
+      "protected_pages": [
+        22,
+        100
+      ],
+      "page_accuracy": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "hit@5": 0.0,
+      "latency_sec": 8.7,
+      "skipped": false
+    }
+  ],
+  "metrics": {
+    "n_questions": 1,
+    "page_accuracy": 0.0,
+    "recall@5": 0.0,
+    "mrr@5": 0.0,
+    "hit@5": 0.0
+  }
+}

@@ -1,12 +1,31 @@
-/* PageIndexing — Client v5  ·  Animated + Visual Tree */
+/* PageIndexing — Client v7  ·  Dark Editorial + Multi-Document + Visual Tree */
 
 const App = {
   res: null, doc: '', pg: 1, pages: 1, hl: [], _nodeIdx: 0,
+  mode: 'single', // 'single' or 'multi'
+
+  // ── Mode toggle ────────────────────────────────────────────────────
+  setMode(m) {
+    this.mode = m;
+    $('modeSingle').classList.toggle('active', m === 'single');
+    $('modeMulti').classList.toggle('active', m === 'multi');
+    $('singleDocSelect').style.display = m === 'single' ? '' : 'none';
+    $('multiDocSelect').style.display = m === 'multi' ? '' : 'none';
+    $('singlePills').style.display = m === 'single' ? '' : 'none';
+    $('multiPills').style.display = m === 'multi' ? '' : 'none';
+  },
 
   // ── Query ──────────────────────────────────────────────────────────
   async query() {
-    const q = $('q').value.trim(), d = $('doc').value;
-    if (!q || !d) return;
+    const q = $('q').value.trim();
+    if (!q) return;
+
+    if (this.mode === 'multi') {
+      return this.queryMulti(q);
+    }
+
+    const d = $('doc').value;
+    if (!d) return;
     $('btn').disabled = true;
     $('load').classList.add('on');
     hide('result'); hide('empty');
@@ -19,6 +38,88 @@ const App = {
       sessionStorage.setItem('d', d);
     } catch (e) { this.err(e.message); }
     finally { $('btn').disabled = false; $('load').classList.remove('on'); }
+  },
+
+  // ── Multi-document query ───────────────────────────────────────────
+  async queryMulti(q) {
+    const checks = document.querySelectorAll('#docChecks input[type=checkbox]:checked');
+    const docs = Array.from(checks).map(c => c.value);
+
+    $('btn').disabled = true;
+    $('load').classList.add('on');
+    const loadTxt = $('load').querySelector('.loading-text');
+    if (loadTxt) loadTxt.textContent = `Searching across ${docs.length || 'all'} document(s)…`;
+    hide('result'); hide('empty');
+
+    try {
+      const r = await post('/api/query-multi', {
+        question: q,
+        documents: docs,
+        top_k_docs: 2,
+      });
+      this.res = r;
+      this.hl = r.highlight_terms || [];
+      this.showMulti(r);
+    } catch (e) { this.err(e.message); }
+    finally {
+      $('btn').disabled = false;
+      $('load').classList.remove('on');
+      const loadTxt2 = $('load').querySelector('.loading-text');
+      if (loadTxt2) loadTxt2.textContent = 'Searching document…';
+    }
+  },
+
+  showMulti(r) {
+    const el = $('result'); if (!el) return;
+    el.style.display = '';
+
+    const cl = { high: 'conf-high', medium: 'conf-medium', low: 'conf-low' }[(r.confidence||'').toLowerCase()] || 'conf-low';
+    const figs = (r.key_figures||[]).map((f,i) => `<span class="fig" style="animation-delay:${i*.08}s">${h(f)}</span>`).join('');
+    const docsUsed = (r.documents_used||[]).map(d => `<span class="doc-tag">${h(d.replace(/_/g, ' '))}</span>`).join('');
+
+    // Per-document breakdown
+    let perDocHtml = '';
+    if (r.per_document_results && r.per_document_results.length > 1) {
+      perDocHtml = '<div class="per-doc-section"><div class="per-doc-title">Per-Document Results</div>';
+      for (const pr of r.per_document_results) {
+        const pcl = { high: 'conf-high', medium: 'conf-medium', low: 'conf-low' }[(pr.confidence||'').toLowerCase()] || 'conf-low';
+        const pFigs = (pr.key_figures||[]).map(f => `<span class="fig-sm">${h(f)}</span>`).join('');
+        const prHl = (pr.highlight_terms||[]).length ? encodeURIComponent(pr.highlight_terms.join('||')) : '';
+        const prPages = (pr.source_pages || []).slice(0, 2);
+        const prProof = prPages.map(p => `
+          <div class="proof-card-sm" onclick="this.classList.toggle('zoomed')">
+            <div class="proof-label">Page ${p}</div>
+            <img class="proof-img" src="/api/page/${encodeURIComponent(pr.doc_name)}/${p}${prHl ? '?highlight='+prHl : ''}" loading="lazy">
+          </div>
+        `).join('');
+
+        perDocHtml += `
+          <div class="per-doc-card">
+            <div class="per-doc-head">
+              <span class="doc-tag">${h((pr.doc_name||'').replace(/_/g, ' '))}</span>
+              <span class="conf ${pcl}" style="font-size:.7rem;">${h((pr.confidence||'?').toUpperCase())}</span>
+            </div>
+            <p class="per-doc-answer">${h(pr.answer||'')}</p>
+            ${pFigs ? `<div class="figures" style="margin:.4rem 0;">${pFigs}</div>` : ''}
+            ${prProof ? `<div class="proof-grid-sm">${prProof}</div>` : ''}
+          </div>
+        `;
+      }
+      perDocHtml += '</div>';
+    }
+
+    el.innerHTML = `
+      <div class="answer multi-answer">
+        <div class="answer-head">
+          <span class="conf ${cl}">${h((r.confidence||'?').toUpperCase())}</span>
+          <span class="label">cross-document</span>
+        </div>
+        ${docsUsed ? `<div class="docs-used">${docsUsed}</div>` : ''}
+        <p>${h(r.answer || 'No answer generated.')}</p>
+        ${figs ? `<div class="figures">${figs}</div>` : ''}
+      </div>
+      ${perDocHtml}
+    `;
   },
 
   show(r) {
@@ -366,4 +467,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const qi = $('q');
   if (qi) qi.addEventListener('keydown', e => { if (e.key === 'Enter') App.query(); });
   if ($('tree')) App.initTrace();
+  // default mode
+  if ($('modeSingle')) App.setMode('single');
 });
